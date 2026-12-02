@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { File, Info, PanelRightOpen, Pin, Plus, Sticker, Users, type LucideIcon } from 'lucide-react'
+import { File, Info, PanelRightOpen, Pin, Plus, Sticker, Users, type VeilIconComponent } from '@/assets/icons/veil'
 import { headerStyles } from '@/lib/app-surfaces'
 import '@/styles/app-preview.css'
 
@@ -17,7 +17,7 @@ export function Mention({ children }: { children: ReactNode }) {
 }
 
 /** A `#channel` mention, styled as `ChannelMentionRenderer` does in the app. */
-export function ChannelMention({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+export function ChannelMention({ icon: Icon, children }: { icon: VeilIconComponent; children: ReactNode }) {
   return (
     <span className="text-primary-600 dark:text-primary-400 bg-primary-500/10 inline-flex items-center gap-0.5 rounded px-1 font-medium">
       <Icon size={12} className="shrink-0" />
@@ -132,7 +132,7 @@ export function ChannelHeader({
   meta,
   action,
 }: {
-  icon: LucideIcon
+  icon: VeilIconComponent
   name: string
   meta?: string
   action?: ReactNode
@@ -161,7 +161,7 @@ export function AppFrame({
   children,
   className,
 }: {
-  icon: LucideIcon
+  icon: VeilIconComponent
   name: string
   meta?: string
   action?: ReactNode

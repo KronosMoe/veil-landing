@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, FileText, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, FileText, ShieldCheck } from '@/assets/icons/veil'
 import Seo from '@/components/seo'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'

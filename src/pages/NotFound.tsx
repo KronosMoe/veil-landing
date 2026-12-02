@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from '@/assets/icons/veil'
 import Seo from '@/components/seo'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { VeilLogo } from '@/components/landing/veil-logo'

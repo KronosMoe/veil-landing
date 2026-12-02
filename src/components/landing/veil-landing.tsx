@@ -33,7 +33,7 @@ import {
   Video,
   X,
   Zap,
-} from 'lucide-react'
+} from '@/assets/icons/veil'
 import { APP_URL, SUPPORT_EMAIL } from '@/content/site'
 import { PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
 import ThemeToggle from '@/components/ui/theme-toggle'

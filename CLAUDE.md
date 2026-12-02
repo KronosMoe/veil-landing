@@ -18,8 +18,8 @@ Veil landing page — a single-page marketing/landing site for the Veil product 
 - **React 19** + **TypeScript** + **Vite 7**
 - **react-router-dom** for routing
 - **Tailwind CSS v4** (via `@tailwindcss/vite` plugin, imported in `src/global.css`, which also pulls in `src/styles/root.css`)
-- **framer-motion** for animations, **lucide-react** for icons (there is no
-  hand-rolled icon set — import from `lucide-react`)
+- **framer-motion** for animations, the local Veil icon kit in
+  `src/assets/icons/veil` for icons (preloaded from `src/main.tsx`)
 - **pnpm** as package manager
 
 ## Architecture
