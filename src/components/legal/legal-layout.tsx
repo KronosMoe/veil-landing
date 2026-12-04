@@ -1,6 +1,7 @@
+import { motion } from 'framer-motion'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, FileText, ShieldCheck } from '@/assets/icons/veil'
+import { ArrowUpRight, ChevronDown, FileText, ShieldCheck } from '@/assets/icons/veil'
 import Seo from '@/components/seo'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
@@ -28,6 +29,7 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
       const newline = block.indexOf('\n')
       return { id: `section-${index + 1}`, title: block.slice(4, newline), body: block.slice(newline + 1) }
     })
+  const [contentsOpen, setContentsOpen] = useState(false)
   const [active, setActive] = useState('section-1')
 
   useEffect(() => {
@@ -45,11 +47,11 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
     <>
       <Seo title={`${title} — Veil`} description={description} path={path} />
       <EditorialShell className="legal-site">
-        <main tabIndex={-1} id="main-content">
+        <motion.main initial={{ opacity: 0.75, y: 8 }} animate={{ opacity: 1, y: 0 }} tabIndex={-1} id="main-content">
           <header className="legal-hero">
             <div className="legal-heading-row">
               <div>
-                <span className="section-label">Veil / Legal</span>
+                <Icon size={24} />
                 <h1>{title}</h1>
               </div>
               <div className="legal-meta">
@@ -64,24 +66,36 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
           </header>
           <div className="legal-reading-layout">
             <aside className="legal-contents">
-              <span className="eyebrow">IN THIS DOCUMENT</span>
-              <nav aria-label={`${title} contents`}>
-                {sections.map((section) => (
-                  <a
-                    key={section.id}
-                    href={`#${section.id}`}
-                    aria-current={active === section.id ? 'location' : undefined}
-                  >
-                    {section.title}
-                  </a>
-                ))}
-              </nav>
-              <a className="text-link" href={`mailto:${SUPPORT_EMAIL}`}>
-                Talk to a person <ArrowUpRight size={14} />
-              </a>
+              <span className="eyebrow">In this document</span>
+              <button
+                type="button"
+                className="contents-toggle"
+                aria-controls="contents-links"
+                aria-expanded={contentsOpen}
+                onClick={() => setContentsOpen(!contentsOpen)}
+              >
+                In this document <ChevronDown size={16} />
+              </button>
+              <div id="contents-links" className={contentsOpen ? 'is-open' : ''}>
+                <nav aria-label={`${title} contents`}>
+                  {sections.map((section) => (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      onClick={() => setContentsOpen(false)}
+                      aria-current={active === section.id ? 'location' : undefined}
+                    >
+                      {section.title}
+                    </a>
+                  ))}
+                </nav>
+                <a className="text-link" href={`mailto:${SUPPORT_EMAIL}`}>
+                  Talk to a person <ArrowUpRight size={14} />
+                </a>
+              </div>
             </aside>
             <div className="legal-reading-main">
-              <section className="legal-summary skeuo-raised" id="legal-summary">
+              <section className="legal-summary" id="legal-summary">
                 <h2>The short version.</h2>
                 <div>{summary}</div>
                 <p className="legal-summary-note">
@@ -97,7 +111,7 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
                   </section>
                 ))}
               </article>
-              <div className="legal-endnote skeuo-inset">
+              <div className="legal-endnote">
                 <Icon size={22} />
                 <div>
                   <h2>{privacy ? 'Your trust is personal.' : 'Good work starts with understanding.'}</h2>
@@ -109,7 +123,7 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
               </div>
             </div>
           </div>
-        </main>
+        </motion.main>
       </EditorialShell>
     </>
   )

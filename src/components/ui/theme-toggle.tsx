@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { Moon, Sun } from '@/assets/icons/veil'
 import { useTheme } from '@/hooks/use-theme'
 import { toggleTheme } from '@/lib/theme'
@@ -16,7 +17,9 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-label={label}
       title={label}
     >
-      <Icon size={17} strokeWidth={1.5} aria-hidden="true" />
+      <motion.span key={theme} initial={{ rotate: -35, opacity: 0.65 }} animate={{ rotate: 0, opacity: 1 }}>
+        <Icon size={17} aria-hidden="true" />
+      </motion.span>
     </button>
   )
 }

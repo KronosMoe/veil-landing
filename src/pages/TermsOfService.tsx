@@ -4,17 +4,17 @@ import { TERM_OF_SERVICE_PATH } from '@/constants/routes'
 const content = `
 ### 1. The short of it
 
-These terms are the agreement between you and Veil. By creating an account or using the service, you accept them. They are written to be read, so please do.
+Phubordin Poolnai (ภูบดินทร์ พูลหน่าย) operates Veil with a team. These terms are the agreement between you and Phubordin Poolnai as Veil’s operator. By creating an account or using the service, you accept them.
 
 Under Thailand's **Electronic Transactions Act B.E. 2544 (2001)**, accepting these terms electronically is as binding as signing them on paper.
 
 If you disagree with something here, the honest answer is not to use Veil — but write to support@veil.in.th first, because we would rather hear it.
 
-### 2. What Veil is
+### 2. What Veil offers
 
-Veil is a communication service built around Spaces. A Space may hold text, voice, whiteboard, to-do, announcement and Q&A channels, and exposes only the ones it has turned on — so a Space may be a conversation between two people, a place for a team, or a personal working context. Keep is a separate personal collection for content you choose to save. Veil runs in the browser, as an installed web app and as a desktop app for macOS, Windows and Linux.
+Veil is a workspace for groups. In a Space, members can chat in channels and threads, meet by voice or video, share a screen, plan events, post announcements, answer questions, draw on a whiteboard and assign tasks. Home and Inbox bring activity together. People helps you find people you share Spaces with. Files lets you return to attachments you have saved. You can also start a private conversation or call.
 
-Veil is free to use. Every Space starts on the free plan, which carries every feature we ship today, with no trial that expires and nothing to enter a card for. A Space owner may ask us for a Team or Enterprise licence, or run a self-hosted deployment under a licence that costs nothing. None of those licences is billable yet: no Space can be charged today, and asking for one neither creates a payment obligation nor changes these terms.
+A Space starts on the Free plan. Plans set limits on members, channels, integrations and meeting size. Team adds features such as meeting waiting rooms, Space insights and audit export. The Plan page in Space settings shows what your Space can use. An owner can submit a Team request with a contact email and a note. Sending the request does not itself authorise a charge.
 
 ### 3. Your account
 
@@ -24,15 +24,19 @@ Veil is free to use. Every Space starts on the free plan, which carries every fe
 - Sign-in runs through Veil's own OpenID Connect provider. Turning on two-factor authentication is strongly recommended and takes about a minute.
 - Tell us at support@veil.in.th if you think someone else is in your account.
 
-### 4. Account recovery
+### 4. Devices and recovery
 
-Your Veil account can be used on more than one device, but private-conversation cryptographic state belongs to each device. Earlier private-conversation history on a new device requires the optional PIN-protected archive backup. If no archive was created, Veil cannot reconstruct that encrypted history for the new device. If you lose access to your email **and** your two-factor method, there may also be no way for us to give the account back. Keep your recovery options current.
+You can sign in on more than one device. Keep your email, sign-in methods and authorised devices secure. If you lose a device, review your sessions and revoke its access. Revoking access cannot remove copies someone has already saved.
 
-### 5. Your content stays yours
+Recovering access to your account and restoring encrypted history are separate steps. Veil offers device approval and PIN-protected recovery for encrypted history. If you lose the devices and recovery information needed to open that history, support cannot recreate it for you.
 
-You own what you write, draw and upload, and you keep whatever copyright you have in it under the **Copyright Act B.E. 2537 (1994)**. You give us only the limited, non-exclusive permission needed to run the service — to store your content, move it to the people you sent it to, and show it back to them. That permission ends when the content is deleted.
+### 5. Your content and who can use it
 
-Private conversations that display the end-to-end encrypted badge use an encrypted envelope for each recipient device. Space channels use shared channel keys and do not carry the same per-device end-to-end guarantee. We do not use your content for advertising or model training. The Privacy Notice explains these encryption boundaries and how your personal data is handled under the **Personal Data Protection Act B.E. 2562 (2019)**.
+You retain the rights you hold in what you write, draw and upload. You give Veil limited, non-exclusive permission to store, process and deliver that content to provide the features you use. This includes displaying a file to a channel or sending information to an app when you request an action. That permission ends when the content is deleted. We do not use your content for advertising or model training.
+
+Share only material you have the right to share, including when you upload information about another person or share your screen on a call. Check the audience before posting. People in a shared channel can include members of another Space. Recipients can save copies, and an external service may retain information you send to it.
+
+Veil uses end-to-end encryption. The [Privacy Notice](/privacy-policy#section-4) explains where that protection applies and what information Veil still needs to deliver the service.
 
 ### 6. What you may not do with Veil
 
@@ -48,13 +52,13 @@ Thai law applies to what you do here, in particular the **Computer Crime Act B.E
 - Scraping, load-testing or otherwise straining the service on purpose
 - Reselling Veil or passing it off as your own product
 
-### 7. Spaces and moderation
+### 7. Running a Space
 
-Whoever creates a Space runs it: they decide who joins, who can see what, and what the rules are inside. Disputes inside a Space are for that Space to settle.
+Space owners and authorised members manage invitations, roles, channel access, retention settings and connected apps. If you manage a Space, give access only to people and services entitled to receive its information. Treat invite links, webhook URLs and app credentials as secrets. Review permissions when a member leaves or a partnership ends.
 
-We step in where the rules above are broken. Moderation works primarily from reports and account-level signals. The private-message service stores and routes encrypted per-device envelopes rather than a readable message body; Space channels have the different shared-key model described in the Privacy Notice. When we act, it is usually on an account or a Space, not on individual messages.
+An app connection belongs to the Space. Depending on the permissions granted, members can use it to preview a linked resource, send an action to a provider or bring updates into a channel. The provider’s terms and privacy policy apply to data it receives. Removing a connection stops future use through that connection. Copies already delivered to the provider or a recipient may remain.
 
-Where a competent Thai authority makes a lawful order, we comply with it to the extent we are technically able.
+Space moderators may act on reports under their Space rules. Veil may investigate reports, including evidence the reporter chooses to share, and take action under these terms. Where a competent authority issues a lawful order, we comply to the extent we are legally required and technically able.
 
 ### 8. Availability
 
@@ -62,7 +66,7 @@ We run Veil carefully, but we are a small operation and we do not promise uninte
 
 ### 9. Suspension and ending things
 
-You can delete your account whenever you like, from within the app. Deletion is scheduled fourteen days out and cancels itself if you sign back in during that window.
+You can delete your account whenever you like, from within the app. Deletion is scheduled fourteen days after your request. Signing back in during that window cancels it. Shared messages, recipients’ copies and certain historical records can remain after your account closes. See [retention and deletion](/privacy-policy#section-8).
 
 We may suspend or close an account that breaks these terms, or where keeping it open would put other people or the service at risk. Where it is possible and sensible, we will tell you why.
 
@@ -84,7 +88,7 @@ This does not affect any right you have to bring a complaint to a Thai consumer 
 
 ### 13. Contact
 
-support@veil.in.th. A person reads it.
+Email [support@veil.in.th](mailto:support@veil.in.th). You can also write to Phubordin Poolnai at the [postal address in the Privacy Notice](/privacy-policy#section-1).
 `
 
 export default function TermsOfService() {
@@ -93,21 +97,18 @@ export default function TermsOfService() {
       title="Terms of Service"
       description="The agreement between you and Veil, in plain English: what the service is, what your account is responsible for, what you may not do, and what we owe each other under Thai law."
       path={TERM_OF_SERVICE_PATH}
-      lastUpdated="21 September 2026"
+      lastUpdated="4 December 2026"
       content={content}
       summary={
         <>
+          <p>You must be at least 13 to use Veil. You keep the rights to your work and choose whom to share it with.</p>
           <p>
-            Veil is free to use, you must be 13 or older, and what you create stays yours. We only take the permission
-            needed to store your content and deliver it to the people you sent it to.
+            Space owners manage membership, channels and apps. Check who has access before sharing files, connecting a
+            service or inviting another Space.
           </p>
           <p>
-            Do not use Veil for anything unlawful, for harassment, or for breaking into other people&apos;s accounts.
-            That is most of the rulebook.
-          </p>
-          <p>
-            We do not promise perfect uptime, we cannot recover an account if you lose both your email and your
-            two-factor method, and these terms are governed by Thai law.
+            Free and Team Spaces have different limits. These terms cover acceptable use, account closure and your
+            rights under Thai law.
           </p>
         </>
       }

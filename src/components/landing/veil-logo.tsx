@@ -5,7 +5,7 @@ interface VeilLogoProps {
 
 export function VeilLogo({ className = 'w-10 h-10', color = 'currentColor' }: VeilLogoProps) {
   return (
-    <svg viewBox="0 0 283 288" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <svg aria-hidden="true" viewBox="0 0 283 288" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <path
         fillRule="evenodd"
         clipRule="evenodd"

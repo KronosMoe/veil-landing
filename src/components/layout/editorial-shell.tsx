@@ -1,3 +1,4 @@
+import { motion, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Menu, X } from '@/assets/icons/veil'
@@ -7,6 +8,7 @@ import ThemeToggle from '../ui/theme-toggle'
 import { VeilLogo } from '../landing/veil-logo'
 
 export default function EditorialShell({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const { scrollYProgress } = useScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -27,32 +29,14 @@ export default function EditorialShell({ children, className = '' }: { children:
   }, [pathname, hash])
   return (
     <div className={`editorial-site ${className}`} id="top">
-      <div className="reading-progress" aria-hidden="true" />
       <a href="#main-content" className="skip-content">
         Skip to content
       </a>
-      <header className="editorial-header">
+      <motion.header initial={{ y: -8, opacity: 0.7 }} animate={{ y: 0, opacity: 1 }} className="editorial-header">
         <Link to="/" className="editorial-logo" aria-label="Veil home">
           <VeilLogo />
           <span>veil</span>
         </Link>
-        <nav
-          className={menuOpen ? 'editorial-nav is-open' : 'editorial-nav'}
-          aria-label="Main navigation"
-          id="main-navigation"
-        >
-          {[
-            ['#space', 'Space'],
-            ['#experience', 'Workflow'],
-            ['#attention', 'Inbox'],
-            ['#discover', 'Discover'],
-            ['#privacy', 'Privacy'],
-          ].map(([href, label]) => (
-            <Link key={href} to={`/${href}`} onClick={() => setMenuOpen(false)}>
-              {label}
-            </Link>
-          ))}
-        </nav>
         <div className="header-actions">
           <ThemeToggle />
           <a href={APP_URL} className="editorial-button">
@@ -69,25 +53,58 @@ export default function EditorialShell({ children, className = '' }: { children:
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-      </header>
+        <nav
+          className={menuOpen ? 'editorial-nav is-open' : 'editorial-nav'}
+          aria-label="Main navigation"
+          id="main-navigation"
+        >
+          {[
+            ['#experience', 'Space tools'],
+            ['#attention', 'Home'],
+            ['#discover', 'Files & people'],
+            ['#privacy', 'Privacy'],
+          ].map(([href, label]) => (
+            <Link key={href} to={`/${href}`} onClick={() => setMenuOpen(false)}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <motion.div aria-hidden="true" className="page-progress" style={{ scaleX: scrollYProgress }} />
+      </motion.header>
       {children}
-      <footer className="editorial-footer">
-        <Link to="/" className="editorial-logo" aria-label="Veil home">
-          <VeilLogo />
-          <span>veil</span>
-        </Link>
-        <p>© {new Date().getFullYear()} Veil. A place where you define how you work.</p>
-        <div>
-          <Link to={PRIVACY_POLICY_PATH}>Privacy</Link>
-          <Link to={TERM_OF_SERVICE_PATH}>Terms</Link>
-          <a href={`mailto:${SUPPORT_EMAIL}`}>
-            Contact <ArrowUpRight size={13} />
+      <motion.footer initial={{ opacity: 0.7 }} whileInView={{ opacity: 1 }} className="editorial-footer">
+        <section className="footer-brand">
+          <Link to="/" className="editorial-logo" aria-label="Veil home">
+            <VeilLogo />
+            <span>veil</span>
+          </Link>
+          <p>
+            Veil is a workspace for conversations, meetings and shared projects. Use it in your browser or on desktop.
+          </p>
+        </section>
+        <nav aria-label="Explore Veil">
+          <strong>Explore Veil</strong>
+          <Link to="/#spaces">Sample Space</Link>
+          <Link to="/#experience">Channels & tools</Link>
+          <Link to="/#discover">Personal workspace</Link>
+          <Link to="/#manage">Space settings</Link>
+          <a href={APP_URL}>
+            Open Veil <ArrowUpRight size={14} />
           </a>
-          <a href="#top" aria-label="Back to top">
-            <ArrowRight className="back-top-icon" size={18} />
+        </nav>
+        <nav aria-label="Information">
+          <strong>Information</strong>
+          <Link to={PRIVACY_POLICY_PATH}>Privacy notice</Link>
+          <Link to={TERM_OF_SERVICE_PATH}>Terms of service</Link>
+          <a href={'mailto:' + SUPPORT_EMAIL}>Contact support</a>
+        </nav>
+        <div className="footer-base">
+          <small>© {new Date().getFullYear()} Veil</small>
+          <a href="#top">
+            Back to top <ArrowRight className="back-top-icon" size={14} />
           </a>
         </div>
-      </footer>
+      </motion.footer>
     </div>
   )
 }

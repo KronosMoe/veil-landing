@@ -1,337 +1,417 @@
-@import 'tailwindcss';
-@import './styles/root.css';
+@import './styles/legal.css';
 
 @font-face {
-  font-family: 'Noto Sans';
-  font-style: normal;
-  font-weight: 100 900;
+  font-family: PlexThai;
+  src: url('/fonts/ibm-plex-thai-looped/regular.woff2') format('woff2');
   font-display: swap;
-  src: url('/fonts/noto-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0E00-0E7F;
 }
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* ── Skeuomorphism design tokens ──────────────────────────────────────
-   Same tokens as the app (veil/src/global.css). Depth lives here so the
-   skeuo-* utilities below stay theme-aware without any dark: duplication.
-   Never hand-write an rgba() shadow in a component — change a token. */
+@font-face {
+  font-family: PlexThai;
+  src: url('/fonts/ibm-plex-thai-looped/semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
+@font-face {
+  font-family: PlexThai;
+  src: url('/fonts/ibm-plex-thai-looped/bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
 :root {
-  --radius-default: 0.25rem;
-  --skeuo-highlight: rgba(255, 255, 255, 0.7);
-  --skeuo-highlight-strong: rgba(255, 255, 255, 0.92);
-  --skeuo-shade-soft: rgba(15, 13, 10, 0.055);
-  --skeuo-shade: rgba(15, 13, 10, 0.12);
-  --skeuo-shade-strong: rgba(15, 13, 10, 0.2);
-  --skeuo-border: rgba(15, 13, 10, 0.17);
-
-  --surface-page: var(--color-gray-100);
-  --surface-card: var(--color-gray-50);
-  --surface-card-hover: var(--color-gray-100);
-  --surface-well: var(--color-gray-200);
-  --surface-bar: rgba(245, 245, 243, 0.92);
-  --glow-warm: rgba(201, 75, 44, 0.16);
-  --glow-cool: rgba(95, 119, 152, 0.16);
-  --hairline: rgba(255, 255, 255, 0.7);
-}
-
-.dark {
-  --color-gray-50: #fbfaf8;
-  --color-gray-100: #f5f4f0;
-  --color-gray-200: #e9e7e0;
-  --color-gray-300: #d8d5cc;
-  --color-gray-400: #b6b1a6;
-  --color-gray-500: #938e83;
-  --color-gray-600: #726e64;
-
-  --skeuo-highlight: rgba(255, 255, 255, 0.055);
-  --skeuo-highlight-strong: rgba(255, 255, 255, 0.11);
-  --skeuo-shade-soft: rgba(0, 0, 0, 0.28);
-  --skeuo-shade: rgba(0, 0, 0, 0.42);
-  --skeuo-shade-strong: rgba(0, 0, 0, 0.6);
-  --skeuo-border: rgba(0, 0, 0, 0.45);
-
-  --surface-page: var(--color-background);
-  --surface-card: var(--color-gray-900);
-  --surface-card-hover: var(--color-gray-800);
-  --surface-well: var(--color-gray-950);
-  --surface-bar: rgba(36, 35, 32, 0.9);
-  --glow-warm: rgba(201, 75, 44, 0.14);
-  --glow-cool: rgba(95, 119, 152, 0.14);
-  --hairline: rgba(255, 255, 255, 0.06);
-}
-
-/* Forward: raised control face (buttons, tiles, cards) */
-@utility skeuo-raised {
-  box-shadow:
-    inset 0 1px 0 var(--skeuo-highlight),
-    0 1px 2px var(--skeuo-shade-soft);
-}
-
-/* Forward control while pressed */
-@utility skeuo-pressed {
-  box-shadow:
-    inset 0 1px 3px var(--skeuo-shade),
-    inset 0 -1px 0 var(--skeuo-highlight);
-}
-
-/* Backward: recessed well (inputs, selected states) */
-@utility skeuo-inset {
-  box-shadow:
-    inset 0 1px 2px var(--skeuo-shade-soft),
-    0 1px 0 var(--skeuo-highlight);
-}
-
-/* Deep recessed tray */
-@utility skeuo-tray {
-  box-shadow:
-    inset 0 1px 3px var(--skeuo-shade-soft),
-    inset 0 -1px 0 var(--skeuo-highlight-strong);
-}
-
-/* Floating plate (cards, popovers) */
-@utility skeuo-plate {
-  box-shadow:
-    0 10px 28px -8px var(--skeuo-shade),
-    inset 0 1px 0 var(--skeuo-highlight);
-}
-
-/* Raised bar casting downward (headers) */
-@utility skeuo-header {
-  box-shadow:
-    0 1px 2px var(--skeuo-shade-soft),
-    inset 0 1px 0 var(--skeuo-highlight);
-}
-
-@theme {
-  --font-sans: var(--font-sans);
-
-  --color-primary-0: var(--color-primary-0);
-  --color-primary-50: var(--color-primary-50);
-  --color-primary-100: var(--color-primary-100);
-  --color-primary-200: var(--color-primary-200);
-  --color-primary-300: var(--color-primary-300);
-  --color-primary-400: var(--color-primary-400);
-  --color-primary-500: var(--color-primary-500);
-  --color-primary-600: var(--color-primary-600);
-  --color-primary-700: var(--color-primary-700);
-  --color-primary-800: var(--color-primary-800);
-  --color-primary-900: var(--color-primary-900);
-  --color-primary-950: var(--color-primary-950);
-
-  --color-secondary-50: var(--color-secondary-50);
-  --color-secondary-100: var(--color-secondary-100);
-  --color-secondary-200: var(--color-secondary-200);
-  --color-secondary-300: var(--color-secondary-300);
-  --color-secondary-400: var(--color-secondary-400);
-  --color-secondary-500: var(--color-secondary-500);
-  --color-secondary-600: var(--color-secondary-600);
-  --color-secondary-700: var(--color-secondary-700);
-  --color-secondary-800: var(--color-secondary-800);
-  --color-secondary-900: var(--color-secondary-900);
-  --color-secondary-950: var(--color-secondary-950);
-
-  --color-accent-50: var(--color-accent-50);
-  --color-accent-100: var(--color-accent-100);
-  --color-accent-200: var(--color-accent-200);
-  --color-accent-300: var(--color-accent-300);
-  --color-accent-400: var(--color-accent-400);
-  --color-accent-500: var(--color-accent-500);
-  --color-accent-600: var(--color-accent-600);
-  --color-accent-700: var(--color-accent-700);
-  --color-accent-800: var(--color-accent-800);
-  --color-accent-900: var(--color-accent-900);
-  --color-accent-950: var(--color-accent-950);
-
-  --color-gray-50: var(--color-gray-50);
-  --color-gray-100: var(--color-gray-100);
-  --color-gray-200: var(--color-gray-200);
-  --color-gray-300: var(--color-gray-300);
-  --color-gray-400: var(--color-gray-400);
-  --color-gray-500: var(--color-gray-500);
-  --color-gray-600: var(--color-gray-600);
-  --color-gray-700: var(--color-gray-700);
-  --color-gray-800: var(--color-gray-800);
-  --color-gray-900: var(--color-gray-900);
-  --color-gray-950: var(--color-gray-950);
-
-  --color-background: var(--color-background);
-
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-error: var(--color-error);
-  --color-info: var(--color-info);
-}
-
-html {
-  scroll-behavior: smooth;
+  --paper: #fafafa;
+  --window: #f4f4f4;
+  --control: #fff;
+  --ink: #1a1a1a;
+  --muted: #646464;
+  --line: rgb(13 13 13/0.1);
+  --hover: rgb(13 13 13/0.05);
+  --selected: rgb(13 13 13/0.08);
+  --action: #ae3821;
+  --over: #c94b2c;
+  --press: #8f2f1d;
+  --link: #ae3821;
+  --gutter: clamp(1rem, 4vw, 5rem);
+  --brand-ink: #000;
   color-scheme: light;
+  font:
+    400 100%/1.625 PlexThai,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 5rem;
 }
-
-html.dark {
+:root.dark {
   color-scheme: dark;
+  --brand-ink: #fff;
+  --paper: #0b0b0b;
+  --window: #111;
+  --control: #262626;
+  --ink: #fafafa;
+  --muted: #aaa;
+  --line: rgb(255 255 255/0.14);
+  --hover: rgb(255 255 255/0.06);
+  --selected: rgb(255 255 255/0.12);
+  --action: #8f2f1d;
+  --over: #ae3821;
+  --press: #752a1d;
+  --link: #ed9e89;
 }
-
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+dl,
+dd {
+  margin: 0;
+}
 body {
-  background-color: var(--surface-page);
-  color: var(--color-gray-800);
-  font-family: var(--font-sans);
   font-size: 0.875rem;
-  -webkit-font-smoothing: antialiased;
 }
-
-.dark body {
-  color: var(--color-gray-200);
+h1,
+h2,
+h3,
+strong,
+dt,
+summary {
+  font-weight: 600;
 }
-
-*:focus {
-  outline: none;
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-
-/* Keyboard users still get a ring — the reset above only hides mouse focus. */
-:focus-visible {
-  outline: 2px solid var(--color-primary-500);
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.5rem;
+}
+small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+p {
+  color: var(--muted);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--link);
   outline-offset: 2px;
-  border-radius: 0.5rem;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+::selection {
+  background: var(--selected);
 }
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.editorial-site {
+  width: 100%;
 }
-
-::-webkit-scrollbar-track {
-  background: transparent;
+.editorial-header,
+.editorial-footer,
+.header-actions,
+.editorial-logo,
+.editorial-nav,
+.editorial-button,
+.text-link,
+.quiet,
+.theme-toggle,
+.mobile-menu {
+  display: flex;
+  align-items: center;
 }
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-gray-300);
+.editorial-header {
+  min-height: 64px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  z-index: 5;
+  gap: 2rem;
+}
+.editorial-logo {
+  color: var(--brand-ink);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 7px;
+  text-decoration: none;
+}
+.editorial-logo svg {
+  width: 25px;
+  height: 25px;
+  color: var(--brand-ink);
+}
+.editorial-nav {
+  gap: 4px;
+  margin: auto;
+}
+.editorial-nav a,
+.editorial-footer a:not(.editorial-logo) {
+  font-size: 0.8125rem;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px;
   border-radius: 8px;
 }
-
-.dark ::-webkit-scrollbar-thumb {
-  background: var(--color-gray-800);
+.editorial-nav a:hover,
+.theme-toggle:hover,
+.mobile-menu:hover,
+.quiet:hover,
+.editorial-footer a:hover {
+  background: var(--hover);
+  color: var(--ink);
 }
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gray-400);
+.header-actions {
+  gap: 8px;
 }
-
-@layer components {
-  /* Raised panel — the workhorse surface of the page. */
-  .veil-card {
-    background: var(--surface-card);
-    border: 1px solid var(--skeuo-border);
-    border-radius: var(--radius-default);
-    box-shadow:
-      inset 0 1px 0 var(--skeuo-highlight),
-      0 1px 2px var(--skeuo-shade-soft);
-  }
-
-  .veil-card-interactive:hover {
-    background: var(--surface-card-hover);
-    box-shadow:
-      inset 0 1px 0 var(--skeuo-highlight-strong),
-      0 10px 24px -12px var(--skeuo-shade-strong);
-  }
-
-  /* Recessed well — used for insets inside a card, and for the FAQ tray. */
-  .veil-well {
-    background: var(--surface-well);
-    border: 1px solid var(--skeuo-border);
-    border-radius: var(--radius-default);
-    box-shadow:
-      inset 0 1px 3px var(--skeuo-shade-soft),
-      inset 0 -1px 0 var(--skeuo-highlight-strong);
-  }
-
-  /* Translucent raised bar for the sticky header. */
-  .veil-bar {
-    background: var(--surface-bar);
-    border-bottom: 1px solid var(--skeuo-border);
-    box-shadow:
-      0 1px 2px var(--skeuo-shade-soft),
-      inset 0 1px 0 var(--skeuo-highlight);
-    backdrop-filter: blur(16px);
-  }
-
-  /* Small pill used for eyebrows and trust badges. */
-  .veil-chip {
-    background: var(--surface-card);
-    border: 1px solid var(--skeuo-border);
-    border-radius: 9999px;
-    box-shadow:
-      inset 0 1px 0 var(--skeuo-highlight),
-      0 1px 3px var(--skeuo-shade);
-  }
-
-  /* Warm gradient wash behind hero and CTA sections. */
-  .veil-aurora {
-    background-image:
-      radial-gradient(60% 55% at 18% 12%, var(--glow-warm) 0%, transparent 70%),
-      radial-gradient(50% 50% at 82% 8%, var(--glow-cool) 0%, transparent 70%),
-      radial-gradient(70% 60% at 50% 100%, var(--glow-warm) 0%, transparent 75%);
-  }
-
-  /* Hairline grid, keeps large empty areas from feeling flat. */
-  .veil-grid {
-    background-image:
-      linear-gradient(to right, var(--skeuo-border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--skeuo-border) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
-  }
-
-  .veil-gradient-text {
-    color: var(--color-primary-600);
-  }
+.editorial-button,
+.quiet,
+.text-link {
+  display: inline-flex;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 36px;
 }
-
-/* Slide the new palette over a stationary snapshot of the previous theme. */
-html[data-theme-slide]::view-transition-group(root) {
-  animation: none;
+.editorial-button,
+.quiet {
+  justify-content: center;
+  border-radius: 8px;
+  padding: 5px 14px;
 }
-html[data-theme-slide]::view-transition-old(root),
-html[data-theme-slide]::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+.editorial-button,
+.segments button[aria-pressed='true'] {
+  background: var(--action);
+  color: white;
 }
-html[data-theme-slide]::view-transition-old(root) {
-  z-index: 1;
+.editorial-button:hover,
+.segments button[aria-pressed='true']:hover {
+  background: var(--over);
 }
-html[data-theme-slide]::view-transition-new(root) {
-  z-index: 2;
-  animation: theme-slide-right 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.editorial-button:active,
+.segments button[aria-pressed='true']:active {
+  background: var(--press);
 }
-html[data-theme-slide='light']::view-transition-new(root) {
-  animation-name: theme-slide-left;
+.quiet {
+  background: var(--window);
+  color: var(--link);
 }
-@keyframes theme-slide-right {
-  from {
-    clip-path: inset(0 0 0 100%);
+.text-link {
+  color: var(--link);
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+.theme-toggle,
+.mobile-menu {
+  justify-content: center;
+  border-radius: 8px;
+  min-width: 36px;
+  min-height: 36px;
+}
+.mobile-menu {
+  display: none;
+}
+.skip-content {
+  position: fixed;
+  left: 1rem;
+  top: -8rem;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--paper);
+}
+.skip-content:focus {
+  top: 1rem;
+}
+.back-top-icon {
+  transform: rotate(-90deg);
+}
+.missing {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: 70svh;
+  gap: 1rem;
+  width: 100%;
+  padding: clamp(3rem, 9vw, 10rem) var(--gutter);
+  background: var(--window);
+}
+.missing > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.missing > svg {
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .editorial-header {
+    min-height: 60px;
+    justify-content: space-between;
+    gap: 8px;
   }
-  to {
-    clip-path: inset(0);
+  .mobile-menu {
+    display: flex;
   }
-}
-@keyframes theme-slide-left {
-  from {
-    clip-path: inset(0 100% 0 0);
+  .editorial-nav {
+    display: none;
   }
-  to {
-    clip-path: inset(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme-slide]::view-transition-new(root) {
-    animation: none;
+  .editorial-nav.is-open {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    background: var(--paper);
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
   }
 }
-html.reduce-motion::view-transition-new(root) {
-  animation: none;
+@media (pointer: coarse) {
+  button,
+  a:not(p a),
+  summary,
+  .theme-toggle,
+  .mobile-menu,
+  .editorial-button,
+  .quiet,
+  .text-link {
+    min-height: 44px;
+  }
+  .theme-toggle,
+  .mobile-menu {
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+  button:active,
+  a:active {
+    transition-duration: 0ms;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
+.header-actions {
+  order: 2;
+}
+@media (max-width: 720px) {
+  .editorial-nav {
+    order: 3;
+  }
+}
+.editorial-header {
+  padding-inline: var(--gutter);
+}
+.page-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--action);
+  transform-origin: left;
+}
+.editorial-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+  border-top: 1px solid var(--line);
+  padding: clamp(40px, 5vw, 80px) var(--gutter) 24px;
+  background: var(--window);
+}
+.footer-brand .editorial-logo {
+  width: fit-content;
+  font-size: 2rem;
+}
+.footer-brand .editorial-logo svg {
+  width: 32px;
+  height: 32px;
+}
+.footer-brand p {
+  max-width: 35ch;
+  margin-top: 12px;
+}
+.editorial-footer nav {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.editorial-footer nav strong {
+  margin-bottom: 8px;
+}
+.editorial-footer a:not(.editorial-logo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+.footer-base {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.missing h1 {
+  font-size: clamp(3rem, 8vw, 8rem);
+}
+.missing p {
+  font-size: 1.125rem;
+}
+@media (max-width: 720px) {
+  .editorial-footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+  .editorial-header {
+    gap: 4px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .header-actions .editorial-button {
+    white-space: nowrap;
+  }
 }

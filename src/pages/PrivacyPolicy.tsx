@@ -4,88 +4,78 @@ import { PRIVACY_POLICY_PATH } from '@/constants/routes'
 const content = `
 This Privacy Notice is provided under the **Personal Data Protection Act B.E. 2562 (2019)** of Thailand, referred to here as the PDPA. It explains what personal data Veil collects, why, on what lawful basis, and how you can exercise the rights the PDPA gives you.
 
-### 1. Data controller
+### 1. Who handles your information
 
-Veil is the **Data Controller** for the personal data described here. Veil operates the website at veil.in.th and the application at app.veil.in.th.
+**Phubordin Poolnai (ภูบดินทร์ พูลหน่าย)** operates Veil with a team and is the named data controller for the Veil website and service described in this notice. Veil is the project name. If you use an independently operated installation, contact its operator about how it handles your data.
 
-You can reach us about anything in this notice, including any request to exercise your rights, at **support@veil.in.th**.
+**Postal address:** 299/1 Mala Biang Road, Nai Mueang, Mueang Phitsanulok District, Phitsanulok 65000, Thailand.
 
-### 2. Personal data we collect
+For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th).
 
-**Data you give us when you register**
+### 2. What Veil collects and why
 
-- Email address
-- Username, and optionally a display name, short biography and profile image
-- Your password, retained only as a cryptographic hash
-- If you enable two-factor authentication, an authenticator secret or passkey credential
+**Your account and devices.** To create and secure an account, Veil needs your email address, username and sign-in credentials. We store a password hash, verification records, and, if you set them up, authenticator or passkey credentials and hashed backup codes. Security records include device and session identifiers, sign-in IP addresses, device descriptions, timestamps and device authorisation or revocation. You can browse the public website without registering.
 
-**Data generated as you use Veil**
+**Your profile and preferences.** You may provide a display name, photo, biography, name pronunciation, time zone or custom status. We use your profile and presence to identify you to other members. Settings include profile visibility, language, appearance, notification choices, Inbox personalisation and Space activity tracking. Turning off Space activity tracking stops new visits being saved for Home. Earlier visits remain. Hiding profile details hides your biography, pronunciation and local time from other members. Your name and avatar remain visible.
 
-- Content you create — messages, file attachments, announcements, polls, Q&A posts and whiteboards — held in encrypted form as described in section 4
-- The Spaces, channels and conversations you belong to
-- Authentication records, including timestamps and the IP address a sign-in came from
-- Technical data your browser transmits with each request, such as browser type and version
-- A push notification subscription, only where you have enabled notifications
+**Your work and conversations.** We handle the messages, replies, reactions, poll responses, uploads, saved Files, drawings, announcements, questions, tasks, assignments, event details and meeting interactions you create. Other people may also mention you, invite you, assign work to you or include information about you in a post or report.
 
-**Data we do not collect**
+**Delivery and activity.** We use Space and channel memberships, roles, invitations, recipient and device identifiers, timestamps, read state, mentions, task deadlines and notification preferences to determine who can receive an item and where it belongs in Inbox. For calls and meetings we process participant identifiers, connection and timing information, and the audio, video or screen content you choose to transmit. If you enable push notifications, we store the subscription or device token needed to deliver them.
 
-We do not ask for your telephone number, your contact list, your identification documents or your legal name. We do not collect the special categories of personal data described in section 26 of the PDPA, and you should not post such data into Veil.
+**Space administration and support.** We keep records of permissions, moderation reports and submitted evidence, decisions and administrative actions. Space insights use membership and posting activity to show counts and trends. If you contact support or request a Team plan, we receive the contact details, request and correspondence you provide.
+
+**Connected services.** When an authorised member connects an app, we process the provider and Space identifiers, connection credentials and permissions, configured channel routes and delivery or action records. Depending on the feature, this may include a resource link and its preview, task details being synchronised, or an incoming webhook payload.
 
 ### 3. Purposes and lawful bases
 
 The PDPA requires a lawful basis for each purpose. Ours are:
 
-- **Performance of a contract (s.24(3))** — creating and maintaining your account, delivering your messages, operating Spaces and channels, and providing the service you signed up for.
-- **Legitimate interests (s.24(5))** — keeping the service secure and available, retaining authentication records to detect unauthorised access, preventing abuse, and diagnosing faults. We have weighed these against your rights and freedoms.
+- **Performance of a contract (s.24(3))** — creating and maintaining your account, delivering your messages, operating Spaces and channels, carrying calls, providing the connected features you request, and responding to support and plan requests.
+- **Legitimate interests (s.24(5))** — keeping the service secure and available, retaining authentication records to detect unauthorised access, investigating reports, maintaining audit records, and diagnosing faults. We have weighed these against your rights and freedoms.
 - **Consent (s.19)** — push notifications, and any optional profile information you choose to provide. You may withdraw consent at any time under section 19 paragraph five, and withdrawal is as easy as giving it. Withdrawal does not affect processing carried out before it.
 - **Legal obligation (s.24(6))** — where Thai law requires us to retain or disclose data.
 
-We do not use your personal data for advertising, profiling or automated decision-making that produces legal effects.
+Inbox personalisation helps organise your activity. We do not use your personal data for advertising or for automated decisions that produce legal effects.
 
-### 4. How your content is protected
+### 4. What end-to-end encryption protects
 
-Private conversations that display Veil's **end-to-end encrypted** badge use a per-device encryption model. The sender's device creates an encrypted message envelope for each registered recipient device using X3DH key agreement and a Double Ratchet session. Veil's messaging service stores and routes those encrypted envelopes rather than a readable message body.
+Veil uses **end-to-end encryption** for private chat and for Space conversations operating in end-to-end encrypted mode. The participating devices can read the protected content. Veil stores and delivers encrypted messages and files. A Space using server-managed channel keys has a different protection boundary because Veil can access those keys.
 
-Attachments sent through those private conversations are encrypted before upload with a generated attachment key. That key is delivered to recipient devices inside encrypted message envelopes. A user may also create an optional PIN-protected encrypted archive for private-conversation history recovery on a new device.
+Private call media and meeting media in end-to-end encrypted Spaces use end-to-end encryption. Other Space meetings use transport encryption to the media service. In-call interactions such as polls, reactions and raised hands have a separate delivery path and do not inherit the media guarantee.
 
-Space channels use a different model. Channel content is encrypted by the client with a shared symmetric channel key. In channel-encryption mode, Veil infrastructure may hold that shared key so the content does not have the same per-device end-to-end guarantee as a private conversation. We therefore do not describe all Space content as end-to-end encrypted.
+Even in an encrypted conversation, Veil needs account and device identifiers, membership and delivery information to connect participants and route messages. A recipient can save what they see or choose to submit readable evidence in a report. Information you send to a connected service is available to that service.
 
-Sensitive account fields — your two-factor secret, push subscription details and attachment filenames — are separately encrypted in the database.
+Authorised devices hold the keys needed to open encrypted history. If you set up PIN-protected recovery, Veil stores encrypted recovery material. Keep your recovery information safe. Restoring access to your account alone may not restore your history.
 
-Authentication is handled by Veil's own OpenID Connect provider, an industry-standard protocol, rather than credentials passed directly to the application.
+### 5. Who can receive information
 
-Voice and video calls are encrypted in transit and routed through a media server so participants remain synchronised. Calls are not represented as using the private-message per-device envelope model.
+- **People you share with.** Conversation participants and members with channel access can receive what you share. In a cross-Space channel, this includes authorised members of the partner Space. People who share a Space with you can find you in People.
+- **Space administrators and moderators.** Their permissions determine which membership details, reports, audit events and Space insights they can view. A report can include content the reporter chooses to disclose.
+- **Service providers.** Email providers deliver verification and account messages. Browser or operating system push providers handle notifications if you enable them. Media services route calls, and object storage holds uploaded files. When you open the GIF picker, your device connects to KLIPY to load results. KLIPY receives your IP address and any search terms you enter.
+- **Apps and webhook destinations.** An enabled integration exchanges the information needed for the requested preview, action, event delivery or task sync. The external provider handles the information it receives under its own policy. Check the destination and permissions before connecting an app or sending content.
+- **Authorities.** We may disclose information in response to a lawful order or other legal obligation.
 
-### 5. Disclosure to third parties
+We do not sell or rent personal data, use your content to train models, or use personal data for advertising.
 
-We do not sell, rent or trade personal data. We disclose it only to processors acting on our instructions, and only as needed to run the service:
+### 6. Hosting and cross-border transfers
 
-- **Object storage** for encrypted file attachments and whiteboard assets, operated by us
-- **A GIF provider**, which receives your search terms when you use the GIF picker
-- **Push notification services** provided by your browser or operating system, where you have enabled notifications
-- **An email provider**, for verification codes, security notices and account correspondence
+Veil currently uses no hosting platform for its frontend or backend services. We plan to use **Sundae VPS** and **RDCW** for hosting. The production hosting locations have yet to be confirmed.
 
-We may also disclose personal data where required by Thai law, a court order or a lawful request from a competent authority.
+When you use features such as push notifications, email, GIF search or a connected app, the providers involved may process information outside Thailand. When Veil transfers personal data abroad, we apply the safeguards or other transfer basis required by sections 28 and 29 of the PDPA. You can ask us about the arrangements for a particular service.
 
-There is no advertising network, analytics product or tracking technology operating on this site or in the application.
+### 7. Cookies, local storage and controls
 
-### 6. Cross-border transfer
+Veil uses session cookies and locally stored credentials to sign you in. A client’s local database holds device encryption material and may retain conversation history. Local preferences include theme, layout and selected audio devices. The public website remembers your theme choice.
 
-Our servers are located in **Thailand**. Where a processor named above operates outside Thailand, any transfer is made in accordance with sections 28 and 29 of the PDPA, on the basis of adequate protection or appropriate safeguards.
+You can disable push notifications, adjust quiet hours, hide optional profile details, and change Inbox personalisation and Space activity settings. Removing browser or app data can also remove local keys or history. Check your recovery options before clearing a device.
 
-### 7. Cookies and local storage
+### 8. Retention and account deletion
 
-- A session cookie maintains your signed-in state on the web; the desktop application stores an equivalent token locally
-- Your browser's local database holds encryption keys so the application can decrypt your conversations
-- Local storage retains preferences such as theme, accent colour, audio devices and layout
+Account details and preferences are used while your account is active. Shared content generally remains available until it is deleted or its retention setting expires. A Space text channel can expire messages after one day, seven days, one month, six months or one year. A saved attachment can remain in Files after its original message expires. Removing a post cannot erase a recipient’s download or a copy already sent to another service. Meeting interactions such as chat and polls are cleared when the meeting ends unless the room is set to keep its history.
 
-None of this is used to profile you or to track you across other websites.
+We use session and security records to authenticate devices, investigate abuse and meet legal obligations. The Space audit history available to administrators depends on the plan. Its viewing window is 30 days on Free and 365 days on Team.
 
-### 8. Retention
-
-We retain your content until you or your Space deletes it. Authentication records are retained for a limited period for security purposes.
-
-When you request deletion of your account, deletion is scheduled **fourteen days** ahead. Signing in during that period cancels it. After the period ends, your account and the personal data attached to it are erased. Your display name is retained in archived form so that messages you authored continue to show an author for other participants in those conversations.
+You can request account deletion in the app. Signing back in during the **14-day grace period** cancels the request. When deletion is finalised, Veil removes the active account, sessions, preferences, push subscriptions and Space memberships. Shared records may remain. A deleted-account record retains your account identifier, username, creation and deletion dates, and any legacy account key material held for that account. Other participants can see “Deleted account” on historical records. Veil has not yet published retention periods for production backups or operational logs. The 14-day account deletion grace period applies to the account deletion request.
 
 ### 9. Your rights under the PDPA
 
@@ -101,11 +91,11 @@ Subject to the conditions and exceptions in the Act, you have the right to:
 - **Withdraw consent** at any time, where consent is our basis (s.19)
 - **Lodge a complaint** with the Office of the Personal Data Protection Committee (s.73)
 
-To exercise any of these, write to **support@veil.in.th**. We will respond within **thirty days** of receiving your request, as required by the Act. If we cannot act on a request, we will tell you why and record the reason.
+To exercise any of these, write to [support@veil.in.th](mailto:support@veil.in.th). We will respond within **thirty days** of receiving your request. If we cannot act on a request, we will tell you why and record the reason.
 
 ### 10. Security measures
 
-We apply appropriate technical and organisational measures under section 37 of the Act, including encryption in transit and at rest, hashed passwords, optional two-factor authentication, access controls on our infrastructure, and logging of administrative access. Where a data breach poses a risk to your rights and freedoms, we will notify the Office of the Personal Data Protection Committee within **seventy-two hours** of becoming aware of it, and will notify you where the risk is high, as section 37(4) requires.
+We apply appropriate technical and organisational measures under section 37 of the Act, including encrypted connections, password hashing, optional two-factor authentication, device authorisation, role-based access controls and audit records of administrative actions. Where a data breach poses a risk to your rights and freedoms, we will notify the Office of the Personal Data Protection Committee without delay and, where feasible, within **72 hours** of becoming aware of it. If the risk is high, we will also notify affected people without delay and describe steps they can take.
 
 ### 11. Children
 
@@ -117,7 +107,7 @@ Where we make a material change, we will notify you through the application or b
 
 ### 13. Contact and complaints
 
-Write to **support@veil.in.th** for any privacy question or to exercise a right.
+Write to [support@veil.in.th](mailto:support@veil.in.th) for any privacy question or to exercise a right.
 
 If you are not satisfied with our response, you may complain to the **Office of the Personal Data Protection Committee (PDPC)**, Ministry of Digital Economy and Society, Bangkok, Thailand.
 `
@@ -128,21 +118,21 @@ export default function PrivacyPolicy() {
       title="Privacy Notice"
       description="How Veil collects and protects your personal data under Thailand's Personal Data Protection Act (PDPA) — lawful bases, retention, cross-border transfer, and how to exercise your rights."
       path={PRIVACY_POLICY_PATH}
-      lastUpdated="21 September 2026"
+      lastUpdated="4 December 2026"
       content={content}
       summary={
         <>
           <p>
-            We collect the little we need to run an account: an email, a username, and the encrypted content you create.
-            No phone number, no contacts, no legal name.
+            Veil uses account, device and activity information to sign you in, deliver conversations and control access
+            to shared work.
           </p>
           <p>
-            Private conversations with the end-to-end encrypted badge are sealed into a separate envelope for each
-            recipient device. Space channels use shared channel keys, and calls are encrypted in transit.
+            Private chats use end-to-end encryption. Your recipients, Space settings and any apps you connect affect who
+            can see what you share.
           </p>
           <p>
-            No ads, no analytics products, no trackers, and nothing sold to anyone. Under the PDPA you can access,
-            correct, export or erase your data by writing to us — we answer within thirty days.
+            You can manage privacy settings, request your data or close your account. Shared content and some historical
+            records can outlast account deletion.
           </p>
         </>
       }

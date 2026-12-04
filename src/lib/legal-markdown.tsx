@@ -11,17 +11,13 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       const key = `${keyPrefix}-${index}`
 
       if (part.startsWith('**') && part.endsWith('**')) {
-        return (
-          <strong key={key} className="font-semibold text-gray-900 dark:text-white">
-            {part.slice(2, -2)}
-          </strong>
-        )
+        return <strong key={key}>{part.slice(2, -2)}</strong>
       }
 
       const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
       if (link) {
         return (
-          <a key={key} href={link[2]} className="text-primary-500 underline underline-offset-2">
+          <a key={key} href={link[2]}>
             {link[1]}
           </a>
         )
@@ -43,11 +39,9 @@ export function renderLegalMarkdown(source: string): ReactNode[] {
     if (bullets.length === 0) return
 
     blocks.push(
-      <ul key={`ul-${blocks.length}`} className="mt-2 mb-4 space-y-1.5 pl-5">
+      <ul key={`ul-${blocks.length}`}>
         {bullets.map((bullet, index) => (
-          <li key={bullet} className="list-disc text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            {renderInline(bullet, `li-${blocks.length}-${index}`)}
-          </li>
+          <li key={bullet}>{renderInline(bullet, `li-${blocks.length}-${index}`)}</li>
         ))}
       </ul>,
     )
@@ -70,34 +64,16 @@ export function renderLegalMarkdown(source: string): ReactNode[] {
       if (line.length === 0) return
 
       if (line.startsWith('### ')) {
-        blocks.push(
-          <h3
-            key={`h3-${blocks.length}`}
-            className="mt-8 mb-2 text-base font-bold text-gray-900 first:mt-0 dark:text-white"
-          >
-            {line.slice(4)}
-          </h3>,
-        )
+        blocks.push(<h3 key={`h3-${blocks.length}`}>{line.slice(4)}</h3>)
         return
       }
 
       if (line.startsWith('## ')) {
-        blocks.push(
-          <h2
-            key={`h2-${blocks.length}`}
-            className="mt-10 mb-3 text-xl font-bold text-gray-900 first:mt-0 dark:text-white"
-          >
-            {line.slice(3)}
-          </h2>,
-        )
+        blocks.push(<h2 key={`h2-${blocks.length}`}>{line.slice(3)}</h2>)
         return
       }
 
-      blocks.push(
-        <p key={`p-${blocks.length}`} className="mb-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-          {renderInline(line, `p-${blocks.length}`)}
-        </p>,
-      )
+      blocks.push(<p key={`p-${blocks.length}`}>{renderInline(line, `p-${blocks.length}`)}</p>)
     })
 
   flushBullets()

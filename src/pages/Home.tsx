@@ -5,8 +5,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Veil — A place where you define how you work."
-        description="Everything happens in a Space. Compose your conversations, meetings, ideas and shared work. Veil helps surface what deserves your attention."
+        title="Veil — Keep the work with the conversation."
+        description="Chat, meet, sketch and track tasks together in a Veil Space. Keep decisions, files and people together as the work moves forward."
         path="/"
       />
       <VeilLanding />
