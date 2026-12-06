@@ -1,49 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
-import { Pause, Play } from '@/assets/icons/veil'
 import { useTheme } from '@/hooks/use-theme'
 import type { ClipSource } from '@/content/site'
 import { cn } from '@/lib/utils'
 
-/** A recorded product loop that follows the page theme and only plays while it is on screen. */
+/** A recorded product loop that follows the page theme and plays on repeat once it nears the screen. */
 export default function Clip({ clip, eager = false, className }: { clip: ClipSource; eager?: boolean; className?: string }) {
   const theme = useTheme()
   const reduce = useReducedMotion()
-  const video = useRef<HTMLVideoElement>(null)
-  const near = useInView(video, { margin: '300px 0px' })
-  const visible = useInView(video, { amount: 0.2 })
-  // null follows the visitor's motion setting; a click overrides it.
-  const [choice, setChoice] = useState<boolean | null>(null)
-  const playing = choice ?? !reduce
+  const box = useRef<HTMLDivElement>(null)
+  const near = useInView(box, { once: true, margin: '600px 0px' })
   const src = `/showcase/${clip.name}-${theme}`
-
-  useEffect(() => {
-    const element = video.current
-    if (!element) return
-    if (playing && visible) element.play().catch(() => setChoice(false))
-    else element.pause()
-  }, [playing, visible, src])
-
+  const load = eager || near
   return (
-    <div className={cn('clip', className)} style={{ aspectRatio: clip.ratio }} data-paused={!playing}>
+    <div ref={box} className={cn('clip', className)} style={{ aspectRatio: clip.ratio }}>
+      {/* Remounts when the theme or load state changes, so the new sources autoplay from the start. */}
       <video
-        ref={video}
-        src={src + '.webm'}
+        key={load ? src : 'idle'}
         poster={src + '.webp'}
-        preload={eager || near ? 'auto' : 'none'}
         aria-label={clip.label}
+        autoPlay={!reduce}
+        preload={load ? 'auto' : 'none'}
         muted
         loop
         playsInline
-      />
-      <button
-        type="button"
-        className="clip-toggle"
-        aria-label={playing ? 'Pause video' : 'Play video'}
-        onClick={() => setChoice(!playing)}
       >
-        {playing ? <Pause size={14} /> : <Play size={14} />}
-      </button>
+        {load && <source src={src + '.webm'} type="video/webm" />}
+        {load && <source src={src + '.mp4'} type='video/mp4; codecs="hvc1"' />}
+      </video>
     </div>
   )
 }

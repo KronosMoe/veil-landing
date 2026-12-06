@@ -76,7 +76,8 @@ for anything scroll-*linked* — `useScroll` + `useTransform` fed through
 them honours `useReducedMotion` by dropping the transform.
 
 Product clips go through `src/components/landing/clip.tsx`, which follows the
-page theme, plays only on screen and carries a pause button.
+page theme and plays on a loop from the moment it nears the screen (WebM, with an
+HEVC `.mp4` fallback for Safari).
 
 ### Theming
 

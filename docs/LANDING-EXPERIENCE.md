@@ -21,16 +21,18 @@ other, and cropped to the part of the screen the section is about.
 
 ## Clips
 
-`public/showcase/<name>-light.webm` and `<name>-dark.webm`, each with a `.webp`
-poster. `src/components/landing/clip.tsx` picks the file for the page theme, so
-toggling the theme swaps every clip. A clip only plays while it is on screen,
-loads nothing until it is near, and has a pause button. With reduced motion a
-clip starts paused on its poster and plays only when asked.
+`public/showcase/<name>-light` and `<name>-dark`, each as a VP9 `.webm`, an HEVC
+`.mp4` for Safari, and a `.webp` poster. `src/components/landing/clip.tsx` picks
+the files for the page theme, so toggling the theme swaps every clip. Clips load
+nothing until they near the screen, then autoplay on a loop with no controls.
+With reduced motion a clip stays on its poster.
 
 The clips were recorded from the dev stack with Playwright: one persistent
 browser profile per person (Mali, Krit, Sam, June) driving the app, and two
 extra camera profiles for Mali (light and dark) recording through CDP
-screencast at 2x. Each loop crossfades its last second into its first.
+screencast at 2x. Each loop crossfades its last second into its first. Loading states (message
+skeletons, call connecting, the screen-share spinner) were trimmed out, so a
+re-record has to trim them again.
 To re-record one, keep the crop and length similar so the frame ratios in
 `src/content/site.ts` still match.
 
