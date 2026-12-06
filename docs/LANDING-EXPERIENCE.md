@@ -4,6 +4,17 @@ The home route shows Veil working, not described. Every product section is a
 looping recording of the real app, made with real accounts talking to each
 other, and cropped to the part of the screen the section is about.
 
+## The story the copy tells
+
+Work gets scattered and decisions get lost between tools. Veil keeps people,
+talk and files in one Space (hero, Space), keeps a conversation private when it
+should be (Private), asks for less of your attention (Inbox, the Attention-less
+Inbox), lets each team shape the Space around how it works (Channels, Your
+Space your way), reaches partners without adding guests (Cross-Space) and takes
+in the tools a team already uses (Apps). Headings and body copy start from the
+problem; the clips are the proof. The copy never compares Veil with other
+products, and never narrates the people in a clip (Studio North is demo data).
+
 ## Sections, in order
 
 1. **Hero** — the whole app window: three people reviewing a print proof.

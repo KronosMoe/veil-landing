@@ -22,7 +22,7 @@ export type ClipSource = { name: string; label: string; ratio: number }
 
 export const HERO = {
   lines: ['Keep the work', 'with the conversation.'],
-  body: 'Chat, meet, sketch and plan in one Space. When the call ends, the decisions, files and people are still together.',
+  body: 'Work gets scattered across chats, calls and boards, and decisions get lost in between. Veil keeps the people, the talk and the files in one Space, and only asks for your attention when it matters.',
   clip: {
     name: 'hero',
     label: 'Mali, Krit and Sam reviewing a print proof in the Studio North Space',
@@ -31,13 +31,13 @@ export const HERO = {
 }
 
 export const SPACE = {
-  title: ['One Space,', 'everyone in it.'],
-  body: 'Studio North is getting an invitation printed. Three people, one Space, and the right room for each part of the job.',
+  title: ['One job,', 'one Space.'],
+  body: 'Real work moves between talking, sketching and meeting. A Space gives the team a room for each, so nobody has to leave it to finish the job.',
   steps: [
     {
       channel: 'chat',
       label: 'Chat',
-      text: 'Krit posts the proof, Sam reacts and Mali mentions the person who needs to act. Everyone reads the same version, and the chat is end-to-end encrypted.',
+      text: 'Talk it through where the work is. Share the file, reply in a thread, mention the person who needs to act. Everyone reads the same version, and the chat is end-to-end encrypted.',
       clip: {
         name: 'space-chat',
         label: 'Three people discussing a print proof in a chat channel',
@@ -47,28 +47,28 @@ export const SPACE = {
     {
       channel: 'whiteboard',
       label: 'Whiteboard',
-      text: 'Two people sketch the launch on one board at the same time, on a canvas powered by Excalidraw. The board stays in the Space for whoever picks it up next.',
+      text: 'When words are not enough, sketch it together. Everyone draws on one board at the same time, on a canvas powered by Excalidraw, and the board stays in the Space for whoever picks it up next.',
       clip: { name: 'space-whiteboard', label: 'Two people drawing on a shared whiteboard', ratio: 1600 / 1000 },
     },
     {
       channel: 'meeting',
       label: 'Meeting',
-      text: 'Open the meeting channel to talk it through. Voice, video and screen sharing are one click away, and the meeting is end-to-end encrypted like the chat.',
+      text: 'Then settle it face to face. Voice, video and screen sharing open from the same Space, and the meeting is end-to-end encrypted like the chat.',
       clip: { name: 'space-meeting', label: 'A meeting with a shared screen showing the proof', ratio: 1600 / 1192 },
     },
   ] satisfies { channel: ChannelType; label: string; text: string; clip: ClipSource }[],
 }
 
 export const PRIVATE = {
-  title: ['Just the', 'two of you.'],
-  body: 'Private chats are end-to-end encrypted, and so is a call you start from one. Share your screen without leaving the conversation.',
+  title: ['Some talks are', 'just for two.'],
+  body: 'Not everything belongs in a channel. Private chats are end-to-end encrypted, and so is a call you start from one, screen sharing included.',
   chat: { name: 'dm-chat', label: 'A private chat between Mali and Krit', ratio: 1600 / 1258 },
   call: { name: 'dm-call', label: 'Mali and Krit on a call while Krit shares the print proof', ratio: 1600 / 486 },
 }
 
 export const INBOX = {
-  title: ['Only what', 'needs you.'],
-  body: 'Veil does not ask for your attention every time someone types. It keeps the few things that need you in one place.',
+  title: ['An Inbox that', 'asks for less.'],
+  body: 'Veil’s Attention-less Inbox keeps the few things that need you in one place and lets everything else wait in its channel. You choose when to catch up, not the app.',
   clip: { name: 'inbox', label: 'Mentions arriving under Attention required on Home', ratio: 1600 / 778 },
   points: [
     { label: 'Attention required', text: 'A mention or a request waits on Home until you deal with it.' },
@@ -81,8 +81,8 @@ export const INBOX = {
 }
 
 export const CHANNELS = {
-  title: ['Six channel types,', 'each built for its job.'],
-  body: 'Pick the type when you create a channel and it arrives with the tools that kind of work needs. Group channels into categories and choose who can see each one.',
+  title: ['Shape the Space', 'around your work.'],
+  body: 'No two teams work the same way. Pick a type for each channel and it arrives with the tools that kind of work needs, group channels into categories and choose who can see each one, so the Space looks the way your team works.',
   clip: { name: 'channels', label: 'Mali creating a Blog channel and a Forum channel', ratio: 1280 / 982 },
   types: [
     { channel: 'chat', label: 'Chat', text: 'Messages, threads, reactions and files.' },
@@ -99,8 +99,8 @@ export const CHANNELS = {
 }
 
 export const CROSS_SPACE = {
-  title: ['Work with', 'another Space.'],
-  body: 'Share one channel with a partner team. Their owner connects it from a link, both Spaces see the same conversation, and neither Space gains any members.',
+  title: ['Work with partners,', 'without adding guests.'],
+  body: 'Share one channel with a partner team. Their owner connects it from a link and both Spaces see the same conversation. Neither Space gains any members, so each team stays in its own Space.',
   spaces: ['Studio North', 'Paper & Pulp'],
   channel: 'paper-and-pulp',
   clip: {
@@ -111,7 +111,7 @@ export const CROSS_SPACE = {
 }
 
 export const THEMES = {
-  title: ['Make it', 'yours.'],
+  title: ['Your Space,', 'your way.'],
   body: 'Light or dark, twelve ready-made themes, an accent of your own and three densities. Veil changes the moment you pick.',
   clip: {
     name: 'theme',
@@ -136,8 +136,8 @@ export const THEMES = {
 }
 
 export const APPS = {
-  title: ['Bring your', 'tools in.'],
-  body: 'Add the tools your Space already uses from its app catalogue. Apps never read messages; members choose what to send them.',
+  title: ['Keep your tools', 'in the conversation.'],
+  body: 'Bring updates from the tools your team already uses into the channel where the work is discussed. Apps never read messages; members choose what to send them.',
   catalogue: { name: 'apps', label: 'The app catalogue in Space settings', ratio: 1600 / 1000 },
   webhook: { name: 'webhook', label: 'A print queue webhook posting updates into a channel', ratio: 1280 / 1006 },
   webhookText: 'Not listed? Anything that can send a webhook can post into a channel.',
