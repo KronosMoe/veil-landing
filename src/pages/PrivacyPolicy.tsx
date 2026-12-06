@@ -1,5 +1,6 @@
 import LegalLayout from '@/components/legal/legal-layout'
 import { PRIVACY_POLICY_PATH } from '@/constants/routes'
+import { ROUTE_META } from '@/content/route-meta'
 
 const content = `
 This Privacy Notice is provided under the **Personal Data Protection Act B.E. 2562 (2019)** of Thailand, referred to here as the PDPA. It explains what personal data Veil collects, why, on what lawful basis, and how you can exercise the rights the PDPA gives you.
@@ -114,7 +115,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalLayout
       title="Privacy Notice"
-      description="How Veil collects and protects your personal data under Thailand's Personal Data Protection Act (PDPA) — lawful bases, retention, cross-border transfer, and how to exercise your rights."
+      description={ROUTE_META[PRIVACY_POLICY_PATH].description}
       path={PRIVACY_POLICY_PATH}
       lastUpdated="6 December 2026"
       content={content}

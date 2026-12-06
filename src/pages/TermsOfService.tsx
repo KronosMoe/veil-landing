@@ -1,5 +1,6 @@
 import LegalLayout from '@/components/legal/legal-layout'
 import { TERM_OF_SERVICE_PATH } from '@/constants/routes'
+import { ROUTE_META } from '@/content/route-meta'
 
 const content = `
 ### 1. The short of it
@@ -95,7 +96,7 @@ export default function TermsOfService() {
   return (
     <LegalLayout
       title="Terms of Service"
-      description="The agreement between you and Veil, in plain English: what the service is, what your account is responsible for, what you may not do, and what we owe each other under Thai law."
+      description={ROUTE_META[TERM_OF_SERVICE_PATH].description}
       path={TERM_OF_SERVICE_PATH}
       lastUpdated="6 December 2026"
       content={content}

@@ -4,6 +4,7 @@ import { Check, Copy, Send } from '@/assets/icons/veil'
 import Seo from '@/components/seo'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { CONTACT_PATH } from '@/constants/routes'
+import { ROUTE_META } from '@/content/route-meta'
 import { CONTACT_TOPICS, SOCIAL, SUPPORT_EMAIL } from '@/content/site'
 
 const RISE = { hidden: { opacity: 0, y: 16 }, shown: { opacity: 1, y: 0 } }
@@ -35,8 +36,8 @@ export default function Contact() {
   return (
     <EditorialShell>
       <Seo
-        title="Contact — Veil"
-        description="Write to Veil about a question, your account, a bug or a privacy request. Email support@veil.in.th or use the form."
+        title={ROUTE_META[CONTACT_PATH].title}
+        description={ROUTE_META[CONTACT_PATH].description}
         path={CONTACT_PATH}
       />
       <motion.main

@@ -109,6 +109,13 @@ Organization/WebSite/SoftwareApplication JSON-LD. Per-route metadata comes from
 into `<head>`. `public/robots.txt` and `public/sitemap.xml` list the four
 indexable URLs; add a route there when you add one.
 
+Title and description for the legal and contact routes live in
+`src/content/route-meta.ts`. The `route-heads` plugin in `vite.config.ts` reads
+it at build time and writes `dist/<route>/index.html` with that route's head, so
+crawlers that skip JS (Facebook, LinkedIn, Slack) get the right tags. The body is
+still empty until JS runs — it is not full prerendering. Bump `lastmod` in the
+sitemap when a page's content changes.
+
 ## Code Style
 
 - Path alias: `@/` maps to `src/` (configured in both vite.config.ts and tsconfig)
