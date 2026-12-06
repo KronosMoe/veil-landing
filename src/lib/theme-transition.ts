@@ -37,13 +37,10 @@ export function transitionTheme(dark: boolean, reducedMotion = false, onApplied 
   try {
     active = document.startViewTransition(apply)
     void active.ready.catch(() => {})
-    void active.finished.then(
-      () => {
-        restoreScroll()
-        cleanup()
-      },
-      cleanup,
-    )
+    void active.finished.then(() => {
+      restoreScroll()
+      cleanup()
+    }, cleanup)
   } catch {
     apply()
     cleanup()

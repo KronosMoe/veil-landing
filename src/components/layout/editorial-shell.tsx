@@ -2,7 +2,7 @@ import { motion, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Menu, X } from '@/assets/icons/veil'
-import { APP_URL } from '@/content/site'
+import { APP_URL, SOCIAL } from '@/content/site'
 import { CONTACT_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
 import ThemeToggle from '../ui/theme-toggle'
 import { VeilLogo } from '../landing/veil-logo'
@@ -69,6 +69,9 @@ export default function EditorialShell({ children, className = '' }: { children:
               {label}
             </Link>
           ))}
+          <Link to={CONTACT_PATH} onClick={() => setMenuOpen(false)}>
+            Contact
+          </Link>
         </nav>
         <motion.div aria-hidden="true" className="page-progress" style={{ scaleX: scrollYProgress }} />
       </motion.header>
@@ -100,6 +103,11 @@ export default function EditorialShell({ children, className = '' }: { children:
           <Link to={PRIVACY_POLICY_PATH}>Privacy notice</Link>
           <Link to={TERM_OF_SERVICE_PATH}>Terms of service</Link>
           <Link to={CONTACT_PATH}>Contact</Link>
+          {SOCIAL.map(([network, url]) => (
+            <a key={network} href={url} target="_blank" rel="noreferrer">
+              {network} <ArrowUpRight size={14} />
+            </a>
+          ))}
         </nav>
         <div className="footer-base">
           <small>© {new Date().getFullYear()} Veil</small>

@@ -386,10 +386,10 @@ export default function VeilLanding() {
         >
           <LockKeyhole size={34} />
           <div>
-            <h2>End-to-end encrypted chat</h2>
+            <h2>End-to-end encrypted</h2>
             <p>
-              Private chats and Space chats, threads and Cross-Space channels included, are end-to-end encrypted.
-              Whiteboards, tasks and posts are encrypted with keys Veil manages.
+              Private chats, Space chats, calls and meetings are end-to-end encrypted, threads and Cross-Space channels
+              included. Whiteboards, tasks and posts are encrypted with keys Veil manages.
             </p>
           </div>
           <Link to={PRIVACY_POLICY_PATH}>
@@ -417,9 +417,12 @@ export default function VeilLanding() {
         </section>
         <section className="closing" id="begin">
           <Title lines={['Start your Space.']} />
-          <a href={APP_URL} className="editorial-button">
-            Open Veil <ArrowUpRight size={18} />
-          </a>
+          <div className="closing-actions">
+            <a href={APP_URL} className="editorial-button">
+              Open Veil <ArrowUpRight size={18} />
+            </a>
+            <Link to={CONTACT_PATH}>Questions? Write to us</Link>
+          </div>
         </section>
         <script type="application/ld+json">
           {JSON.stringify({

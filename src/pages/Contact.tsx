@@ -68,10 +68,14 @@ export default function Contact() {
                 </button>
               </dd>
             </div>
-            {SOCIAL.map((network) => (
+            {SOCIAL.map(([network, url]) => (
               <div key={network}>
                 <dt>{network}</dt>
-                <dd>Veil App</dd>
+                <dd>
+                  <a href={url} target="_blank" rel="noreferrer">
+                    Veil App
+                  </a>
+                </dd>
               </div>
             ))}
           </dl>

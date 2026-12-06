@@ -66,7 +66,7 @@ We run Veil carefully, but it is a small project, not a company, and we do not p
 
 ### 9. Suspension and ending things
 
-You can delete your account whenever you like, from within the app. Deletion is scheduled fourteen days after your request. Signing back in during that window cancels it. Shared messages, recipients’ copies and certain historical records can remain after your account closes. See [retention and deletion](/privacy-policy#section-8).
+You can delete your account whenever you like, from within the app. Deletion is scheduled fourteen days after your request. Signing back in during that window cancels it. Shared messages, recipients’ copies and certain historical records can remain after your account closes. See [retention and deletion](/privacy-policy#section-7).
 
 We may suspend or close an account that breaks these terms, or where keeping it open would put other people or the service at risk. Where it is possible and sensible, we will tell you why.
 
@@ -88,7 +88,7 @@ This does not affect any right you have to bring a complaint to a Thai consumer 
 
 ### 13. Contact
 
-Email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on Facebook and Instagram as **Veil App**. Veil has no office or postal address, so we do not take requests by post.
+Email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on [Facebook](https://facebook.com/veilapp) and [Instagram](https://instagram.com/veilapp) as **Veil App**. Veil has no office or postal address, so we do not take requests by post.
 `
 
 export default function TermsOfService() {

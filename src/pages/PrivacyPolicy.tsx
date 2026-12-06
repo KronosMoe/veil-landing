@@ -8,7 +8,7 @@ This Privacy Notice is provided under the **Personal Data Protection Act B.E. 25
 
 Veil is an independent project run by a small group of people. It is not a company and has no office or postal address. The people who run Veil decide how personal data is used for the Veil website and service, and act as its data controller under the PDPA. In this notice they are “Veil”, “we” and “us”.
 
-For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on Facebook and Instagram as **Veil App**.
+For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on [Facebook](https://facebook.com/veilapp) and [Instagram](https://instagram.com/veilapp) as **Veil App**.
 
 ### 2. What Veil collects and why
 
@@ -59,19 +59,15 @@ Authorised devices hold the keys needed to open encrypted history. If you set up
 
 We do not sell or rent personal data, use your content to train models, or use personal data for advertising.
 
-### 6. Hosting and cross-border transfers
-
-Veil currently uses no hosting platform for its frontend or backend services. We plan to use **Sundae VPS** and **RDCW** for hosting. The production hosting locations have yet to be confirmed.
-
 When you use features such as push notifications, email, GIF search or a connected app, the providers involved may process information outside Thailand. When Veil transfers personal data abroad, we apply the safeguards or other transfer basis required by sections 28 and 29 of the PDPA. You can ask us about the arrangements for a particular service.
 
-### 7. Cookies, local storage and controls
+### 6. Cookies, local storage and controls
 
 Veil uses session cookies and locally stored credentials to sign you in. A client’s local database holds device encryption material and may retain conversation history. Local preferences include theme, layout and selected audio devices. The public website remembers your theme choice.
 
 You can disable push notifications, adjust quiet hours, hide optional profile details, and change Inbox personalisation and Space activity settings. Removing browser or app data can also remove local keys or history. Check your recovery options before clearing a device.
 
-### 8. Retention and account deletion
+### 7. Retention and account deletion
 
 Account details and preferences are used while your account is active. Shared content generally remains available until it is deleted or its retention setting expires. A Space text channel can expire messages after one day, seven days, one month, six months or one year. A saved attachment can remain in Files after its original message expires. Removing a post cannot erase a recipient’s download or a copy already sent to another service. Meeting interactions such as chat and polls are cleared when the meeting ends unless the room is set to keep its history.
 
@@ -79,7 +75,7 @@ We use session and security records to authenticate devices, investigate abuse a
 
 You can request account deletion in the app. Signing back in during the **14-day grace period** cancels the request. When deletion is finalised, Veil removes the active account, sessions, preferences, push subscriptions and Space memberships. Shared records may remain. A deleted-account record retains your account identifier, username, creation and deletion dates, and any legacy account key material held for that account. Other participants can see “Deleted account” on historical records. Veil has not yet published retention periods for production backups or operational logs. The 14-day account deletion grace period applies to the account deletion request.
 
-### 9. Your rights under the PDPA
+### 8. Your rights under the PDPA
 
 Subject to the conditions and exceptions in the Act, you have the right to:
 
@@ -93,23 +89,23 @@ Subject to the conditions and exceptions in the Act, you have the right to:
 - **Withdraw consent** at any time, where consent is our basis (s.19)
 - **Lodge a complaint** with the Office of the Personal Data Protection Committee (s.73)
 
-To exercise any of these, write to [support@veil.in.th](mailto:support@veil.in.th). We will respond within **thirty days** of receiving your request. If we cannot act on a request, we will tell you why and record the reason.
+To get a copy of your data, open **Settings → Data & privacy** in Veil and choose **Download my data**. It downloads a machine-readable file of what Veil keeps about your account. End-to-end encrypted messages and files are not in it, because Veil cannot read them; they stay on your devices. For any other right, write to [support@veil.in.th](mailto:support@veil.in.th). We will respond within **thirty days** of receiving your request. If we cannot act on a request, we will tell you why and record the reason.
 
-### 10. Security measures
+### 9. Security measures
 
 We apply appropriate technical and organisational measures under section 37 of the Act, including encrypted connections, password hashing, optional two-factor authentication, device authorisation, role-based access controls and audit records of administrative actions. Where a data breach poses a risk to your rights and freedoms, we will notify the Office of the Personal Data Protection Committee without delay and, where feasible, within **72 hours** of becoming aware of it. If the risk is high, we will also notify affected people without delay and describe steps they can take.
 
-### 11. Children
+### 10. Children
 
 Veil is not intended for anyone under 13. Where a user is a minor under Thai law and consent is our lawful basis, section 20 of the Act may require the consent of a person holding parental responsibility. If we learn that we hold the personal data of a child under 13, we will delete it.
 
-### 12. Changes to this notice
+### 11. Changes to this notice
 
 Where we make a material change, we will notify you through the application or by email rather than amending this page silently. The date shown above is always the version in force.
 
-### 13. Contact and complaints
+### 12. Contact and complaints
 
-Write to [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact) for any privacy question or to exercise a right. Veil is also on Facebook and Instagram as **Veil App**, but please send rights requests by email so we can reply to the address on your account.
+Write to [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact) for any privacy question or to exercise a right. Veil is also on [Facebook](https://facebook.com/veilapp) and [Instagram](https://instagram.com/veilapp) as **Veil App**. To get a copy of your data, use **Download my data** in Veil's settings; send any other rights request by email so we can reply to the address on your account.
 
 If you are not satisfied with our response, you may complain to the **Office of the Personal Data Protection Committee (PDPC)**, Ministry of Digital Economy and Society, Bangkok, Thailand.
 `

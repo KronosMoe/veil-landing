@@ -5,7 +5,15 @@ import type { ClipSource } from '@/content/site'
 import { cn } from '@/lib/utils'
 
 /** A recorded product loop that follows the page theme and plays on repeat once it nears the screen. */
-export default function Clip({ clip, eager = false, className }: { clip: ClipSource; eager?: boolean; className?: string }) {
+export default function Clip({
+  clip,
+  eager = false,
+  className,
+}: {
+  clip: ClipSource
+  eager?: boolean
+  className?: string
+}) {
   const theme = useTheme()
   const reduce = useReducedMotion()
   const box = useRef<HTMLDivElement>(null)

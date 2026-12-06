@@ -3,13 +3,17 @@ import type { ChannelType } from '@/assets/icons/veil'
 export const APP_URL = 'https://app.veil.in.th'
 export const SUPPORT_EMAIL = 'support@veil.in.th'
 /** Veil's only public accounts, both named "Veil App". */
-export const SOCIAL = ['Facebook', 'Instagram'] as const
+export const SOCIAL = [
+  ['Facebook', 'https://facebook.com/veilapp'],
+  // shortcut: placeholder handle, the Instagram account is not created yet; replace when it is.
+  ['Instagram', 'https://instagram.com/veilapp'],
+] as const
 
 export const CONTACT_TOPICS = [
   'A question about Veil',
   'Signing in or my account',
   'Something is broken',
-  'A privacy or data request',
+  'A privacy question',
   'Feedback',
 ] as const
 
@@ -49,7 +53,7 @@ export const SPACE = {
     {
       channel: 'meeting',
       label: 'Meeting',
-      text: 'Open the meeting channel to talk it through. Voice, video and screen sharing are one click away.',
+      text: 'Open the meeting channel to talk it through. Voice, video and screen sharing are one click away, and the meeting is end-to-end encrypted like the chat.',
       clip: { name: 'space-meeting', label: 'A meeting with a shared screen showing the proof', ratio: 1600 / 1192 },
     },
   ] satisfies { channel: ChannelType; label: string; text: string; clip: ClipSource }[],

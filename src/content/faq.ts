@@ -20,6 +20,10 @@ export const FAQS = [
     a: 'Inbox collects mentions, replies and assignments. Set quiet hours or change notifications for an individual Space, then catch up when it suits you.',
   },
   {
+    q: 'Is Veil end-to-end encrypted?',
+    a: 'Your conversations are. Private chats, Space chats, threads and Cross-Space channels are end-to-end encrypted, and so are calls and Space meetings. Whiteboards, Task Board items, Blog posts and Forum titles are encrypted with keys Veil manages. The Privacy Notice explains the details.',
+  },
+  {
     q: 'Where can I use Veil?',
     a: 'Use Veil in your browser or in the desktop app. Sign in with the same account to return to your Spaces.',
   },

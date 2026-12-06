@@ -42,7 +42,10 @@ in `src/constants/routes.ts`.
 
 Veil is an independent project, not a company. The legal pages and the contact
 page name no person, legal entity or postal address. The only contact points are
-support@veil.in.th and the "Veil App" accounts on Facebook and Instagram.
+support@veil.in.th and the "Veil App" accounts on Facebook
+(facebook.com/veilapp) and Instagram (a placeholder handle until that account
+exists; `SOCIAL` in `src/content/site.ts`). A copy of your data is not an email
+topic: the app has Settings → Data & privacy → Download my data.
 
 Because these are real routes rather than hash fragments, the host has to serve
 `index.html` for unknown paths — a plain static host without an SPA fallback

@@ -454,6 +454,18 @@
 .closing .editorial-button:hover {
   background: #262626;
 }
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.closing-actions a:not(.editorial-button) {
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
 
 @media (max-width: 960px) {
   .story {
