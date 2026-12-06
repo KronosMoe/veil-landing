@@ -1,2 +1,121 @@
+import type { ChannelType } from '@/assets/icons/veil'
+
 export const APP_URL = 'https://app.veil.in.th'
 export const SUPPORT_EMAIL = 'support@veil.in.th'
+
+/** A recorded loop in public/showcase: `<name>-light` and `<name>-dark`, each a .webm with a .webp poster. */
+export type ClipSource = { name: string; label: string; ratio: number }
+
+export const HERO = {
+  lines: ['Keep the work', 'with the conversation.'],
+  body: 'Chat, meet, sketch and plan in one Space. When the call ends, the decisions, files and people are still together.',
+  clip: { name: 'hero', label: 'Mali, Krit and Sam reviewing a print proof in the Studio North Space', ratio: 1920 / 1200 },
+}
+
+export const SPACE = {
+  title: ['One Space,', 'everyone in it.'],
+  body: 'Studio North is getting an invitation printed. Three people, one Space, and the right room for each part of the job.',
+  steps: [
+    {
+      channel: 'chat',
+      label: 'Chat',
+      text: 'Krit posts the proof, Sam reacts and Mali mentions the person who needs to act. Everyone reads the same version.',
+      clip: { name: 'space-chat', label: 'Three people discussing a print proof in a chat channel', ratio: 1600 / 1258 },
+    },
+    {
+      channel: 'whiteboard',
+      label: 'Whiteboard',
+      text: 'Two people sketch the launch on one board at the same time. The board stays in the Space for whoever picks it up next.',
+      clip: { name: 'space-whiteboard', label: 'Two people drawing on a shared whiteboard', ratio: 1600 / 1000 },
+    },
+    {
+      channel: 'meeting',
+      label: 'Meeting',
+      text: 'Open the meeting channel to talk it through. Voice, video and screen sharing are one click away.',
+      clip: { name: 'space-meeting', label: 'A meeting with a shared screen showing the proof', ratio: 1600 / 1192 },
+    },
+  ] satisfies { channel: ChannelType; label: string; text: string; clip: ClipSource }[],
+}
+
+export const PRIVATE = {
+  title: ['Just the', 'two of you.'],
+  body: 'Private chats are end-to-end encrypted. Start a call from the same conversation; calls are encrypted in transit.',
+  chat: { name: 'dm-chat', label: 'A private chat between Mali and Krit', ratio: 1600 / 1258 },
+  call: { name: 'dm-call', label: 'Krit calling Mali from their private chat', ratio: 1600 / 548 },
+}
+
+export const INBOX = {
+  title: ['Only what', 'needs you.'],
+  body: 'Veil does not ask for your attention every time someone types. It keeps the few things that need you in one place.',
+  clip: { name: 'inbox', label: 'Mentions arriving under Attention required on Home', ratio: 1600 / 778 },
+  points: [
+    { label: 'Attention required', text: 'A mention or a request waits on Home until you deal with it.' },
+    { label: 'Everything else', text: 'Plain messages and reactions stay in their channel. The Space shows an unread dot.' },
+    { label: 'Your hours', text: 'Set quiet hours, or change notifications for a single Space.' },
+  ],
+}
+
+export const CHANNELS = {
+  title: ['Six channel types,', 'each built for its job.'],
+  body: 'Pick the type when you create a channel and it arrives with the tools that kind of work needs. Group channels into categories and choose who can see each one.',
+  clip: { name: 'channels', label: 'Mali creating a Blog channel and a Forum channel', ratio: 1280 / 982 },
+  types: [
+    { channel: 'chat', label: 'Chat', text: 'Messages, threads, reactions and files.' },
+    { channel: 'meeting', label: 'Meeting', text: 'Voice, video and screen sharing, open whenever you need it.' },
+    { channel: 'whiteboard', label: 'Whiteboard', text: 'A shared canvas that keeps every sketch.' },
+    { channel: 'blog', label: 'Blog', text: 'Posts people need to find later, with tags and guidelines.' },
+    { channel: 'todo', label: 'Task Board', text: 'Owners, statuses and due dates, on a board or in a table.' },
+    { channel: 'forum', label: 'Forum', text: 'Questions with an accepted answer for the next person who asks.' },
+  ] satisfies { channel: ChannelType; label: string; text: string }[],
+}
+
+export const CROSS_SPACE = {
+  title: ['Work with', 'another Space.'],
+  body: 'Share one channel with a partner team. Their owner connects it from a link, both Spaces see the same conversation, and neither Space gains any members.',
+  spaces: ['Studio North', 'Paper & Pulp'],
+  channel: 'paper-and-pulp',
+  clip: { name: 'crossspace', label: 'June from Paper & Pulp talking with Studio North in a shared channel', ratio: 1600 / 800 },
+}
+
+export const THEMES = {
+  title: ['Make it', 'yours.'],
+  body: 'Light or dark, twelve ready-made themes, an accent of your own and three densities. Veil changes the moment you pick.',
+  clip: { name: 'theme', label: 'Mali switching Veil between the Tidewater, Jade and Ember themes', ratio: 1600 / 1000 },
+  // Swatches sampled from the app's own theme picker.
+  themes: [
+    ['Tidewater', '#5a7cb6'],
+    ['Aurora', '#298f72'],
+    ['Dusk', '#944e92'],
+    ['Ember', '#b74628'],
+    ['Nebula', '#543a9d'],
+    ['Citrus', '#7c8216'],
+    ['Plum', '#4a154b'],
+    ['Tangerine', '#8a3d14'],
+    ['Saffron', '#7a5c12'],
+    ['Jade', '#1d4a3a'],
+    ['Lagoon', '#12406a'],
+    ['Garnet', '#6b1220'],
+  ],
+}
+
+export const APPS = {
+  title: ['Bring your', 'tools in.'],
+  body: 'Add the tools your Space already uses from its app catalogue. Apps never read messages; members choose what to send them.',
+  catalogue: { name: 'apps', label: 'The app catalogue in Space settings', ratio: 1600 / 1000 },
+  webhook: { name: 'webhook', label: 'A print queue webhook posting updates into a channel', ratio: 1280 / 1006 },
+  webhookText: 'Not listed? Anything that can send a webhook can post into a channel.',
+  names: [
+    'GitHub',
+    'GitLab',
+    'Linear',
+    'Notion',
+    'Jira',
+    'Asana',
+    'Trello',
+    'Google Drive',
+    'Microsoft 365',
+    'Dropbox',
+    'Google Calendar',
+    'Outlook Calendar',
+  ],
+}

@@ -1,11 +1,11 @@
 export const FAQS = [
   {
     q: 'Can I use a Space with just a few people?',
-    a: 'Yes. Start with one chat channel and invite your group. You can add a meeting room, whiteboard or task board when you need one.',
+    a: 'Yes. Start with one chat channel and invite your group. You can add a Meeting, Whiteboard or Task Board channel when you need one.',
   },
   {
     q: 'Where do I put decisions people will need later?',
-    a: 'Use Q&A for a question with an accepted answer, announcements for a studio update, and a task board for work that needs an owner. Each has its own channel inside the Space.',
+    a: 'Use a Forum for a question with an accepted answer, a Blog for a studio update, and a Task Board for work that needs an owner. Each has its own channel inside the Space.',
   },
   {
     q: 'How do I find a saved attachment?',

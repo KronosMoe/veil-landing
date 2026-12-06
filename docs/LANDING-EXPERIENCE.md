@@ -1,55 +1,63 @@
 # Landing experience
 
-The home route is a complete replacement for the previous feature-led landing page.
-It is a single progressive product story rather than a set of interchangeable
-marketing sections.
+The home route shows Veil working, not described. Every product section is a
+looping recording of the real app, made with real accounts talking to each
+other, and cropped to the part of the screen the section is about.
 
-## Narrative
+## Sections, in order
 
-1. Position Veil as a place where people define how they work.
-2. Accumulate messages, tasks, conversations, announcements, questions, meetings,
-   and files until attention becomes the central problem.
-3. Resolve that fragmentation into the principle that the tool should fit the work.
-4. Assemble a Space from a deliberately small example into a richer team context.
-5. Show communication, threads, calls, Whiteboard, and Todo as one connected flow.
-6. Reduce raw activity into the four Inbox items that need attention.
-7. Separate People, Global Search, and personal Keep by the questions they answer.
-8. Explain private-message encryption and its boundaries precisely.
-9. Summarize the product in a varied bento composition, then answer implementation-
-   grounded questions before the closing CTA.
+1. **Hero** — the whole app window: three people reviewing a print proof.
+2. **Space** (`#space`) — Chat, Whiteboard and Meeting. On desktop the steps
+   scroll past a pinned frame that swaps its clip; on narrow screens each step
+   carries its own clip.
+3. **Private** (`#private`) — a private chat and a call started from it.
+4. **Inbox** (`#inbox`) — mentions landing under Attention required.
+5. **Channels** (`#channels`) — the six channel types and the create-channel flow.
+6. **Cross-Space** (`#cross-space`) — a channel shared between Studio North and
+   Paper & Pulp, with a connector line drawn as you scroll.
+7. **Make it yours** (`#make-it-yours`) — themes switching the real app.
+8. **Apps** (`#apps`) — the app catalogue and a webhook posting into a channel.
+9. Privacy band, FAQ (with its `FAQPage` JSON-LD) and the closing call to action.
+
+## Clips
+
+`public/showcase/<name>-light.webm` and `<name>-dark.webm`, each with a `.webp`
+poster. `src/components/landing/clip.tsx` picks the file for the page theme, so
+toggling the theme swaps every clip. A clip only plays while it is on screen,
+loads nothing until it is near, and has a pause button. With reduced motion a
+clip starts paused on its poster and plays only when asked.
+
+The clips were recorded from the dev stack with Playwright: one persistent
+browser profile per person (Mali, Krit, Sam, June) driving the app, and two
+extra camera profiles for Mali (light and dark) recording through CDP
+screencast at 2x. Each loop crossfades its last second into its first.
+To re-record one, keep the crop and length similar so the frame ratios in
+`src/content/site.ts` still match.
+
+## Motion
+
+- Headings rise line by line out of a mask, once, when they enter.
+- Clip frames grow into place and lose a slight backwards tilt as they scroll
+  toward the middle of the screen (`useScroll` → `useTransform` → `useSpring`).
+- The hero window flattens as the page starts to scroll.
+- The private call card drifts against the chat at a different speed.
+- The Cross-Space line draws with scroll; the app names run in a marquee.
+
+Reduced motion removes all of it: no transforms, no marquee, paused clips.
 
 ## Product boundaries
 
-- Private conversations are represented as Space-scoped; the page does not claim a
-  global private-conversation model.
-- Global Search shows People, Spaces, channels, Todo, and Keep. It explicitly does
-  not claim server-side full-text search of private messages, Q&A, or announcements.
-- Keep is personal and is never shown as a Space capability.
-- People is a deduplicated reachability directory with shared-Space context and
-  favorites, not a friend graph, search replacement, or recent-messages view.
-- Private messages use per-device encrypted envelopes. Attachments use keys delivered
-  through those envelopes. Space channels use shared channel keys and are not described
-  as the same E2EE model. Calls are described as encrypted in transit.
-- Operational metadata is acknowledged because the service needs it for routing and
-  synchronization.
-
-## Visual and interaction system
-
-The page uses Veil's Noto Sans typography, vermilion intent color, paper/ink palette,
-four-pixel geometry, and raised/inset/plate depth model. Product demonstrations reuse
-the message presentation adapter derived from the main application. Marketing-only
-scenes use lightweight wrappers and do not connect to production application state.
-
-The desktop fragmentation scene is sticky and spatial. At compact widths it becomes
-a static reading sequence. Native details/summary controls power the FAQ. The Space
-example is the only stateful product demonstration. All animation is removed under
-`prefers-reduced-motion: reduce`.
+- Private chats are end-to-end encrypted. Calls are encrypted in transit, never
+  described as E2EE.
+- Apps never read messages; members choose what to send them. That sentence is
+  the app's own.
+- Cross-Space: the partner owner connects from a link, and neither Space gains
+  members.
 
 ## Verification targets
 
-- Desktop, tablet, and 415px mobile layouts
-- Light and dark themes without scroll-position loss
-- Mobile menu, Space mode switch, and FAQ keyboard semantics
+- Desktop and 390px mobile, light and dark, no horizontal scroll
+- Theme toggle swaps clips without losing scroll position
 - Reduced motion
 - `/`, `/terms-of-service`, `/privacy-policy`, and the not-found route
 - `pnpm lint` and `pnpm build`

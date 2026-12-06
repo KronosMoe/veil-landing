@@ -59,9 +59,10 @@ export default function EditorialShell({ children, className = '' }: { children:
           id="main-navigation"
         >
           {[
-            ['#experience', 'Space tools'],
-            ['#attention', 'Home'],
-            ['#discover', 'Files & people'],
+            ['#space', 'Spaces'],
+            ['#inbox', 'Inbox'],
+            ['#channels', 'Channels'],
+            ['#apps', 'Apps'],
             ['#privacy', 'Privacy'],
           ].map(([href, label]) => (
             <Link key={href} to={`/${href}`} onClick={() => setMenuOpen(false)}>
@@ -84,10 +85,12 @@ export default function EditorialShell({ children, className = '' }: { children:
         </section>
         <nav aria-label="Explore Veil">
           <strong>Explore Veil</strong>
-          <Link to="/#spaces">Sample Space</Link>
-          <Link to="/#experience">Channels & tools</Link>
-          <Link to="/#discover">Personal workspace</Link>
-          <Link to="/#manage">Space settings</Link>
+          <Link to="/#space">Spaces</Link>
+          <Link to="/#private">Private chat & calls</Link>
+          <Link to="/#channels">Channel types</Link>
+          <Link to="/#cross-space">Cross-Space</Link>
+          <Link to="/#make-it-yours">Themes</Link>
+          <Link to="/#apps">Apps</Link>
           <a href={APP_URL}>
             Open Veil <ArrowUpRight size={14} />
           </a>

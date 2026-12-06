@@ -1,232 +1,400 @@
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, ChevronDown, LockKeyhole } from '@/assets/icons/veil'
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion'
+import { ArrowDown, ArrowUpRight, ChannelIcon, ChevronDown, LockKeyhole, Webhook } from '@/assets/icons/veil'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { FAQS } from '@/content/faq'
-import { APP_URL, SUPPORT_EMAIL } from '@/content/site'
+import {
+  APP_URL,
+  APPS,
+  CHANNELS,
+  CROSS_SPACE,
+  HERO,
+  INBOX,
+  PRIVATE,
+  SPACE,
+  SUPPORT_EMAIL,
+  THEMES,
+} from '@/content/site'
 import { PRIVACY_POLICY_PATH } from '@/constants/routes'
-import ProductGallery from './product-gallery'
+import Clip from './clip'
 import '@/styles/veil-landing.css'
 
-const studio = [
-  {
-    file: 'chat',
-    label: 'Chat',
-    channel: 'chat',
-    description:
-      'Mali shares an invitation proof in Print room. Everyone can discuss the same version where it was posted.',
-  },
-  {
-    file: 'meeting',
-    label: 'Meeting',
-    channel: 'meeting',
-    description:
-      'Open the studio meeting to talk it through. Voice, video and screen sharing give the team a place to review the proof together.',
-  },
-] as const
-const work = [
-  {
-    file: 'whiteboard',
-    label: 'Whiteboards',
-    channel: 'whiteboard',
-    description:
-      'Sketch the steps for Open Studio together. The board stays in the Space so the next person can pick up the idea.',
-  },
-  {
-    file: 'threads',
-    label: 'Threads',
-    channel: 'thread',
-    description:
-      'Take the print-proof discussion into a thread. The main chat stays readable and the replies stay together.',
-  },
-  {
-    file: 'forum',
-    label: 'Q&A',
-    channel: 'forum',
-    description:
-      'Ask which stock to print on. An accepted answer gives the next person a place to find the specification.',
-  },
-  {
-    file: 'board',
-    label: 'Task boards',
-    channel: 'todo',
-    description: 'Give the proof a deadline and an owner. Track the work through statuses on a board or in a table.',
-  },
-  {
-    file: 'blog',
-    label: 'Announcements',
-    channel: 'blog',
-    description: 'Publish the final studio schedule where everyone can find it long after the chat moves on.',
-  },
-  {
-    file: 'calendar',
-    label: 'Calendar & events',
-    description: 'See upcoming tasks and Space events together so the team can plan around the next deadline.',
-  },
-] as const
-const personal = [
-  {
-    file: 'files',
-    label: 'Files',
-    description: 'Return to the attachment you saved, grouped by its original Space and channel.',
-  },
-  {
-    file: 'tasks',
-    label: 'My Tasks',
-    description: 'Bring your personal tasks and assigned Space work into view, with status, priority and due dates.',
-  },
-  {
-    file: 'search',
-    label: 'Global search',
-    description:
-      'Search for people, Spaces, channels, tasks and saved files when you remember what you need but not where it lives.',
-  },
-  {
-    file: 'people',
-    label: 'People',
-    description: 'Find someone through your shared Spaces, save a favorite, or start a private conversation.',
-  },
-] as const
-const appearance = [
-  {
-    file: 'inbox-light',
-    label: 'Light',
-    description: 'Home brings mentions, replies, upcoming work and recent activity together in one view.',
-  },
-  {
-    file: 'inbox-dark',
-    label: 'Dark',
-    description:
-      'Check what needs attention in dark mode. Notification preferences and quiet hours let you choose when it interrupts you.',
-  },
-  {
-    file: 'inbox-custom',
-    label: 'Custom',
-    description: 'Choose an accent, theme and interface density that feel comfortable for the way you work.',
-  },
-] as const
-const management = [
-  {
-    file: 'members',
-    label: 'Members & access',
-    description:
-      'Invite people, assign roles and choose who can read or manage each channel. Share an individual channel with a partner Space when you work together.',
-  },
-  {
-    file: 'apps',
-    label: 'Apps & webhooks',
-    description:
-      'Bring a pull request or a shared document into a conversation. Route webhook updates to the channel where someone can act on them.',
-  },
-  {
-    file: 'insights',
-    label: 'Space insights',
-    description:
-      'On the Team plan, see when people join and which channels are active. Moderators can also review reports, bans and the audit history in Space settings.',
-  },
-] as const
-const reveal = {
-  initial: { opacity: 0.78, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.12 },
-  transition: { duration: 0.55 },
+const EASE = [0.16, 1, 0.3, 1] as const
+
+/** Scroll progress through `ref`, smoothed so linked values follow the scrollbar without jitter. */
+type ScrollOffset = NonNullable<Parameters<typeof useScroll>[0]>['offset']
+
+function useSmoothScroll(ref: RefObject<HTMLElement | null>, offset: ScrollOffset) {
+  const { scrollYProgress } = useScroll({ target: ref, offset })
+  return useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 })
+}
+
+/** A heading whose lines rise out of a mask when it first scrolls into view. */
+function Title({ lines, level = 2 }: { lines: readonly string[]; level?: 1 | 2 }) {
+  const reduce = useReducedMotion()
+  const Tag = level === 1 ? motion.h1 : motion.h2
+  // The trigger sits on the heading: the lines start clipped by their masks, so they never intersect themselves.
+  const trigger = level === 1 ? { animate: 'shown' } : { whileInView: 'shown', viewport: { once: true, amount: 0.4 } }
+  return (
+    <Tag initial={reduce ? false : 'hidden'} {...trigger}>
+      {lines.map((line, i) => (
+        <span className="line-mask" key={line}>
+          <motion.span
+            variants={{ hidden: { y: '105%' }, shown: { y: 0 } }}
+            transition={{ duration: 0.9, delay: i * 0.09, ease: EASE }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
+  )
+}
+
+/** Media that grows into place and loses its tilt as it scrolls toward the middle of the screen. */
+function Stage({ children, className = '', tilt = 0 }: { children: ReactNode; className?: string; tilt?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const progress = useSmoothScroll(ref, ['start end', 'start 0.3'])
+  const scale = useTransform(progress, [0, 1], [0.86, 1])
+  const y = useTransform(progress, [0, 1], [90, 0])
+  const rotateX = useTransform(progress, [0, 1], [tilt, 0])
+  return (
+    <div ref={ref} className={'stage-wrap ' + className}>
+      <motion.div className="stage" style={reduce ? undefined : { scale, y, rotateX }}>
+        {children}
+      </motion.div>
+    </div>
+  )
+}
+
+function Head({ title, body, id }: { title: readonly string[]; body: string; id?: string }) {
+  return (
+    <div className="head" id={id}>
+      <Title lines={title} />
+      <motion.p
+        initial={{ opacity: 0.4, y: 16, filter: 'blur(6px)' }}
+        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        viewport={{ once: true, amount: 0.8 }}
+        transition={{ duration: 0.8, ease: EASE }}
+      >
+        {body}
+      </motion.p>
+    </div>
+  )
+}
+
+function Hero() {
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const progress = useSmoothScroll(ref, ['start start', 'end start'])
+  const rotateX = useTransform(progress, [0, 0.5], [16, 0])
+  const scale = useTransform(progress, [0, 0.5], [0.9, 1])
+  const y = useTransform(progress, [0, 0.5], [0, -40])
+  return (
+    <section className="hero" ref={ref}>
+      <div className="head">
+        <Title lines={HERO.lines} level={1} />
+        <motion.div
+          initial={reduce ? false : { opacity: 0.3, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
+        >
+          <p>{HERO.body}</p>
+          <div className="actions">
+            <a href={APP_URL} className="editorial-button">
+              Open Veil <ArrowUpRight size={16} />
+            </a>
+            <a href="#space" className="text-link">
+              See it work <ArrowDown size={15} />
+            </a>
+          </div>
+        </motion.div>
+      </div>
+      <div className="hero-window">
+        <motion.div
+          className="stage"
+          initial={reduce ? false : { y: 120, opacity: 0.4 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.15, ease: EASE }}
+          style={reduce ? undefined : { rotateX, scale, translateY: y }}
+        >
+          <Clip clip={HERO.clip} eager />
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/** Desktop: the steps scroll past a pinned frame that swaps its clip. Narrow screens: each step carries its own clip. */
+function SpaceStory() {
+  const [active, setActive] = useState(0)
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const progress = useSmoothScroll(ref, ['start 0.6', 'end 0.6'])
+  const step = SPACE.steps[active]
+  return (
+    <section className="chapter" id="space">
+      <Head title={SPACE.title} body={SPACE.body} />
+      <div className="story" ref={ref}>
+        <div className="story-steps">
+          <motion.span aria-hidden="true" className="story-progress" style={{ scaleY: progress }} />
+          {SPACE.steps.map((item, i) => (
+            <motion.article
+              key={item.label}
+              className="story-step"
+              aria-current={active === i}
+              onViewportEnter={() => setActive(i)}
+              viewport={{ amount: 0.6 }}
+            >
+              <h3>
+                <ChannelIcon type={item.channel} size={20} />
+                {item.label}
+              </h3>
+              <p>{item.text}</p>
+              <Clip clip={item.clip} className="story-inline" />
+            </motion.article>
+          ))}
+        </div>
+        <div className="story-pin">
+          <div className="stage">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.div
+                key={step.clip.name}
+                className="story-frame"
+                initial={reduce ? { opacity: 0 } : { clipPath: 'inset(100% 0 0 0)', filter: 'blur(12px)' }}
+                animate={reduce ? { opacity: 1 } : { clipPath: 'inset(0% 0 0 0)', filter: 'blur(0px)' }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: 'blur(8px)' }}
+                transition={{ duration: 0.7, ease: EASE }}
+              >
+                <Clip clip={step.clip} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function PrivateSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const progress = useSmoothScroll(ref, ['start end', 'end start'])
+  const callY = useTransform(progress, [0, 1], [140, -100])
+  return (
+    <section className="chapter" id="private">
+      <Head title={PRIVATE.title} body={PRIVATE.body} />
+      <div className="duo" ref={ref}>
+        <Stage className="duo-chat" tilt={10}>
+          <Clip clip={PRIVATE.chat} />
+        </Stage>
+        <motion.div className="duo-call" style={reduce ? undefined : { y: callY }}>
+          <div className="stage raised">
+            <Clip clip={PRIVATE.call} />
+          </div>
+          <p className="caption">
+            <LockKeyhole size={16} /> Private chats are end-to-end encrypted.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function InboxSection() {
+  return (
+    <section className="chapter charcoal" id="inbox">
+      <Head title={INBOX.title} body={INBOX.body} />
+      <Stage tilt={12}>
+        <Clip clip={INBOX.clip} />
+      </Stage>
+      <ul className="points">
+        {INBOX.points.map((point, i) => (
+          <motion.li
+            key={point.label}
+            initial={{ opacity: 0.2, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
+          >
+            <strong>{point.label}</strong>
+            <p>{point.text}</p>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function ChannelsSection() {
+  return (
+    <section className="chapter" id="channels">
+      <Head title={CHANNELS.title} body={CHANNELS.body} />
+      <div className="channels">
+        <ul className="channel-types">
+          {CHANNELS.types.map((type, i) => (
+            <motion.li
+              key={type.label}
+              initial={{ opacity: 0.15, x: -28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.9 }}
+              transition={{ duration: 0.6, delay: i * 0.07, ease: EASE }}
+            >
+              <span className="channel-icon">
+                <ChannelIcon type={type.channel} size={20} />
+              </span>
+              <div>
+                <strong>{type.label}</strong>
+                <p>{type.text}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ul>
+        <Stage tilt={8}>
+          <Clip clip={CHANNELS.clip} />
+        </Stage>
+      </div>
+    </section>
+  )
+}
+
+function Bridge({ progress }: { progress: MotionValue<number> }) {
+  const [left, right] = CROSS_SPACE.spaces
+  return (
+    <div className="bridge" aria-hidden="true">
+      <span className="bridge-space">
+        <b>{left[0]}</b>
+        {left}
+      </span>
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+        <path d="M0 20 H400" className="bridge-track" />
+        <motion.path d="M0 20 H400" className="bridge-line" style={{ pathLength: progress }} />
+      </svg>
+      <motion.span className="bridge-channel" style={{ opacity: progress }}>
+        <ChannelIcon type="chat" size={16} />
+        {CROSS_SPACE.channel}
+      </motion.span>
+      <span className="bridge-space">
+        <b>{right[0]}</b>
+        {right}
+      </span>
+    </div>
+  )
+}
+
+function CrossSpaceSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const smooth = useSmoothScroll(ref, ['start 0.9', 'start 0.45'])
+  const fixed = useMotionValue(1)
+  return (
+    <section className="chapter" id="cross-space">
+      <Head title={CROSS_SPACE.title} body={CROSS_SPACE.body} />
+      <div ref={ref}>
+        <Bridge progress={reduce ? fixed : smooth} />
+      </div>
+      <Stage tilt={10}>
+        <Clip clip={CROSS_SPACE.clip} />
+      </Stage>
+    </section>
+  )
+}
+
+function ThemeSection() {
+  const [active, setActive] = useState(0)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    if (reduce) return
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % THEMES.themes.length), 1400)
+    return () => window.clearInterval(timer)
+  }, [reduce])
+  return (
+    <section className="chapter yours" id="make-it-yours">
+      <Head title={THEMES.title} body={THEMES.body} />
+      <ul className="swatches" aria-label="Ready-made themes">
+        {THEMES.themes.map(([name, color], i) => (
+          <motion.li
+            key={name}
+            initial={{ opacity: 0, y: 20, rotate: -6 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, delay: i * 0.04, ease: EASE }}
+          >
+            <span className="swatch" style={{ background: color }}>
+              {active === i && <motion.span layoutId="swatch-ring" className="swatch-ring" />}
+            </span>
+            {name}
+          </motion.li>
+        ))}
+      </ul>
+      <Stage tilt={14}>
+        <Clip clip={THEMES.clip} />
+      </Stage>
+    </section>
+  )
+}
+
+function AppsSection() {
+  const names = [...APPS.names, ...APPS.names]
+  return (
+    <section className="chapter" id="apps">
+      <Head title={APPS.title} body={APPS.body} />
+      <div className="marquee" aria-label="Apps in the catalogue">
+        <ul>
+          {names.map((name, i) => (
+            <li key={name + i} aria-hidden={i >= APPS.names.length}>
+              {name}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="apps">
+        <Stage tilt={10}>
+          <Clip clip={APPS.catalogue} />
+        </Stage>
+        <div className="apps-webhook">
+          <Stage tilt={10}>
+            <Clip clip={APPS.webhook} />
+          </Stage>
+          <p className="caption">
+            <Webhook size={16} /> {APPS.webhookText}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 export default function VeilLanding() {
   return (
     <EditorialShell className="landing-site">
       <main id="main-content" tabIndex={-1} className="home">
-        <section className="hero" id="why">
-          <div className="chapter-head">
-            <h1>
-              {['Keep the work', 'with the conversation.'].map((line, i) => (
-                <span className="headline-line" key={line}>
-                  <motion.span
-                    initial={{ y: '80%' }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-            <div>
-              <p>
-                In Veil, your group can go from a chat to a call, a sketch or an assigned task in the same Space. Come
-                back tomorrow and the decisions, files and people are still together.
-              </p>
-              <div className="hero-actions">
-                <a href={APP_URL} className="editorial-button">
-                  Open Veil <ArrowUpRight size={16} />
-                </a>
-                <a href="#experience">
-                  Explore the tools <ArrowDown size={15} />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div id="spaces">
-            <ProductGallery opening label="Inside Studio North · Sample Space" screens={studio} />
-          </div>
-        </section>
-        <section className="chapter" id="experience">
-          <motion.div {...reveal} className="chapter-head">
-            <h2>
-              From the first sketch
-              <br />
-              to the final decision.
-            </h2>
-            <p>
-              Give each part of the project a home. Start with the channels you need today and add more as the work
-              grows.
-            </p>
-          </motion.div>
-          <ProductGallery label="Inside the Space" screens={work} />
-        </section>
-        <section className="chapter charcoal" id="attention">
-          <motion.div {...reveal} className="chapter-head">
-            <h2>
-              Catch up on what
-              <br />
-              needs you.
-            </h2>
-            <p>
-              Start with the mention that needs a reply or the task that’s due today. The rest of the conversation will
-              still be there.
-            </p>
-          </motion.div>
-          <ProductGallery label="Home & appearance" screens={appearance} />
-        </section>
-        <section className="chapter" id="discover">
-          <motion.div {...reveal} className="chapter-head">
-            <h2>
-              Find the file.
-              <br />
-              Find your people.
-            </h2>
-            <p>
-              A good idea can outlive its chat. Save the attachment, look up a collaborator, or follow the task back to
-              the Space it came from.
-            </p>
-          </motion.div>
-          <ProductGallery label="Your personal workspace" screens={personal} />
-        </section>
-        <section className="chapter space-ops" id="manage">
-          <motion.div {...reveal} className="chapter-head">
-            <h2>
-              Run the Space
-              <br />
-              your way.
-            </h2>
-            <p>
-              Give a small group somewhere to meet, or set up a shared workspace with clear responsibilities as more
-              people join.
-            </p>
-          </motion.div>
-          <ProductGallery label="Space settings" screens={management} />
-        </section>
-        <motion.section {...reveal} className="privacy-band" id="privacy">
+        <Hero />
+        <SpaceStory />
+        <PrivateSection />
+        <InboxSection />
+        <ChannelsSection />
+        <CrossSpaceSection />
+        <ThemeSection />
+        <AppsSection />
+        <motion.section
+          initial={{ opacity: 0.6 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="privacy-band"
+          id="privacy"
+        >
           <LockKeyhole size={34} />
           <div>
             <h2>Private conversations</h2>
@@ -236,7 +404,7 @@ export default function VeilLanding() {
             Privacy notice <ArrowUpRight size={16} />
           </Link>
         </motion.section>
-        <motion.section {...reveal} className="faq-band">
+        <section className="faq-band">
           <div>
             <h2>Questions about Veil</h2>
             <a href={'mailto:' + SUPPORT_EMAIL}>
@@ -254,9 +422,9 @@ export default function VeilLanding() {
               </details>
             ))}
           </div>
-        </motion.section>
+        </section>
         <section className="closing" id="begin">
-          <motion.h2 {...reveal}>Start your Space.</motion.h2>
+          <Title lines={['Start your Space.']} />
           <a href={APP_URL} className="editorial-button">
             Open Veil <ArrowUpRight size={18} />
           </a>

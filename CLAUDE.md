@@ -27,9 +27,10 @@ Veil landing page — a single-page marketing/landing site for the Veil product 
 Four routes, defined in `src/App.tsx` with `BrowserRouter`; path constants live
 in `src/constants/routes.ts`.
 
-- `/` → `src/pages/Home.tsx`, which composes the section components from
-  `src/components/landing/` in order: Header, Hero, Features, Security, FAQ,
-  CallToAction, Footer.
+- `/` → `src/pages/Home.tsx`, which renders `src/components/landing/veil-landing.tsx`
+  inside the shared header and footer (`src/components/layout/editorial-shell.tsx`).
+  The sections, the recorded clips and how to re-record them are described in
+  `docs/LANDING-EXPERIENCE.md`.
 - `/terms-of-service` and `/privacy-policy` → `src/pages/`, both rendered through
   `src/components/legal/legal-layout.tsx`. Both are written against **Thai law** —
   the privacy page is a PDPA (Personal Data Protection Act B.E. 2562) notice with
@@ -67,18 +68,15 @@ server; they are not described as E2EE anywhere.
 
 ### Motion
 
-Scroll animation is the main visual device on the homepage, so it is centralised
-rather than re-invented per section. `src/components/motion/reveal.tsx` exports
-`Reveal` (one element entering on scroll) and `RevealGroup` (a stagger parent);
-the shared child variant lives in `src/lib/motion-variants.ts`, kept out of the
-component file so Fast Refresh does not warn. Both honour `useReducedMotion` by
-rendering a plain element with no transform.
+Scroll animation is the main visual device on the homepage. The primitives live
+at the top of `veil-landing.tsx`: `Title` (lines rising out of a mask once),
+`Stage` (a clip frame that grows in and loses its tilt), and `useSmoothScroll`
+for anything scroll-*linked* — `useScroll` + `useTransform` fed through
+`useSpring`, so it tracks the scrollbar instead of firing once. Every one of
+them honours `useReducedMotion` by dropping the transform.
 
-Anything scroll-*linked* rather than scroll-triggered — the hero parallax, the
-features rail, the line drawn between the security steps — uses
-`useScroll` + `useTransform` fed through `useSpring`, so it tracks the scrollbar
-instead of firing once. Use the primitives before reaching for `whileInView`
-directly.
+Product clips go through `src/components/landing/clip.tsx`, which follows the
+page theme, plays only on screen and carries a pause button.
 
 ### Theming
 
