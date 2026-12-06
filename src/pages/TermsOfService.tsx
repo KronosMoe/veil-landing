@@ -4,7 +4,7 @@ import { TERM_OF_SERVICE_PATH } from '@/constants/routes'
 const content = `
 ### 1. The short of it
 
-Phubordin Poolnai (ภูบดินทร์ พูลหน่าย) operates Veil with a team. These terms are the agreement between you and Phubordin Poolnai as Veil’s operator. By creating an account or using the service, you accept them.
+Veil is an independent project run by a small group of people. It is not a company. In these terms, “Veil”, “we” and “us” mean the people who build and run it. These terms are the agreement between you and Veil. By creating an account or using the service, you accept them.
 
 Under Thailand's **Electronic Transactions Act B.E. 2544 (2001)**, accepting these terms electronically is as binding as signing them on paper.
 
@@ -36,7 +36,7 @@ You retain the rights you hold in what you write, draw and upload. You give Veil
 
 Share only material you have the right to share, including when you upload information about another person or share your screen on a call. Check the audience before posting. People in a shared channel can include members of another Space. Recipients can save copies, and an external service may retain information you send to it.
 
-Veil uses end-to-end encryption. The [Privacy Notice](/privacy-policy#section-4) explains where that protection applies and what information Veil still needs to deliver the service.
+Private chats and Space chats are end-to-end encrypted. The [Privacy Notice](/privacy-policy#section-4) explains where that protection applies, what is encrypted with keys Veil manages instead, and what information Veil still needs to deliver the service.
 
 ### 6. What you may not do with Veil
 
@@ -62,7 +62,7 @@ Space moderators may act on reports under their Space rules. Veil may investigat
 
 ### 8. Availability
 
-We run Veil carefully, but we are a small operation and we do not promise uninterrupted service. Things go down, maintenance happens, and features change. For anything where an outage would genuinely hurt you, keep your own copy of what matters.
+We run Veil carefully, but it is a small project, not a company, and we do not promise uninterrupted service. Things go down, maintenance happens, and features change. For anything where an outage would genuinely hurt you, keep your own copy of what matters.
 
 ### 9. Suspension and ending things
 
@@ -88,7 +88,7 @@ This does not affect any right you have to bring a complaint to a Thai consumer 
 
 ### 13. Contact
 
-Email [support@veil.in.th](mailto:support@veil.in.th). You can also write to Phubordin Poolnai at the [postal address in the Privacy Notice](/privacy-policy#section-1).
+Email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on Facebook and Instagram as **Veil App**. Veil has no office or postal address, so we do not take requests by post.
 `
 
 export default function TermsOfService() {
@@ -97,7 +97,7 @@ export default function TermsOfService() {
       title="Terms of Service"
       description="The agreement between you and Veil, in plain English: what the service is, what your account is responsible for, what you may not do, and what we owe each other under Thai law."
       path={TERM_OF_SERVICE_PATH}
-      lastUpdated="4 December 2026"
+      lastUpdated="6 December 2026"
       content={content}
       summary={
         <>

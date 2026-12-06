@@ -49,8 +49,10 @@ Reduced motion removes all of it: no transforms, no marquee, paused clips.
 
 ## Product boundaries
 
-- Private chats are end-to-end encrypted. Calls are encrypted in transit, never
-  described as E2EE.
+- Private chats and Space chats are end-to-end encrypted, and so is a call
+  started from a private chat. Whiteboards, tasks and posts are not.
+- The whiteboard is powered by Excalidraw; the Space step and the channel list
+  both say so.
 - Apps never read messages; members choose what to send them. That sentence is
   the app's own.
 - Cross-Space: the partner owner connects from a link, and neither Space gains
@@ -61,5 +63,5 @@ Reduced motion removes all of it: no transforms, no marquee, paused clips.
 - Desktop and 390px mobile, light and dark, no horizontal scroll
 - Theme toggle swaps clips without losing scroll position
 - Reduced motion
-- `/`, `/terms-of-service`, `/privacy-policy`, and the not-found route
+- `/`, `/contact`, `/terms-of-service`, `/privacy-policy`, and the not-found route
 - `pnpm lint` and `pnpm build`

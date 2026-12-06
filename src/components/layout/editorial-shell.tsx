@@ -2,8 +2,8 @@ import { motion, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Menu, X } from '@/assets/icons/veil'
-import { APP_URL, SUPPORT_EMAIL } from '@/content/site'
-import { PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
+import { APP_URL } from '@/content/site'
+import { CONTACT_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
 import ThemeToggle from '../ui/theme-toggle'
 import { VeilLogo } from '../landing/veil-logo'
 
@@ -99,7 +99,7 @@ export default function EditorialShell({ children, className = '' }: { children:
           <strong>Information</strong>
           <Link to={PRIVACY_POLICY_PATH}>Privacy notice</Link>
           <Link to={TERM_OF_SERVICE_PATH}>Terms of service</Link>
-          <a href={'mailto:' + SUPPORT_EMAIL}>Contact support</a>
+          <Link to={CONTACT_PATH}>Contact</Link>
         </nav>
         <div className="footer-base">
           <small>© {new Date().getFullYear()} Veil</small>

@@ -2,6 +2,16 @@ import type { ChannelType } from '@/assets/icons/veil'
 
 export const APP_URL = 'https://app.veil.in.th'
 export const SUPPORT_EMAIL = 'support@veil.in.th'
+/** Veil's only public accounts, both named "Veil App". */
+export const SOCIAL = ['Facebook', 'Instagram'] as const
+
+export const CONTACT_TOPICS = [
+  'A question about Veil',
+  'Signing in or my account',
+  'Something is broken',
+  'A privacy or data request',
+  'Feedback',
+] as const
 
 /** A recorded loop in public/showcase: `<name>-light` and `<name>-dark`, each a .webm with a .webp poster. */
 export type ClipSource = { name: string; label: string; ratio: number }
@@ -9,7 +19,11 @@ export type ClipSource = { name: string; label: string; ratio: number }
 export const HERO = {
   lines: ['Keep the work', 'with the conversation.'],
   body: 'Chat, meet, sketch and plan in one Space. When the call ends, the decisions, files and people are still together.',
-  clip: { name: 'hero', label: 'Mali, Krit and Sam reviewing a print proof in the Studio North Space', ratio: 1920 / 1200 },
+  clip: {
+    name: 'hero',
+    label: 'Mali, Krit and Sam reviewing a print proof in the Studio North Space',
+    ratio: 1920 / 1200,
+  },
 }
 
 export const SPACE = {
@@ -19,13 +33,17 @@ export const SPACE = {
     {
       channel: 'chat',
       label: 'Chat',
-      text: 'Krit posts the proof, Sam reacts and Mali mentions the person who needs to act. Everyone reads the same version.',
-      clip: { name: 'space-chat', label: 'Three people discussing a print proof in a chat channel', ratio: 1600 / 1258 },
+      text: 'Krit posts the proof, Sam reacts and Mali mentions the person who needs to act. Everyone reads the same version, and the chat is end-to-end encrypted.',
+      clip: {
+        name: 'space-chat',
+        label: 'Three people discussing a print proof in a chat channel',
+        ratio: 1600 / 1258,
+      },
     },
     {
       channel: 'whiteboard',
       label: 'Whiteboard',
-      text: 'Two people sketch the launch on one board at the same time. The board stays in the Space for whoever picks it up next.',
+      text: 'Two people sketch the launch on one board at the same time, on a canvas powered by Excalidraw. The board stays in the Space for whoever picks it up next.',
       clip: { name: 'space-whiteboard', label: 'Two people drawing on a shared whiteboard', ratio: 1600 / 1000 },
     },
     {
@@ -39,9 +57,9 @@ export const SPACE = {
 
 export const PRIVATE = {
   title: ['Just the', 'two of you.'],
-  body: 'Private chats are end-to-end encrypted. Start a call from the same conversation; calls are encrypted in transit.',
+  body: 'Private chats are end-to-end encrypted, and so is a call you start from one. Share your screen without leaving the conversation.',
   chat: { name: 'dm-chat', label: 'A private chat between Mali and Krit', ratio: 1600 / 1258 },
-  call: { name: 'dm-call', label: 'Krit calling Mali from their private chat', ratio: 1600 / 548 },
+  call: { name: 'dm-call', label: 'Mali and Krit on a call while Krit shares the print proof', ratio: 1600 / 486 },
 }
 
 export const INBOX = {
@@ -50,7 +68,10 @@ export const INBOX = {
   clip: { name: 'inbox', label: 'Mentions arriving under Attention required on Home', ratio: 1600 / 778 },
   points: [
     { label: 'Attention required', text: 'A mention or a request waits on Home until you deal with it.' },
-    { label: 'Everything else', text: 'Plain messages and reactions stay in their channel. The Space shows an unread dot.' },
+    {
+      label: 'Everything else',
+      text: 'Plain messages and reactions stay in their channel. The Space shows an unread dot.',
+    },
     { label: 'Your hours', text: 'Set quiet hours, or change notifications for a single Space.' },
   ],
 }
@@ -62,7 +83,11 @@ export const CHANNELS = {
   types: [
     { channel: 'chat', label: 'Chat', text: 'Messages, threads, reactions and files.' },
     { channel: 'meeting', label: 'Meeting', text: 'Voice, video and screen sharing, open whenever you need it.' },
-    { channel: 'whiteboard', label: 'Whiteboard', text: 'A shared canvas that keeps every sketch.' },
+    {
+      channel: 'whiteboard',
+      label: 'Whiteboard',
+      text: 'A shared canvas, powered by Excalidraw, that keeps every sketch.',
+    },
     { channel: 'blog', label: 'Blog', text: 'Posts people need to find later, with tags and guidelines.' },
     { channel: 'todo', label: 'Task Board', text: 'Owners, statuses and due dates, on a board or in a table.' },
     { channel: 'forum', label: 'Forum', text: 'Questions with an accepted answer for the next person who asks.' },
@@ -74,13 +99,21 @@ export const CROSS_SPACE = {
   body: 'Share one channel with a partner team. Their owner connects it from a link, both Spaces see the same conversation, and neither Space gains any members.',
   spaces: ['Studio North', 'Paper & Pulp'],
   channel: 'paper-and-pulp',
-  clip: { name: 'crossspace', label: 'June from Paper & Pulp talking with Studio North in a shared channel', ratio: 1600 / 800 },
+  clip: {
+    name: 'crossspace',
+    label: 'June from Paper & Pulp talking with Studio North in a shared channel',
+    ratio: 1600 / 800,
+  },
 }
 
 export const THEMES = {
   title: ['Make it', 'yours.'],
   body: 'Light or dark, twelve ready-made themes, an accent of your own and three densities. Veil changes the moment you pick.',
-  clip: { name: 'theme', label: 'Mali switching Veil between the Tidewater, Jade and Ember themes', ratio: 1600 / 1000 },
+  clip: {
+    name: 'theme',
+    label: 'Mali switching Veil between the Tidewater, Jade and Ember themes',
+    ratio: 1600 / 1000,
+  },
   // Swatches sampled from the app's own theme picker.
   themes: [
     ['Tidewater', '#5a7cb6'],

@@ -6,11 +6,9 @@ This Privacy Notice is provided under the **Personal Data Protection Act B.E. 25
 
 ### 1. Who handles your information
 
-**Phubordin Poolnai (ภูบดินทร์ พูลหน่าย)** operates Veil with a team and is the named data controller for the Veil website and service described in this notice. Veil is the project name. If you use an independently operated installation, contact its operator about how it handles your data.
+Veil is an independent project run by a small group of people. It is not a company and has no office or postal address. The people who run Veil decide how personal data is used for the Veil website and service, and act as its data controller under the PDPA. In this notice they are “Veil”, “we” and “us”.
 
-**Postal address:** 299/1 Mala Biang Road, Nai Mueang, Mueang Phitsanulok District, Phitsanulok 65000, Thailand.
-
-For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th).
+For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on Facebook and Instagram as **Veil App**.
 
 ### 2. What Veil collects and why
 
@@ -39,9 +37,13 @@ Inbox personalisation helps organise your activity. We do not use your personal 
 
 ### 4. What end-to-end encryption protects
 
-Veil uses **end-to-end encryption** for private chat and for Space conversations operating in end-to-end encrypted mode. The participating devices can read the protected content. Veil stores and delivers encrypted messages and files. A Space using server-managed channel keys has a different protection boundary because Veil can access those keys.
+**Private chats and Space chats are end-to-end encrypted**, using the Messaging Layer Security (MLS) protocol. That covers Space channels, threads and Cross-Space channels as well as private conversations. Only the devices in a conversation can read its messages and files. Veil stores and delivers them encrypted. A message sent before its chat switched to end-to-end encryption stays under the earlier key that Veil manages, and the app labels it.
 
-Private call media and meeting media in end-to-end encrypted Spaces use end-to-end encryption. Other Space meetings use transport encryption to the media service. In-call interactions such as polls, reactions and raised hands have a separate delivery path and do not inherit the media guarantee.
+Calls started from a private chat, and meetings in a Space that uses end-to-end encryption, are end-to-end encrypted too. Other meetings use transport encryption to the media service. In-call interactions such as polls, reactions and raised hands have a separate delivery path and do not share that protection.
+
+Some content is encrypted with keys Veil manages rather than end to end: whiteboards, Task Board items, Blog posts and Forum titles. Channel names, thread titles and who voted in a poll are readable by Veil. When you ask for a link preview, Veil fetches that link for you.
+
+Your devices accept new keys from the people you talk to automatically. You can compare safety numbers in the app if you want to be certain you are talking to the right devices.
 
 Even in an encrypted conversation, Veil needs account and device identifiers, membership and delivery information to connect participants and route messages. A recipient can save what they see or choose to submit readable evidence in a report. Information you send to a connected service is available to that service.
 
@@ -107,7 +109,7 @@ Where we make a material change, we will notify you through the application or b
 
 ### 13. Contact and complaints
 
-Write to [support@veil.in.th](mailto:support@veil.in.th) for any privacy question or to exercise a right.
+Write to [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact) for any privacy question or to exercise a right. Veil is also on Facebook and Instagram as **Veil App**, but please send rights requests by email so we can reply to the address on your account.
 
 If you are not satisfied with our response, you may complain to the **Office of the Personal Data Protection Committee (PDPC)**, Ministry of Digital Economy and Society, Bangkok, Thailand.
 `
@@ -118,7 +120,7 @@ export default function PrivacyPolicy() {
       title="Privacy Notice"
       description="How Veil collects and protects your personal data under Thailand's Personal Data Protection Act (PDPA) — lawful bases, retention, cross-border transfer, and how to exercise your rights."
       path={PRIVACY_POLICY_PATH}
-      lastUpdated="4 December 2026"
+      lastUpdated="6 December 2026"
       content={content}
       summary={
         <>
@@ -127,8 +129,8 @@ export default function PrivacyPolicy() {
             to shared work.
           </p>
           <p>
-            Private chats use end-to-end encryption. Your recipients, Space settings and any apps you connect affect who
-            can see what you share.
+            Private chats and Space chats are end-to-end encrypted. Your recipients, Space settings and any apps you
+            connect affect who can see what you share.
           </p>
           <p>
             You can manage privacy settings, request your data or close your account. Shared content and some historical

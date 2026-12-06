@@ -24,7 +24,7 @@ Veil landing page — a single-page marketing/landing site for the Veil product 
 
 ## Architecture
 
-Four routes, defined in `src/App.tsx` with `BrowserRouter`; path constants live
+Five routes, defined in `src/App.tsx` with `BrowserRouter`; path constants live
 in `src/constants/routes.ts`.
 
 - `/` → `src/pages/Home.tsx`, which renders `src/components/landing/veil-landing.tsx`
@@ -36,7 +36,13 @@ in `src/constants/routes.ts`.
   the privacy page is a PDPA (Personal Data Protection Act B.E. 2562) notice with
   the sections that Act requires, and the terms are governed by Thai law. Keep
   the statutory references intact when editing the copy.
+- `/contact` → `src/pages/Contact.tsx`. There is no mail backend: the form
+  writes a `mailto:` to support@veil.in.th and opens the visitor's email app.
 - `*` → `src/pages/NotFound.tsx`, which sets `noindex`.
+
+Veil is an independent project, not a company. The legal pages and the contact
+page name no person, legal entity or postal address. The only contact points are
+support@veil.in.th and the "Veil App" accounts on Facebook and Instagram.
 
 Because these are real routes rather than hash fragments, the host has to serve
 `index.html` for unknown paths — a plain static host without an SPA fallback
@@ -63,8 +69,11 @@ What the copy must *not* do is escalate that into zero-knowledge language —
 cloud-hosted and manages keys on the user's behalf so that a session on a new
 device just works (`veil/src/store/authSlice.ts` receives them at login).
 Describing it as E2EE is accurate; describing it as zero-knowledge is not, and
-these are legal pages. Calls are encrypted in transit and routed through a media
-server; they are not described as E2EE anywhere.
+these are legal pages. What is end-to-end encrypted (MLS): private chats, Space
+chats, threads and Cross-Space channels, calls started from a private chat, and
+meetings in a Space on MLS. What is not: whiteboards, Task Board, Blog posts and
+Forum titles, which use keys Veil manages. Keep the landing copy, the FAQ and the
+Privacy Notice saying the same thing; `veil/CLAUDE.md` § Encryption is the source.
 
 ### Motion
 
@@ -94,7 +103,7 @@ always style both themes.
 `index.html` carries the default title, description, Open Graph tags and the
 Organization/WebSite/SoftwareApplication JSON-LD. Per-route metadata comes from
 `src/components/seo.tsx`, which relies on React 19 hoisting `title`/`meta`/`link`
-into `<head>`. `public/robots.txt` and `public/sitemap.xml` list the three
+into `<head>`. `public/robots.txt` and `public/sitemap.xml` list the four
 indexable URLs; add a route there when you add one.
 
 ## Code Style

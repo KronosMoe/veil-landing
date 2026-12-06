@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { BASE_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from './constants/routes'
+import { BASE_PATH, CONTACT_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from './constants/routes'
+import Contact from './pages/Contact'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -14,6 +15,7 @@ function App() {
           <Route path={BASE_PATH} element={<Home />} />
           <Route path={TERM_OF_SERVICE_PATH} element={<TermsOfService />} />
           <Route path={PRIVACY_POLICY_PATH} element={<PrivacyPolicy />} />
+          <Route path={CONTACT_PATH} element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

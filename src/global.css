@@ -1,4 +1,5 @@
 @import './styles/legal.css';
+@import './styles/contact.css';
 
 @font-face {
   font-family: PlexThai;
@@ -381,7 +382,9 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0;
+  /* Padding for the hover fill, pulled back so the text still lines up with the heading. */
+  padding: 4px 8px;
+  margin-inline: -8px;
 }
 .footer-base {
   grid-column: 1/-1;

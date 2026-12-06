@@ -13,19 +13,8 @@ import {
 import { ArrowDown, ArrowUpRight, ChannelIcon, ChevronDown, LockKeyhole, Webhook } from '@/assets/icons/veil'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { FAQS } from '@/content/faq'
-import {
-  APP_URL,
-  APPS,
-  CHANNELS,
-  CROSS_SPACE,
-  HERO,
-  INBOX,
-  PRIVATE,
-  SPACE,
-  SUPPORT_EMAIL,
-  THEMES,
-} from '@/content/site'
-import { PRIVACY_POLICY_PATH } from '@/constants/routes'
+import { APP_URL, APPS, CHANNELS, CROSS_SPACE, HERO, INBOX, PRIVATE, SPACE, THEMES } from '@/content/site'
+import { CONTACT_PATH, PRIVACY_POLICY_PATH } from '@/constants/routes'
 import Clip from './clip'
 import '@/styles/veil-landing.css'
 
@@ -204,7 +193,7 @@ function PrivateSection() {
             <Clip clip={PRIVATE.call} />
           </div>
           <p className="caption">
-            <LockKeyhole size={16} /> Private chats are end-to-end encrypted.
+            <LockKeyhole size={16} /> The chat and the call are end-to-end encrypted.
           </p>
         </motion.div>
       </div>
@@ -397,8 +386,11 @@ export default function VeilLanding() {
         >
           <LockKeyhole size={34} />
           <div>
-            <h2>Private conversations</h2>
-            <p>Veil uses end-to-end encryption for private chats.</p>
+            <h2>End-to-end encrypted chat</h2>
+            <p>
+              Private chats and Space chats, threads and Cross-Space channels included, are end-to-end encrypted.
+              Whiteboards, tasks and posts are encrypted with keys Veil manages.
+            </p>
           </div>
           <Link to={PRIVACY_POLICY_PATH}>
             Privacy notice <ArrowUpRight size={16} />
@@ -407,9 +399,9 @@ export default function VeilLanding() {
         <section className="faq-band">
           <div>
             <h2>Questions about Veil</h2>
-            <a href={'mailto:' + SUPPORT_EMAIL}>
+            <Link to={CONTACT_PATH}>
               Ask a person <ArrowUpRight size={16} />
-            </a>
+            </Link>
           </div>
           <div className="questions">
             {FAQS.map(({ q, a }) => (

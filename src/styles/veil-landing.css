@@ -254,12 +254,12 @@
   gap: 16px;
   margin-bottom: clamp(32px, 4vw, 56px);
 }
-.bridge svg,
+.bridge > svg,
 .bridge-channel {
   grid-row: 1;
   grid-column: 2;
 }
-.bridge svg {
+.bridge > svg {
   width: 100%;
   height: 40px;
   overflow: visible;
@@ -409,6 +409,7 @@
 }
 .privacy-band p {
   margin-top: 12px;
+  max-width: 68ch;
   font-size: clamp(1rem, 1.2vw, 1.175rem);
 }
 .faq-band {
@@ -508,7 +509,7 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
   }
-  .bridge svg {
+  .bridge > svg {
     display: none;
   }
   .bridge-channel,

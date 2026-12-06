@@ -1,0 +1,182 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(48px, 7vw, 112px) var(--gutter) clamp(64px, 9vw, 144px);
+}
+.contact h1 {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+.contact-intro > p {
+  max-width: 42ch;
+  margin-top: 20px;
+  font-size: clamp(1rem, 1.2vw, 1.175rem);
+}
+.contact-ways {
+  margin: 40px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-ways > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  border-top: 1px solid var(--line);
+}
+.contact-ways dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.contact-ways dd {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-weight: 600;
+}
+.contact-ways a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+.contact-copy {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.contact-copy:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.contact-form {
+  display: grid;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--window);
+}
+.contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.field,
+.topics legend {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field input,
+.field textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  caret-color: var(--action);
+}
+.field textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 1px;
+}
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--action);
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.topics legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.topics label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--control);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.topics label:hover {
+  background: var(--hover);
+}
+.topics label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.topics label:has(:focus-visible) {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+.topics input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.contact-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.contact-send .editorial-button {
+  padding: 10px 18px;
+}
+.contact-send p {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.contact-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 720px) {
+  .contact,
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (pointer: coarse) {
+  .contact-copy {
+    width: 44px;
+    height: 44px;
+  }
+}
