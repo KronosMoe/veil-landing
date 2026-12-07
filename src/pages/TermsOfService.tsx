@@ -15,7 +15,7 @@ If you disagree with something here, the honest answer is not to use Veil — bu
 
 Veil is a workspace for groups. In a Space, members can chat in channels and threads, meet by voice or video, share a screen, plan events, post announcements, answer questions, draw on a whiteboard and assign tasks. Home and Inbox bring activity together. People helps you find people you share Spaces with. Files lets you return to attachments you have saved. You can also start a private conversation or call.
 
-A Space starts on the Free plan. Plans set limits on members, channels, integrations and meeting size. Team adds features such as meeting waiting rooms, Space insights and audit export. The Plan page in Space settings shows what your Space can use. An owner can submit a Team request with a contact email and a note. Sending the request does not itself authorise a charge.
+Veil offers separate Personal subscriptions (Veil Free and Veil Plus) and Space subscriptions (Space Free, Space Team, and Space Business) billed in Thai Baht (THB) through Stripe. Core collaboration — including members, channels, roles, tasks, whiteboards, message history, and end-to-end encryption — carries no commercial limits. A personal subscription applies only to your account and does not upgrade Spaces you own; a Space subscription upgrades that specific Space for all its members. Fixed recurring subscriptions only: Veil does not charge per-seat fees or automatic overage charges. Upgrades take effect after Stripe confirms payment, and downgrades or cancellations take effect at the end of the current paid period without silently deleting your existing content.
 
 ### 3. Your account
 
