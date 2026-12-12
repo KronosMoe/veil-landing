@@ -2,10 +2,22 @@ import LegalLayout from '@/components/legal/legal-layout'
 import { TERM_OF_SERVICE_PATH } from '@/constants/routes'
 import { ROUTE_META } from '@/content/route-meta'
 
+import { TERMS_TH } from '@/content/legal-th'
+import { PLANS, formatPrice } from '@/content/pricing'
+import { LEGAL_CONTACT, SOCIAL, SUPPORT_EMAIL } from '@/content/site'
+import { useLanguage } from '@/hooks/use-language'
+
+const plans = PLANS.map(
+  ({ name, monthly, yearly }) =>
+    `- **${name}** — ${formatPrice(monthly)} THB per month or ${formatPrice(yearly)} THB per year`,
+).join('\n')
+const email = `[${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})`
+const socials = SOCIAL.map(([name, url]) => `[${name}](${url})`).join(' and ')
+
 const content = `
 ### 1. The short of it
 
-Veil is an independent project run by a small group of people. It is not a company. In these terms, “Veil”, “we” and “us” mean the people who build and run it. These terms are the agreement between you and Veil. By creating an account or using the service, you accept them.
+Veil is an independent project run by a team of four. The service provider is **${LEGAL_CONTACT.en.name}**, referred to in these terms as “Veil”, “we” or “us”. By creating an account or using the service, you agree to these terms with the service provider.
 
 Under Thailand's **Electronic Transactions Act B.E. 2544 (2001)**, accepting these terms electronically is as binding as signing them on paper.
 
@@ -15,7 +27,11 @@ If you disagree with something here, the honest answer is not to use Veil — bu
 
 Veil is a workspace for groups. In a Space, members can chat in channels and threads, meet by voice or video, share a screen, plan events, post announcements, answer questions, draw on a whiteboard and assign tasks. Home and Inbox bring activity together. People helps you find people you share Spaces with. Files lets you return to attachments you have saved. You can also start a private conversation or call.
 
-Veil offers separate Personal subscriptions (Veil Free and Veil Plus) and Space subscriptions (Space Free, Space Team, and Space Business) billed in Thai Baht (THB) through Stripe. Core collaboration — including members, channels, roles, tasks, whiteboards, message history, and end-to-end encryption — carries no commercial limits. A personal subscription applies only to your account and does not upgrade Spaces you own; a Space subscription upgrades that specific Space for all its members. Fixed recurring subscriptions only: Veil does not charge per-seat fees or automatic overage charges. Upgrades take effect after Stripe confirms payment, and downgrades or cancellations take effect at the end of the current paid period without silently deleting your existing content.
+Personal subscriptions apply to one account. Space subscriptions apply to a specific Space and make the plan’s features available to its members. Prices are in Thai baht (THB).
+
+${plans}
+
+Free plans carry no fee. Paid plans have a fixed monthly or yearly price, with no per-seat fees or automatic overage charges. In [Veil](https://app.veil.in.th), you can compare features and see the price for your account or Space before confirming payment.
 
 ### 3. Your account
 
@@ -37,7 +53,7 @@ You retain the rights you hold in what you write, draw and upload. You give Veil
 
 Share only material you have the right to share, including when you upload information about another person or share your screen on a call. Check the audience before posting. People in a shared channel can include members of another Space. Recipients can save copies, and an external service may retain information you send to it.
 
-Private chats and Space chats are end-to-end encrypted. The [Privacy Notice](/privacy-policy#section-4) explains where that protection applies, what is encrypted with keys Veil manages instead, and what information Veil still needs to deliver the service.
+Private chats and Space chats using MLS are end-to-end encrypted. The [Privacy Notice](/privacy-policy#section-4) explains where that protection applies, what is encrypted with keys Veil manages instead, and what information Veil still needs to deliver the service.
 
 ### 6. What you may not do with Veil
 
@@ -89,27 +105,50 @@ This does not affect any right you have to bring a complaint to a Thai consumer 
 
 ### 13. Contact
 
-Email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on [Facebook](https://facebook.com/veilapp) and [Instagram](https://instagram.com/veilapp) as **Veil App**. Veil has no office or postal address, so we do not take requests by post.
+Email ${email} or use the [contact form](/contact). You can also find Veil on ${socials}.
+
+**Postal contact:** ${LEGAL_CONTACT.en.name}, ${LEGAL_CONTACT.en.address.join(', ')}.
+
+### 14. Payment, cancellation and refunds
+
+**Payment and access.** Stripe processes payments over an encrypted connection, and card details go directly to Stripe. The app shows the amount, billing interval and renewal date before you confirm your purchase. This is a digital service. Access begins for your account or Space once payment is confirmed.
+
+**Automatic renewal.** Paid plans renew monthly or yearly until you turn renewal off. Check the app for the renewal date and price that apply to your plan.
+
+**How to cancel.** For a personal plan, open **Settings → Subscriptions**. For a Space plan, the Space owner can open **Space Settings → Subscriptions**. Cancel before the next billing period to stop the next charge. Paid access continues until the current period ends, then the account or Space returns to its free plan and the applicable limits and retention rules take effect. If you cannot access the app, email ${email}.
+
+**Refunds.** Veil refunds verified duplicate or erroneous charges and payments that must be refunded by law. Ordinary cancellation does not qualify for a prorated refund for unused time. Email ${email} with your account email, plan and receipt reference if available. Avoid sending full card numbers, security codes or passwords. Approved refunds go through Stripe to the original payment method unless the law requires otherwise. The time for the credit to appear depends on your payment provider.
+
+**Thai consumer rights.** If the right to cancel under section 33 of Thailand’s Direct Sales and Direct Marketing Act B.E. 2545 (2002) applies, you may send written notice by email within seven days after receiving the service. Veil will issue a full refund within fifteen days after receiving the notice, as required by section 36. Other rights and remedies available under Thai law still apply.
 `
 
 export default function TermsOfService() {
+  const { language, t } = useLanguage()
   return (
     <LegalLayout
-      title="Terms of Service"
-      description={ROUTE_META[TERM_OF_SERVICE_PATH].description}
+      title={t('ข้อกำหนดการให้บริการ', 'Terms of Service')}
+      description={ROUTE_META[TERM_OF_SERVICE_PATH][language].description}
       path={TERM_OF_SERVICE_PATH}
-      lastUpdated="6 December 2026"
-      content={content}
+      lastUpdated="2026-12-13"
+      content={t(TERMS_TH, content)}
       summary={
         <>
-          <p>You must be at least 13 to use Veil. You keep the rights to your work and choose whom to share it with.</p>
           <p>
-            Space owners manage membership, channels and apps. Check who has access before sharing files, connecting a
-            service or inviting another Space.
+            {t(
+              'คุณต้องมีอายุอย่างน้อย 13 ปี และยังคงมีสิทธิในเนื้อหาที่คุณแชร์',
+              'You must be at least 13 to use Veil. You keep your rights in the work you share.',
+            )}
           </p>
           <p>
-            Free and Team Spaces have different limits. These terms cover acceptable use, account closure and your
-            rights under Thai law.
+            {t(
+              'แพ็กเกจส่วนตัวและแพ็กเกจพื้นที่ทำงานแยกกัน แพ็กเกจแบบชำระเงินต่ออายุอัตโนมัติจนกว่าจะยกเลิก',
+              'Personal and Space plans are separate. Paid plans renew until you cancel.',
+            )}
+          </p>
+          <p>
+            <a href="#section-14">
+              {t('ดูวิธียกเลิกแพ็กเกจและเงื่อนไขคืนเงิน', 'See how to cancel or request a refund')}
+            </a>
           </p>
         </>
       }

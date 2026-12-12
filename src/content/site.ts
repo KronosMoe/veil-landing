@@ -2,18 +2,31 @@ import type { ChannelType } from '@/assets/icons/veil'
 
 export const APP_URL = 'https://app.veil.in.th'
 export const SUPPORT_EMAIL = 'support@veil.in.th'
-/** Veil's only public accounts, both named "Veil App". */
+export const LEGAL_CONTACT = {
+  th: {
+    name: 'นาย ภูบดินทร์ พูลหน่าย',
+    address: ['299/1 ถนนมาลาเบี่ยง ตำบลในเมือง', 'อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก 65000'],
+  },
+  en: {
+    name: 'Mr. Phubordin Poolnai',
+    address: [
+      '299/1 Mala Biang Road',
+      'Nai Mueang Subdistrict, Mueang Phitsanulok District',
+      'Phitsanulok 65000, Thailand',
+    ],
+  },
+} as const
 export const SOCIAL = [
   ['Facebook', 'https://facebook.com/veilapp'],
-  // shortcut: placeholder handle, the Instagram account is not created yet; replace when it is.
-  ['Instagram', 'https://instagram.com/veilapp'],
+  ['Instagram', 'https://www.instagram.com/veil.in.th'],
 ] as const
 
 export const CONTACT_TOPICS = [
   'A question about Veil',
   'Signing in or my account',
   'Something is broken',
-  'A privacy question',
+  'Plans, billing or refunds',
+  'A privacy question or data rights request',
   'Feedback',
 ] as const
 
@@ -37,7 +50,7 @@ export const SPACE = {
     {
       channel: 'chat',
       label: 'Chat',
-      text: 'Talk it through where the work is. Share the file, reply in a thread, mention the person who needs to act. Everyone reads the same version, and the chat is end-to-end encrypted.',
+      text: 'Talk it through where the work is. Share the file, reply in a thread, mention the person who needs to act. Everyone reads the same version. Chats in a Space using MLS are end-to-end encrypted.',
       clip: {
         name: 'space-chat',
         label: 'Three people discussing a print proof in a chat channel',
@@ -53,7 +66,7 @@ export const SPACE = {
     {
       channel: 'meeting',
       label: 'Meeting',
-      text: 'Then settle it face to face. Voice, video and screen sharing open from the same Space, and the meeting is end-to-end encrypted like the chat.',
+      text: 'Then settle it face to face. Voice, video and screen sharing open from the same Space, and media is end-to-end encrypted in Spaces using MLS.',
       clip: { name: 'space-meeting', label: 'A meeting with a shared screen showing the proof', ratio: 1600 / 1192 },
     },
   ] satisfies { channel: ChannelType; label: string; text: string; clip: ClipSource }[],
@@ -112,7 +125,7 @@ export const CROSS_SPACE = {
 
 export const THEMES = {
   title: ['Your Space,', 'your way.'],
-  body: 'Light or dark, twelve ready-made themes, an accent of your own and three densities. Veil changes the moment you pick.',
+  body: 'Switch between light and dark and choose one of three layout densities. Theme presets and accent options depend on your plan.',
   clip: {
     name: 'theme',
     label: 'Mali switching Veil between the Tidewater, Jade and Ember themes',
@@ -139,8 +152,6 @@ export const APPS = {
   title: ['Keep your tools', 'in the conversation.'],
   body: 'Bring updates from the tools your team already uses into the channel where the work is discussed. Apps never read messages; members choose what to send them.',
   catalogue: { name: 'apps', label: 'The app catalogue in Space settings', ratio: 1600 / 1000 },
-  webhook: { name: 'webhook', label: 'A print queue webhook posting updates into a channel', ratio: 1280 / 1006 },
-  webhookText: 'Not listed? Anything that can send a webhook can post into a channel.',
   names: [
     'GitHub',
     'GitLab',

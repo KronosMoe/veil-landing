@@ -2,14 +2,22 @@ import LegalLayout from '@/components/legal/legal-layout'
 import { PRIVACY_POLICY_PATH } from '@/constants/routes'
 import { ROUTE_META } from '@/content/route-meta'
 
+import { PRIVACY_TH } from '@/content/legal-th'
+import { LEGAL_CONTACT, SOCIAL } from '@/content/site'
+import { useLanguage } from '@/hooks/use-language'
+
+const socials = SOCIAL.map(([name, url]) => `[${name}](${url})`).join(' and ')
+
 const content = `
 This Privacy Notice is provided under the **Personal Data Protection Act B.E. 2562 (2019)** of Thailand, referred to here as the PDPA. It explains what personal data Veil collects, why, on what lawful basis, and how you can exercise the rights the PDPA gives you.
 
 ### 1. Who handles your information
 
-Veil is an independent project run by a small group of people. It is not a company and has no office or postal address. The people who run Veil decide how personal data is used for the Veil website and service, and act as its data controller under the PDPA. In this notice they are “Veil”, “we” and “us”.
+**${LEGAL_CONTACT.en.name}** is the data controller for the Veil website and service and determines how personal data is used. In this notice, “Veil”, “we” and “us” refer to the data controller.
 
-For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on [Facebook](https://facebook.com/veilapp) and [Instagram](https://instagram.com/veilapp) as **Veil App**.
+**Postal contact:** ${LEGAL_CONTACT.en.address.join(', ')}.
+
+For privacy questions or a rights request, email [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact). Veil is also on ${socials}.
 
 ### 2. What Veil collects and why
 
@@ -21,15 +29,19 @@ For privacy questions or a rights request, email [support@veil.in.th](mailto:sup
 
 **Delivery and activity.** We use Space and channel memberships, roles, invitations, recipient and device identifiers, timestamps, read state, mentions, task deadlines and notification preferences to determine who can receive an item and where it belongs in Inbox. For calls and meetings we process participant identifiers, connection and timing information, and the audio, video or screen content you choose to transmit. If you enable push notifications, we store the subscription or device token needed to deliver them.
 
-**Space administration, billing, and support.** We keep records of permissions, moderation reports and submitted evidence, decisions and administrative actions. Space insights use membership and posting activity to show counts and trends. Paid Personal and Space subscriptions are processed by Stripe Payments (Thailand) Limited via Stripe Checkout and Stripe Customer Portal; Veil stores Stripe customer, subscription, and invoice references along with optional tax details you provide, and never receives or stores your raw card numbers. If you contact support, we receive the contact details and correspondence you provide.
+**Space administration and support.** We keep records of permissions, moderation reports and submitted evidence, decisions and administrative actions. Space insights use membership and posting activity to show counts and trends. If you contact support, we receive the contact details and correspondence you provide.
+
+**Plans and billing.** If you subscribe to Veil Plus, Space Team or Space Business, Veil uses your account or Space, plan, billing interval, subscription status and payment or refund records to activate features, bill you, issue receipts and handle cancellation or refund requests. Veil stores Stripe customer, subscription and invoice references and the billing name, email, address and tax ID you provide for receipts. Stripe receives card details directly through its payment system. Veil does not receive or store full card numbers or card security codes. See the [payment, cancellation and refund terms](/terms-of-service#section-14).
 
 **Connected services.** When an authorised member connects an app, we process the provider and Space identifiers, connection credentials and permissions, configured channel routes and delivery or action records. Depending on the feature, this may include a resource link and its preview, task details being synchronised, or an incoming webhook payload.
+
+Without information required by law or for the service agreement, we may be unable to create an account, verify your identity, activate a paid plan or issue the relevant billing documents.
 
 ### 3. Purposes and lawful bases
 
 The PDPA requires a lawful basis for each purpose. Ours are:
 
-- **Performance of a contract (s.24(3))** — creating and maintaining your account, delivering your messages, operating Spaces and channels, carrying calls, providing the connected features you request, and responding to support and plan requests.
+- **Performance of a contract (s.24(3))** — creating and maintaining your account, delivering your messages, operating Spaces and channels, carrying calls, providing connected features you request, and handling subscriptions, cancellations, refunds and support.
 - **Legitimate interests (s.24(5))** — keeping the service secure and available, retaining authentication records to detect unauthorised access, investigating reports, maintaining audit records, and diagnosing faults. We have weighed these against your rights and freedoms.
 - **Consent (s.19)** — push notifications, and any optional profile information you choose to provide. You may withdraw consent at any time under section 19 paragraph five, and withdrawal is as easy as giving it. Withdrawal does not affect processing carried out before it.
 - **Legal obligation (s.24(6))** — where Thai law requires us to retain or disclose data.
@@ -38,7 +50,7 @@ Inbox personalisation helps organise your activity. We do not use your personal 
 
 ### 4. What end-to-end encryption protects
 
-**Private chats and Space chats are end-to-end encrypted**, using the Messaging Layer Security (MLS) protocol. That covers Space channels, threads and Cross-Space channels as well as private conversations. Only the devices in a conversation can read its messages and files. Veil stores and delivers them encrypted. A message sent before its chat switched to end-to-end encryption stays under the earlier key that Veil manages, and the app labels it.
+**Private chats and supported Space chats are end-to-end encrypted** using Messaging Layer Security (MLS). This also covers threads and Cross-Space channels that use MLS. Only the devices in a conversation can read its messages and files. Veil stores and delivers them encrypted. A message sent before its chat switched to end-to-end encryption stays under the earlier key that Veil manages, and the app labels it.
 
 Calls started from a private chat, and meetings in a Space that uses end-to-end encryption, are end-to-end encrypted too. Other meetings use transport encryption to the media service. In-call interactions such as polls, reactions and raised hands have a separate delivery path and do not share that protection.
 
@@ -55,12 +67,13 @@ Authorised devices hold the keys needed to open encrypted history. If you set up
 - **People you share with.** Conversation participants and members with channel access can receive what you share. In a cross-Space channel, this includes authorised members of the partner Space. People who share a Space with you can find you in People.
 - **Space administrators and moderators.** Their permissions determine which membership details, reports, audit events and Space insights they can view. A report can include content the reporter chooses to disclose.
 - **Service providers.** Email providers deliver verification and account messages. Browser or operating system push providers handle notifications if you enable them. Media services route calls, and object storage holds uploaded files. When you open the GIF picker, your device connects to KLIPY to load results. KLIPY receives your IP address and any search terms you enter.
+- **Payment providers.** Stripe Payments (Thailand) Limited and parties involved in payment processing handle billing, receipts, refunds, fraud prevention and legal obligations. See [Stripe’s Privacy Policy](https://stripe.com/privacy).
 - **Apps and webhook destinations.** An enabled integration exchanges the information needed for the requested preview, action, event delivery or task sync. The external provider handles the information it receives under its own policy. Check the destination and permissions before connecting an app or sending content.
 - **Authorities.** We may disclose information in response to a lawful order or other legal obligation.
 
 We do not sell or rent personal data, use your content to train models, or use personal data for advertising.
 
-When you use features such as push notifications, email, GIF search or a connected app, the providers involved may process information outside Thailand. When Veil transfers personal data abroad, we apply the safeguards or other transfer basis required by sections 28 and 29 of the PDPA. You can ask us about the arrangements for a particular service.
+When you use features such as push notifications, email, billing, GIF search or a connected app, the providers involved may process information outside Thailand. When Veil transfers personal data abroad, we apply the safeguards or other transfer basis required by sections 28 and 29 of the PDPA. You can ask us about the arrangements for a particular service.
 
 ### 6. Cookies, local storage and controls
 
@@ -72,9 +85,9 @@ You can disable push notifications, adjust quiet hours, hide optional profile de
 
 Account details and preferences are used while your account is active. Shared content generally remains available until it is deleted or its retention setting expires. A Space text channel can expire messages after one day, seven days, one month, six months or one year. A saved attachment can remain in Files after its original message expires. Removing a post cannot erase a recipient’s download or a copy already sent to another service. Meeting interactions such as chat and polls are cleared when the meeting ends unless the room is set to keep its history.
 
-We use session and security records to authenticate devices, investigate abuse and meet legal obligations. The Space audit history available to administrators depends on the plan. Its viewing window is 30 days on Free and 365 days on Team.
+We use session and security records to authenticate devices, investigate abuse and meet legal obligations. The Space audit history available to administrators depends on the plan. Its viewing window is 30 days on Space Free, 180 days on Space Team and 365 days on Space Business. Space attachments may be subject to the retention period of the plan or the settings of the Space. We retain transaction records after cancellation or account closure as needed for accounting or tax duties, refunds, disputes and legal claims.
 
-You can request account deletion in the app. Signing back in during the **14-day grace period** cancels the request. When deletion is finalised, Veil removes the active account, sessions, preferences, push subscriptions and Space memberships. Shared records may remain. A deleted-account record retains your account identifier, username, creation and deletion dates, and any legacy account key material held for that account. Other participants can see “Deleted account” on historical records. Veil has not yet published retention periods for production backups or operational logs. The 14-day account deletion grace period applies to the account deletion request.
+You can request account deletion in the app. Signing back in during the **14-day grace period** cancels the request. When deletion is finalised, Veil removes the active account, sessions, preferences, push subscriptions and Space memberships. Shared records may remain. A deleted-account record retains your account identifier, username, creation and deletion dates, and any legacy account key material held for that account. Other participants can see “Deleted account” on historical records.
 
 ### 8. Your rights under the PDPA
 
@@ -90,7 +103,7 @@ Subject to the conditions and exceptions in the Act, you have the right to:
 - **Withdraw consent** at any time, where consent is our basis (s.19)
 - **Lodge a complaint** with the Office of the Personal Data Protection Committee (s.73)
 
-To get a copy of your data, open **Settings → Data & privacy** in Veil and choose **Download my data**. It downloads a machine-readable file of what Veil keeps about your account. End-to-end encrypted messages and files are not in it, because Veil cannot read them; they stay on your devices. For any other right, write to [support@veil.in.th](mailto:support@veil.in.th). We will respond within **thirty days** of receiving your request. If we cannot act on a request, we will tell you why and record the reason.
+To get a copy of your data, open **Settings → Data & privacy** in Veil and choose **Download my data**. It downloads a machine-readable file of what Veil keeps about your account. End-to-end encrypted messages and files are not in it, because Veil cannot read them; they stay on your devices. For any other right, write to [support@veil.in.th](mailto:support@veil.in.th). You can also email us to make an access request. We may ask for information needed to verify your identity. We act within the periods required by law. For eligible access requests, we respond without delay and within 30 days of receipt. If we refuse a request, we explain and record the reason as required by law.
 
 ### 9. Security measures
 
@@ -106,32 +119,41 @@ Where we make a material change, we will notify you through the application or b
 
 ### 12. Contact and complaints
 
-Write to [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact) for any privacy question or to exercise a right. Veil is also on [Facebook](https://facebook.com/veilapp) and [Instagram](https://instagram.com/veilapp) as **Veil App**. To get a copy of your data, use **Download my data** in Veil's settings; send any other rights request by email so we can reply to the address on your account.
+Write to [support@veil.in.th](mailto:support@veil.in.th) or use the [contact form](/contact) for any privacy question or to exercise a right. Veil is also on ${socials}. To get a copy of your data, use **Download my data** in Veil's settings; send any other rights request by email so we can reply to the address on your account.
 
-If you are not satisfied with our response, you may complain to the **Office of the Personal Data Protection Committee (PDPC)**, Ministry of Digital Economy and Society, Bangkok, Thailand.
+You may lodge a complaint with the expert committee through the [Office of the Personal Data Protection Committee](https://www.pdpc.or.th/) under section 73.
 `
 
 export default function PrivacyPolicy() {
+  const { language, t } = useLanguage()
   return (
     <LegalLayout
-      title="Privacy Notice"
-      description={ROUTE_META[PRIVACY_POLICY_PATH].description}
+      title={t('ประกาศความเป็นส่วนตัว', 'Privacy Notice')}
+      description={ROUTE_META[PRIVACY_POLICY_PATH][language].description}
       path={PRIVACY_POLICY_PATH}
-      lastUpdated="6 December 2026"
-      content={content}
+      lastUpdated="2026-12-13"
+      content={t(PRIVACY_TH, content)}
       summary={
         <>
           <p>
-            Veil uses account, device and activity information to sign you in, deliver conversations and control access
-            to shared work.
+            {t(
+              'Veil ใช้ข้อมูลบัญชี อุปกรณ์ และกิจกรรมเพื่อให้คุณเข้าสู่ระบบ ส่งข้อความ และเข้าถึงงานที่แชร์',
+              'Veil uses account, device and activity data to sign you in, deliver conversations and control access to shared work.',
+            )}
           </p>
           <p>
-            Private chats and Space chats are end-to-end encrypted. Your recipients, Space settings and any apps you
-            connect affect who can see what you share.
+            {t(
+              'Stripe ประมวลผลการชำระเงิน Veil ใช้ข้อมูลธุรกรรมเพื่อเปิดแพ็กเกจ ออกเอกสาร และจัดการคำขอคืนเงิน',
+              'Stripe processes payments. Veil uses billing records to activate plans, issue receipts and handle refunds.',
+            )}
           </p>
           <p>
-            You can manage privacy settings, request your data or close your account. Shared content and some historical
-            records can outlast account deletion.
+            <a href="#section-8">
+              {t(
+                'ดูวิธีขอสำเนาข้อมูลหรือใช้สิทธิตาม PDPA',
+                'See how to request a copy of your data or exercise your PDPA rights',
+              )}
+            </a>
           </p>
         </>
       }

@@ -27,8 +27,8 @@ products, and never narrates the people in a clip (Studio North is demo data).
 6. **Cross-Space** (`#cross-space`) — a channel shared between Studio North and
    Paper & Pulp, with a connector line drawn as you scroll.
 7. **Make it yours** (`#make-it-yours`) — themes switching the real app.
-8. **Apps** (`#apps`) — the app catalogue and a webhook posting into a channel.
-9. Privacy band, FAQ (with its `FAQPage` JSON-LD) and the closing call to action.
+8. **Apps** (`#apps`) — the app catalogue with a looping, horizontally scrollable provider list.
+9. Privacy band, FAQ (with its `FAQPage` JSON-LD), and the closing call to action with a link to the separate pricing page.
 
 ## Clips
 
@@ -36,7 +36,7 @@ products, and never narrates the people in a clip (Studio North is demo data).
 `.mp4` for Safari, and a `.webp` poster. `src/components/landing/clip.tsx` picks
 the files for the page theme, so toggling the theme swaps every clip. Clips load
 nothing until they near the screen, then autoplay on a loop with no controls.
-With reduced motion a clip stays on its poster.
+With reduced motion autoplay clips stay on their posters. The integrations section uses the app catalogue recording as a muted loop.
 
 The clips were recorded from the dev stack with Playwright: one persistent
 browser profile per person (Mali, Krit, Sam, June) driving the app, and two
@@ -44,24 +44,25 @@ extra camera profiles for Mali (light and dark) recording through CDP
 screencast at 2x. Each loop crossfades its last second into its first. Loading states (message
 skeletons, call connecting, the screen-share spinner) were trimmed out, so a
 re-record has to trim them again.
+The existing footage shows the English app. The landing site supplies localized
+accessible descriptions for both languages.
+
 To re-record one, keep the crop and length similar so the frame ratios in
 `src/content/site.ts` still match.
 
 ## Motion
 
-- Headings rise line by line out of a mask, once, when they enter.
-- Clip frames grow into place and lose a slight backwards tilt as they scroll
-  toward the middle of the screen (`useScroll` → `useTransform` → `useSpring`).
-- The hero window flattens as the page starts to scroll.
-- The private call card drifts against the chat at a different speed.
-- The Cross-Space line draws with scroll; the app names run in a marquee.
-
-Reduced motion removes all of it: no transforms, no marquee, paused clips.
+Routes and sections use Framer Motion with Veil's motion timings. The Space
+frame crossfades to the active step, the Cross-Space connector draws on scroll,
+and the app catalogue loops without video controls. The provider list auto-scrolls horizontally, loops, and pauses on request. The FAQ uses the
+same animated disclosure as the main app. Reduced motion avoids spatial reveals
+and scroll-linked indicators and keeps autoplay clips on their posters.
 
 ## Product boundaries
 
-- Private chats and Space chats are end-to-end encrypted, and so is a call
-  started from a private chat. Whiteboards, tasks and posts are not.
+- Private chats and calls are end-to-end encrypted. Space chats and meeting
+  media use end-to-end encryption when on MLS. Whiteboards, tasks, and posts use
+  keys managed by Veil.
 - The whiteboard is powered by Excalidraw; the Space step and the channel list
   both say so.
 - Apps never read messages; members choose what to send them. That sentence is
@@ -74,5 +75,6 @@ Reduced motion removes all of it: no transforms, no marquee, paused clips.
 - Desktop and 390px mobile, light and dark, no horizontal scroll
 - Theme toggle swaps clips without losing scroll position
 - Reduced motion
-- `/`, `/contact`, `/terms-of-service`, `/privacy-policy`, and the not-found route
-- `pnpm lint` and `pnpm build`
+- Both languages across `/`, `/contact`, `/terms-of-service`, `/privacy-policy`,
+  pricing, and the not-found route. Test language switching with a section link.
+- `pnpm lint`, `pnpm build`, and `node --test src/content/route-meta.test.mjs`

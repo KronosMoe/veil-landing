@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Veil — Keep the work with the conversation.</title>
+    <title data-route-head>Veil — คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน</title>
     <meta
       name="description"
-      content="Chat, meet, sketch and track tasks together in a Veil Space. Keep decisions, files and people together as the work moves forward."
+      content="รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมในพื้นที่ทำงาน Veil ใช้งานผ่านเบราว์เซอร์หรือแอปเดสก์ท็อป"
+      data-route-head
     />
-    <link rel="canonical" href="https://veil.in.th/" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://veil.in.th/" data-route-head />
+    <meta name="robots" content="index, follow, max-image-preview:large" data-route-head />
     <meta name="author" content="Veil" />
 
     <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)" />
@@ -24,21 +25,29 @@
 
     <meta property="og:site_name" content="Veil" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Veil — Keep the work with the conversation." />
-    <meta property="og:description" content="Go from a chat to a meeting, a sketch or an assigned task in the same Veil Space." />
-    <meta property="og:url" content="https://veil.in.th/" />
+    <meta property="og:locale" content="th_TH" data-route-head />
+    <meta property="og:title" content="Veil — คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน" data-route-head />
+    <meta
+      property="og:description"
+      content="รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมในพื้นที่ทำงาน Veil ใช้งานผ่านเบราว์เซอร์หรือแอปเดสก์ท็อป"
+      data-route-head
+    />
+    <meta property="og:url" content="https://veil.in.th/" data-route-head />
     <meta property="og:image" content="https://veil.in.th/thumbnail/thumbnail.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="800" />
-    <meta property="og:image:alt" content="The Veil app: a Space with channels for chat, meetings, sketches and tasks." />
+    <meta property="og:image:alt" content="พื้นที่ทำงาน Veil ที่มีช่องแชท ประชุม ไวท์บอร์ด และงาน" data-route-head />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Veil — Keep the work with the conversation." />
-    <meta name="twitter:description" content="Go from a chat to a meeting, a sketch or an assigned task in the same Veil Space." />
+    <meta name="twitter:title" content="Veil — คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน" data-route-head />
+    <meta
+      name="twitter:description"
+      content="รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมในพื้นที่ทำงาน Veil ใช้งานผ่านเบราว์เซอร์หรือแอปเดสก์ท็อป"
+      data-route-head
+    />
     <meta name="twitter:image" content="https://veil.in.th/thumbnail/thumbnail.png" />
-    <meta name="twitter:image:alt" content="The Veil app: a Space with channels for chat, meetings, sketches and tasks." />
+    <meta name="twitter:image:alt" content="พื้นที่ทำงาน Veil ที่มีช่องแชท ประชุม ไวท์บอร์ด และงาน" data-route-head />
 
     <script type="application/ld+json">
       {
@@ -51,14 +60,14 @@
             "url": "https://veil.in.th/",
             "logo": "https://veil.in.th/favicon/web-app-manifest-512x512.png",
             "email": "support@veil.in.th",
-            "sameAs": ["https://facebook.com/veilapp"]
+            "sameAs": ["https://facebook.com/veilapp", "https://www.instagram.com/veil.in.th"]
           },
           {
             "@type": "WebSite",
             "@id": "https://veil.in.th/#website",
             "url": "https://veil.in.th/",
             "name": "Veil",
-            "inLanguage": "en",
+            "inLanguage": "th",
             "publisher": { "@id": "https://veil.in.th/#organization" }
           },
           {
@@ -68,9 +77,9 @@
             "image": "https://veil.in.th/thumbnail/thumbnail.png",
             "applicationCategory": "CommunicationApplication",
             "operatingSystem": "Web, macOS, Windows, Linux",
-            "description": "A team workspace for chat, meetings, whiteboards, tasks and shared files.",
+            "description": "พื้นที่ทำงานร่วมกันสำหรับแชท ประชุม ไวท์บอร์ด งาน และไฟล์ของทีม",
             "publisher": { "@id": "https://veil.in.th/#organization" },
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" }
           }
         ]
       }
@@ -95,9 +104,12 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <h1>Veil — Keep the work with the conversation.</h1>
-      <p>Chat, meet, sketch and track tasks together in a Veil Space. Veil needs JavaScript to run.</p>
-      <p><a href="https://app.veil.in.th">Open Veil</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy Notice</a> · <a href="/terms-of-service">Terms of Service</a></p>
+      <h1>Veil — คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน</h1>
+      <p>เว็บไซต์นี้ต้องเปิด JavaScript เพื่อดูข้อมูลและใช้งานเมนู</p>
+      <p>
+        <a href="https://app.veil.in.th">เปิด Veil</a> · <a href="/pricing">ราคา</a> · <a href="/contact">ติดต่อ</a> ·
+        <a href="/privacy-policy">ประกาศความเป็นส่วนตัว</a> · <a href="/terms-of-service">ข้อกำหนดการให้บริการ</a>
+      </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

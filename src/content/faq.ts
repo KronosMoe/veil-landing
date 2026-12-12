@@ -21,7 +21,7 @@ export const FAQS = [
   },
   {
     q: 'Is Veil end-to-end encrypted?',
-    a: 'Your conversations are. Private chats, Space chats, threads and Cross-Space channels are end-to-end encrypted, and so are calls and Space meetings. Whiteboards, Task Board items, Blog posts and Forum titles are encrypted with keys Veil manages. The Privacy Notice explains the details.',
+    a: 'Private chats and calls started from them are end-to-end encrypted. So are Space chats, threads, Cross-Space channels and meeting media that use MLS. Earlier messages, whiteboards, tasks, blog posts and forum titles use keys Veil manages. The Privacy Notice explains the details.',
   },
   {
     q: 'Where can I use Veil?',

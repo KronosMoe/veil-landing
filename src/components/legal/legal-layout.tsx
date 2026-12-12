@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '@/hooks/use-language'
 import { ArrowUpRight, ChevronDown, FileText, ShieldCheck } from '@/assets/icons/veil'
 import Seo from '@/components/seo'
+import { MotionButton, MotionCard } from '@/components/ui/animated-controls'
+import Typography from '@/components/ui/typography'
+import { arrive, press, reveal } from '@/lib/landing-motion'
 import EditorialShell from '@/components/layout/editorial-shell'
 import { PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
 import { SUPPORT_EMAIL } from '@/content/site'
@@ -19,6 +23,11 @@ type Props = {
 
 /** Presentation only: the original legal copy and effective dates remain the source of truth. */
 export default function LegalLayout({ title, description, path, lastUpdated, summary, content }: Props) {
+  const { language, t } = useLanguage()
+  const formattedDate = new Intl.DateTimeFormat(language === 'th' ? 'th-TH' : 'en-GB', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(lastUpdated))
   const privacy = path === PRIVACY_POLICY_PATH
   const Icon = privacy ? ShieldCheck : FileText
   const blocks = content.trim().split(/(?=^### )/m)
@@ -47,37 +56,45 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
     <>
       <Seo title={`${title} — Veil`} description={description} path={path} />
       <EditorialShell className="legal-site">
-        <motion.main initial={{ opacity: 0.75, y: 8 }} animate={{ opacity: 1, y: 0 }} tabIndex={-1} id="main-content">
+        <motion.main {...arrive} tabIndex={-1} id="main-content">
           <header className="legal-hero">
             <div className="legal-heading-row">
               <div>
                 <Icon size={24} />
-                <h1>{title}</h1>
+                <Typography variant="h1">{title}</Typography>
               </div>
               <div className="legal-meta">
                 <span>
-                  Last updated <time>{lastUpdated}</time>
+                  {t('ปรับปรุงล่าสุด', 'Last updated')} <time dateTime={lastUpdated}>{formattedDate}</time>
                 </span>
                 <Link to={privacy ? TERM_OF_SERVICE_PATH : PRIVACY_POLICY_PATH} className="text-link">
-                  {privacy ? 'Terms of Service' : 'Privacy Notice'} <ArrowUpRight size={14} />
+                  {privacy
+                    ? t('ข้อกำหนดการให้บริการ', 'Terms of Service')
+                    : t('ประกาศความเป็นส่วนตัว', 'Privacy Notice')}{' '}
+                  <ArrowUpRight size={14} />
                 </Link>
               </div>
             </div>
           </header>
           <div className="legal-reading-layout">
             <aside className="legal-contents">
-              <span className="eyebrow">In this document</span>
-              <button
-                type="button"
+              <span className="eyebrow">{t('สารบัญ', 'Contents')}</span>
+              <MotionButton
+                variant="blend"
+                color="secondary"
+                {...press}
                 className="contents-toggle"
                 aria-controls="contents-links"
                 aria-expanded={contentsOpen}
                 onClick={() => setContentsOpen(!contentsOpen)}
               >
-                In this document <ChevronDown size={16} />
-              </button>
+                {t('สารบัญ', 'Contents')}{' '}
+                <motion.span animate={{ rotate: contentsOpen ? 180 : 0 }}>
+                  <ChevronDown size={16} aria-hidden="true" />
+                </motion.span>
+              </MotionButton>
               <div id="contents-links" className={contentsOpen ? 'is-open' : ''}>
-                <nav aria-label={`${title} contents`}>
+                <nav aria-label={t(`สารบัญ ${title}`, `${title} contents`)}>
                   {sections.map((section) => (
                     <a
                       key={section.id}
@@ -90,38 +107,38 @@ export default function LegalLayout({ title, description, path, lastUpdated, sum
                   ))}
                 </nav>
                 <a className="text-link" href={`mailto:${SUPPORT_EMAIL}`}>
-                  Talk to a person <ArrowUpRight size={14} />
+                  {t('อีเมลถึงทีม Veil', 'Email Veil')} <ArrowUpRight size={14} />
                 </a>
               </div>
             </aside>
-            <div className="legal-reading-main">
-              <section className="legal-summary" id="legal-summary">
-                <h2>The short version.</h2>
+            <MotionCard className="legal-reading-main" variant="outline" {...reveal}>
+              <motion.section {...reveal} className="legal-summary" id="legal-summary">
+                <h2>{t('สรุป', 'Summary')}</h2>
                 <div>{summary}</div>
                 <p className="legal-summary-note">
-                  This summary is here to be readable. The full text below is what actually applies.
+                  {t('โปรดอ่านรายละเอียดในเอกสารฉบับเต็มด้านล่าง', 'See the full text below for details.')}
                 </p>
-              </section>
-              <article className="legal-document" aria-label={`Full ${title}`}>
+              </motion.section>
+              <article className="legal-document" aria-label={t(`${title}ฉบับเต็ม`, `Full ${title}`)}>
                 {introduction && <div className="legal-introduction">{renderLegalMarkdown(introduction)}</div>}
                 {sections.map((section) => (
-                  <section className="legal-document-section" key={section.id} id={section.id}>
+                  <motion.section {...reveal} className="legal-document-section" key={section.id} id={section.id}>
                     <h2>{section.title}</h2>
                     {renderLegalMarkdown(section.body)}
-                  </section>
+                  </motion.section>
                 ))}
               </article>
-              <div className="legal-endnote">
+              <motion.div {...reveal} className="legal-endnote">
                 <Icon size={22} />
                 <div>
-                  <h2>{privacy ? 'Your trust is personal.' : 'Good work starts with understanding.'}</h2>
-                  <p>Questions about this document? A person reads your email.</p>
+                  <h2>{t('ติดต่อทีม Veil', 'Contact Veil')}</h2>
+
                   <a className="text-link" href={`mailto:${SUPPORT_EMAIL}`}>
                     {SUPPORT_EMAIL} <ArrowUpRight size={14} />
                   </a>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </MotionCard>
           </div>
         </motion.main>
       </EditorialShell>

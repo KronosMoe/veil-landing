@@ -1,11 +1,11 @@
 .home {
   --pad: clamp(64px, 9vw, 144px);
   /* The app's workspace surface, so the edges of a recorded clip disappear into its frame. */
-  --stage: #fafafa;
+  --stage: var(--color-gray-50);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 :root.dark .home {
-  --stage: #111;
+  --stage: var(--color-gray-950);
 }
 
 /* Section heads */
@@ -35,14 +35,23 @@
   font-size: clamp(1rem, 1.2vw, 1.175rem);
   max-width: 46ch;
 }
-.line-mask {
+.heading-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
 }
-.line-mask > span {
-  display: block;
+:lang(th) .head h1,
+:lang(th) .head h2,
+:lang(th) .closing h2,
+:lang(th) .privacy-band h2,
+:lang(th) .faq-band h2 {
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+:lang(th) .head h1 {
+  font-size: clamp(2.375rem, 5.5vw, 5.5rem);
+}
+:lang(th) .head h2,
+:lang(th) .closing h2 {
+  font-size: clamp(2rem, 4vw, 4.25rem);
 }
 .actions {
   display: flex;
@@ -57,10 +66,6 @@
 }
 
 /* Frames around recorded clips */
-.stage-wrap,
-.hero-window {
-  perspective: 1600px;
-}
 .stage {
   position: relative;
   overflow: hidden;
@@ -136,7 +141,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 12px;
-  min-height: 72vh;
+  /* One step fills the free space, so the pinned frame is centred beside whichever step is active. */
+  min-height: calc(100svh - 64px);
   opacity: 0.3;
   transition: opacity 240ms;
 }
@@ -156,13 +162,26 @@
 .story-inline {
   display: none;
 }
+/* The pin fills the space under the header and centres the frame, so the clip stays centred while the steps scroll. */
 .story-pin {
   position: sticky;
-  top: calc(64px + 8vh);
+  top: 64px;
+  height: calc(100svh - 64px);
+  display: grid;
+  align-content: center;
   align-self: start;
 }
+/* The frame takes each clip's own ratio, so there is no letterbox, and never grows taller than the free space. */
 .story-pin .stage {
-  aspect-ratio: 1600/1150;
+  width: min(100%, calc((100svh - 112px) * var(--ratio)));
+  margin-inline: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-pin .stage {
+    transition:
+      aspect-ratio var(--motion-base) var(--ease-standard),
+      width var(--motion-base) var(--ease-standard);
+  }
 }
 .story-frame {
   position: absolute;
@@ -175,8 +194,7 @@
 }
 
 /* Private chat and call */
-.duo,
-.apps {
+.duo {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
@@ -186,11 +204,11 @@
 /* Inbox */
 .charcoal {
   --line: rgb(255 255 255/0.14);
-  background: #171717;
-  color: #fafafa;
+  background: var(--color-gray-900);
+  color: var(--color-gray-50);
 }
 .charcoal p {
-  color: #c8c8c8;
+  color: var(--color-gray-300);
 }
 .points {
   display: grid;
@@ -333,47 +351,57 @@
   height: 32px;
   border-radius: 8px;
 }
-.swatch-ring {
-  position: absolute;
-  inset: -5px;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
+/* Integrations */
+.integrations .head {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.app-strip {
+  display: flex;
+  align-items: center;
+  margin-bottom: clamp(16px, 3vw, 32px);
 }
 
-/* Apps */
-.marquee {
-  overflow: hidden;
-  margin-bottom: clamp(32px, 4vw, 56px);
-  padding-block: 16px;
-  border-block: 1px solid var(--line);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.marquee ul {
+.app-rail {
   display: flex;
-  gap: 48px;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  /* The scrollbar made the rail taller than its items, dropping the pause button below the row. */
+  scrollbar-width: none;
+}
+.app-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.app-rail:focus-visible {
+  outline: 2px solid var(--flow-focus-ink);
+  outline-offset: 2px;
+}
+
+.app-names {
+  display: flex;
+  flex: none;
   width: max-content;
-  margin: 0;
-  padding: 0;
+  min-width: 100%;
   list-style: none;
-  animation: marquee 48s linear infinite;
-}
-.marquee:hover ul {
-  animation-play-state: paused;
-}
-.marquee li {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+  padding: 0;
   color: var(--muted);
 }
-@keyframes marquee {
-  to {
-    transform: translateX(calc(-50% - 24px));
-  }
+
+.app-names li {
+  display: grid;
+  flex: 1 0 auto;
+  min-width: 104px;
+  min-height: 44px;
+  place-content: center;
+  padding: 8px 16px;
+  white-space: nowrap;
 }
-.apps {
-  align-items: start;
+
+.integration-stage {
+  width: min(100%, 70rem);
+  margin-inline: auto;
 }
 
 /* Privacy, questions, closing */
@@ -381,7 +409,7 @@
 .closing,
 .privacy-band a,
 .faq-band a,
-.questions summary {
+.faq-label {
   display: flex;
   align-items: center;
 }
@@ -421,38 +449,45 @@
   width: fit-content;
   margin-top: 16px;
 }
-.questions details {
+.faq-item {
   border-top: 1px solid var(--line);
 }
-.questions summary {
-  justify-content: space-between;
+
+.faq-trigger {
+  width: 100%;
+  text-align: start;
+  white-space: normal;
+  padding-block: 12px;
+}
+
+.faq-trigger [data-slot='button-label'] {
+  width: 100%;
+  justify-items: stretch;
+}
+
+.faq-label {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: start;
   gap: 12px;
-  padding: 16px 0;
+  color: var(--ink);
   font-size: 1rem;
-  list-style: none;
-  cursor: pointer;
+  font-weight: 500;
 }
-.questions summary::-webkit-details-marker {
-  display: none;
-}
-.questions details[open] svg {
-  transform: rotate(180deg);
-}
-.questions details p {
+
+.faq-item p {
   max-width: 64ch;
-  padding-bottom: 16px;
+  padding: 4px 12px 16px;
 }
+
 .closing {
   justify-content: space-between;
   gap: 18px;
-  background: #ae3821;
+  background: var(--color-primary-600);
   color: white;
-}
-.closing .editorial-button {
-  background: #171717;
-}
-.closing .editorial-button:hover {
-  background: #262626;
 }
 .closing-actions {
   display: flex;
@@ -479,7 +514,6 @@
   .head,
   .story,
   .duo,
-  .apps,
   .channels,
   .points,
   .faq-band {
@@ -542,18 +576,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    mask-image: none;
-  }
-  .marquee ul {
-    flex-wrap: wrap;
-    gap: 12px 32px;
-    width: auto;
-    animation: none;
-  }
-  .marquee li[aria-hidden='true'] {
-    display: none;
-  }
   .story-step {
     transition: none;
   }

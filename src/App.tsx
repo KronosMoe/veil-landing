@@ -1,25 +1,49 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { BASE_PATH, CONTACT_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from './constants/routes'
+import { stateTransition } from './lib/app/motion'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BASE_PATH, CONTACT_PATH, PRICING_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from './constants/routes'
+import { LanguageContext, readLanguage, saveLanguage } from './hooks/use-language'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import TermsOfService from './pages/TermsOfService'
+import Pricing from './pages/Pricing'
+
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const TermsOfService = lazy(() => import('./pages/TermsOfService'))
+
+function PreviousEnglishUrl() {
+  const { pathname, search, hash } = useLocation()
+  const canonicalPath = '/' + pathname.slice('/en'.length).replace(/^\/+/, '')
+  return <Navigate to={{ pathname: canonicalPath, search, hash }} replace />
+}
 
 function App() {
+  const [language, setLanguage] = useState(readLanguage)
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    saveLanguage(language)
+  }, [language])
+
   return (
-    <MotionConfig reducedMotion="user" transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
-      <BrowserRouter>
-        <Routes>
-          <Route path={BASE_PATH} element={<Home />} />
-          <Route path={TERM_OF_SERVICE_PATH} element={<TermsOfService />} />
-          <Route path={PRIVACY_POLICY_PATH} element={<PrivacyPolicy />} />
-          <Route path={CONTACT_PATH} element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </MotionConfig>
+    <LanguageContext.Provider value={{ language, setLanguage }}>
+      <MotionConfig reducedMotion="user" transition={stateTransition}>
+        <BrowserRouter>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path={BASE_PATH} element={<Home />} />
+              <Route path={PRICING_PATH} element={<Pricing />} />
+              <Route path={CONTACT_PATH} element={<Contact />} />
+              <Route path={TERM_OF_SERVICE_PATH} element={<TermsOfService />} />
+              <Route path={PRIVACY_POLICY_PATH} element={<PrivacyPolicy />} />
+              <Route caseSensitive path="/en/*" element={<PreviousEnglishUrl />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </MotionConfig>
+    </LanguageContext.Provider>
   )
 }
 

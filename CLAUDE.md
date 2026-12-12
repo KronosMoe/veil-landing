@@ -35,15 +35,22 @@ Veil landing page — a single-page marketing/landing site for the Veil product 
   `src/assets/icons/veil` for icons (preloaded from `src/main.tsx`)
 - **pnpm** as package manager
 
+The landing site uses checked-in copies of the main app's UI primitives and their
+variants. Run `pnpm sync:veil-ui` with `../veil` present to refresh them, or
+`pnpm sync:veil-ui --check` to check for drift. The sync remaps app-specific
+imports to landing adapters. The sync also copies the main app palette and extracts the Flow control tokens.
+`src/styles/veil-ui.css` registers the shared tokens and `src/lib/landing-motion.ts` uses the main app's motion timings.
+Standalone builds use the checked-in component files.
+
 ## Architecture
 
-Five routes, defined in `src/App.tsx` with `BrowserRouter`; path constants live
-in `src/constants/routes.ts`.
+Routes are defined in `src/App.tsx` with `BrowserRouter`. The footer language selection applies across the site, persists on the device, and defaults to Thai. Both languages share the same URLs. Path constants live in `src/constants/routes.ts`.
 
 - `/` → `src/pages/Home.tsx`, which renders `src/components/landing/veil-landing.tsx`
   inside the shared header and footer (`src/components/layout/editorial-shell.tsx`).
   The sections, the recorded clips and how to re-record them are described in
   `docs/LANDING-EXPERIENCE.md`.
+- `/pricing` → `src/pages/Pricing.tsx` shows personal and Space prices in THB and separate comparisons.
 - `/terms-of-service` and `/privacy-policy` → `src/pages/`, both rendered through
   `src/components/legal/legal-layout.tsx`. Both are written against **Thai law** —
   the privacy page is a PDPA (Personal Data Protection Act B.E. 2562) notice with
@@ -53,12 +60,12 @@ in `src/constants/routes.ts`.
   writes a `mailto:` to support@veil.in.th and opens the visitor's email app.
 - `*` → `src/pages/NotFound.tsx`, which sets `noindex`.
 
-Veil is an independent project, not a company. The legal pages and the contact
-page name no person, legal entity or postal address. The only contact points are
-support@veil.in.th and the "Veil App" accounts on Facebook
-(facebook.com/veilapp) and Instagram (a placeholder handle until that account
-exists; `SOCIAL` in `src/content/site.ts`). A copy of your data is not an email
-topic: the app has Settings → Data & privacy → Download my data.
+Veil is an independent project operated by four people. The landing site lists
+support@veil.in.th, Facebook (facebook.com/veilapp), and Instagram
+(www.instagram.com/veil.in.th). Use `SOCIAL` in `src/content/site.ts` as the source
+for visible social links and `LEGAL_CONTACT` in the same file for the service
+provider, data controller, and postal contact used across the contact and legal
+pages. In the app, users can request a data copy under Settings → Data & privacy.
 
 Because these are real routes rather than hash fragments, the host has to serve
 `index.html` for unknown paths — a plain static host without an SPA fallback
@@ -69,40 +76,26 @@ link to `https://app.veil.in.th`; sign-in happens entirely in that app.
 
 ### Copy lives in one place
 
-All marketing copy — features, channel types, security steps, FAQ — is data in
-`src/content/site.ts`. Components render it; they do not hold strings. The FAQ
-section derives its `FAQPage` JSON-LD from the same array, so the rich result
-cannot drift from the visible answers.
+Product stories and FAQ live in `src/content/site.ts`, `src/content/site-th.ts`,
+`src/content/faq.ts`, and `src/content/faq-th.ts`. FAQ structured data uses the
+same entries as the page. Share the public price reference from
+`src/content/pricing.ts` with the terms and pricing table. Update that reference
+when publishing new prices in Veil Admin. The app shows the live catalog before
+payment. See `../veil/docs/PRICING-PLANS.md` and `../veil-microservice/docs/BILLING.md`.
 
-**Claims about encryption are load-bearing.** The public position is that Veil
-is **end-to-end encrypted**, stated plainly, the way Discord or Slack describe
-their own transport — content is sealed with AES-256-GCM on the device before it
-is sent and stored as ciphertext, and sign-in runs through Veil's own OpenID
-Connect provider rather than a bare JWT.
-
-What the copy must *not* do is escalate that into zero-knowledge language —
-"only you hold the key", "we are mathematically unable to read this". Veil is
-cloud-hosted and manages keys on the user's behalf so that a session on a new
-device just works (`veil/src/store/authSlice.ts` receives them at login).
-Describing it as E2EE is accurate; describing it as zero-knowledge is not, and
-these are legal pages. What is end-to-end encrypted (MLS): private chats, Space
-chats, threads and Cross-Space channels, calls started from a private chat, and
-meetings in a Space on MLS. What is not: whiteboards, Task Board, Blog posts and
-Forum titles, which use keys Veil manages. Keep the landing copy, the FAQ and the
-Privacy Notice saying the same thing; `veil/CLAUDE.md` § Encryption is the source.
+The encryption source is `../veil/CLAUDE.md` under Encryption. Private chats and
+calls use end-to-end encryption. For Space chat, threads, Cross-Space chat, and
+meeting media, the claim applies to conversations using MLS. Earlier messages,
+whiteboards, Task Board items, Blog posts, and Forum titles use keys Veil
+manages. Keep the homepage, FAQ, and legal notices consistent.
 
 ### Motion
 
-Scroll animation is the main visual device on the homepage. The primitives live
-at the top of `veil-landing.tsx`: `Title` (lines rising out of a mask once),
-`Stage` (a clip frame that grows in and loses its tilt), and `useSmoothScroll`
-for anything scroll-*linked* — `useScroll` + `useTransform` fed through
-`useSpring`, so it tracks the scrollbar instead of firing once. Every one of
-them honours `useReducedMotion` by dropping the transform.
-
-Product clips go through `src/components/landing/clip.tsx`, which follows the
-page theme and plays on a loop from the moment it nears the screen (WebM, with an
-HEVC `.mp4` fallback for Safari).
+The desktop Space sequence tracks the active step and swaps the product clip.
+The Cross-Space connector draws as it comes into view. Clips in
+`src/components/landing/clip.tsx` follow the page theme and begin playing when
+they near the screen. They use a WebM source with an HEVC MP4 fallback.
+Reduced motion keeps autoplay clips on their posters. The integrations catalogue uses a muted loop with no controls.
 
 ### Theming
 
@@ -119,10 +112,9 @@ always style both themes.
 `index.html` carries the default title, description, Open Graph tags and the
 Organization/WebSite/SoftwareApplication JSON-LD. Per-route metadata comes from
 `src/components/seo.tsx`, which relies on React 19 hoisting `title`/`meta`/`link`
-into `<head>`. `public/robots.txt` and `public/sitemap.xml` list the four
-indexable URLs; add a route there when you add one.
+into `<head>`. `public/sitemap.xml` lists the five canonical URLs.
 
-Title and description for the legal and contact routes live in
+Thai and English titles and descriptions for indexable routes live in
 `src/content/route-meta.ts`. The `route-heads` plugin in `vite.config.ts` reads
 it at build time and writes `dist/<route>/index.html` with that route's head, so
 crawlers that skip JS (Facebook, LinkedIn, Slack) get the right tags. The body is

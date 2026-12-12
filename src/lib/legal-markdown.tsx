@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 
 const INLINE_PATTERN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
 
@@ -16,6 +17,13 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
 
       const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
       if (link) {
+        if (link[2].startsWith('/')) {
+          return (
+            <Link key={key} to={link[2]}>
+              {link[1]}
+            </Link>
+          )
+        }
         return (
           <a key={key} href={link[2]}>
             {link[1]}

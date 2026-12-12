@@ -38,30 +38,38 @@
   margin: 0;
   font-weight: 600;
 }
+.contact-ways .contact-postal {
+  display: grid;
+  justify-content: start;
+  gap: 8px;
+  padding-block: 16px;
+}
+.contact-postal address {
+  display: grid;
+  gap: 4px;
+  font-style: normal;
+  font-weight: 400;
+}
 .contact-ways a {
   color: var(--link);
   text-underline-offset: 3px;
 }
 .contact-copy {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  color: var(--muted);
+  inline-size: var(--flow-control);
 }
-.contact-copy:hover {
-  background: var(--hover);
-  color: var(--ink);
+/* The success label is empty for this icon-only button; its flex gap would push the check off-centre. */
+.contact-copy [data-slot='button-label'] > span {
+  gap: 0;
+}
+.contact-ways .contact-copy-error {
+  color: var(--color-error);
+  font-size: 0.875rem;
 }
 
 .contact-form {
   display: grid;
   gap: 24px;
   padding: clamp(20px, 3vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--window);
 }
 .contact-row {
   display: grid;
@@ -79,6 +87,11 @@
 }
 .field input,
 .field textarea {
+  min-width: 0;
+  min-height: 44px;
+  caret-color: var(--action);
+}
+.field textarea {
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -93,11 +106,6 @@
 .field textarea {
   min-height: 168px;
   resize: vertical;
-}
-.field input:focus-visible,
-.field textarea:focus-visible {
-  outline: 3px solid var(--link);
-  outline-offset: 1px;
 }
 .field input:user-invalid,
 .field textarea:user-invalid {
@@ -153,9 +161,6 @@
   align-items: center;
   gap: 12px 16px;
 }
-.contact-send .editorial-button {
-  padding: 10px 18px;
-}
 .contact-send p {
   max-width: 44ch;
   color: var(--muted);
@@ -174,9 +179,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (pointer: coarse) {
-  .contact-copy {
-    width: 44px;
-    height: 44px;
-  }
+:lang(th) .contact h1 {
+  letter-spacing: normal;
+  line-height: 1.25;
 }

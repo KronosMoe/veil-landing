@@ -23,10 +23,16 @@ function routeHeads(): PluginOption {
     },
     closeBundle() {
       const base = readFileSync(`${outDir}/index.html`, 'utf8')
-      for (const [path, { title, description }] of Object.entries(ROUTE_META)) {
-        const url = `https://veil.in.th${path}`
+      const origin = 'https://veil.in.th'
+      for (const [
+        route,
+        {
+          th: { title, description },
+        },
+      ] of Object.entries(ROUTE_META)) {
+        const url = origin + route
         const html = base
-          .replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
+          .replace(/<title[^>]*>.*?<\/title>/, `<title data-route-head>${escape(title)}</title>`)
           .replace(/(<meta\s+name="description"\s+content=")[^"]*"/, `$1${escape(description)}"`)
           .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
           .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)
@@ -35,8 +41,9 @@ function routeHeads(): PluginOption {
             /(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*"/g,
             `$1${escape(description)}"`,
           )
-        mkdirSync(`${outDir}${path}`, { recursive: true })
-        writeFileSync(`${outDir}${path}/index.html`, html)
+        mkdirSync(`${outDir}${route}`, { recursive: true })
+        writeFileSync(`${outDir}${route}/index.html`, html)
+        if (route !== '/') writeFileSync(`${outDir}${route}.html`, html)
       }
     },
   }
@@ -53,6 +60,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             react: ['react', 'react-dom', 'react-router-dom'],
+            'dropdown-menu': ['@radix-ui/react-dropdown-menu'],
           },
         },
       },
