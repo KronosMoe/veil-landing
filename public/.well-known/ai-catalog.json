@@ -1,0 +1,16 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Veil",
+    "identifier": "veil.in.th"
+  },
+  "entries": [
+    {
+      "identifier": "https://veil.in.th/llms.txt",
+      "displayName": "Veil site guide",
+      "description": "Plain-language index of Veil's public pages for LLMs.",
+      "mediaType": "text/markdown",
+      "url": "https://veil.in.th/llms.txt"
+    }
+  ]
+}

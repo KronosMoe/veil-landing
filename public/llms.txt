@@ -1,0 +1,15 @@
+# Veil
+
+> Veil is a collaborative workspace where teams chat, hold meetings, use whiteboards, manage tasks and share files in one place. The public site is available in English and Thai.
+
+## Pages
+
+- [Home](https://veil.in.th/): what Veil is and a tour of its features
+- [Pricing](https://veil.in.th/pricing): Free and Team plans and their limits
+- [Contact](https://veil.in.th/contact): reach the Veil team at support@veil.in.th
+- [Terms of Service](https://veil.in.th/terms-of-service): terms for using Veil
+- [Privacy Policy](https://veil.in.th/privacy-policy): how personal data is handled under Thailand's PDPA
+
+## Optional
+
+- [Sitemap](https://veil.in.th/sitemap.xml): all public URLs
