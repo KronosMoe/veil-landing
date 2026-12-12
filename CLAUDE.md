@@ -1,6 +1,19 @@
-# CLAUDE.md
+# Repository Guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Graphify Workflow
+
+Work from this repository's root. This workflow is mandatory for code investigation and implementation.
+
+**Before implementation**
+
+1. Read `graphify-out/GRAPH_REPORT.md` if present. If `graphify-out/` or its `graph.json` is missing, build the graph first with `graphify .` (the `/graphify .` skill invocation). Exclude `node_modules/`, `dist/`, `build/`, `.next/`, and `.git/` at every depth. Ensure these directory patterns are covered by the defaults or add them to `.graphifyignore`, preserving its existing entries. Keep ignored secrets outside the scan. For a CLI-only build, use `graphify extract .`.
+2. Run `graphify query "<task question>"` to locate modules and dependencies. Use `graphify path "<source>" "<target>"` to trace dependencies and `graphify explain "<node>"` to inspect a symbol and its neighbors. These commands use this repository's `graphify-out/graph.json` by default. Assess the blast radius before using `grep`, `rg`, `find`, or broad file reads. Start with the paths identified by the graph and limit further searches to gaps it leaves.
+
+**After implementation**
+
+- Run `graphify . --update` (the `/graphify . --update` skill invocation) after code changes that add, remove, or rename files, modules, classes, functions, or cross-module dependencies. The code-only terminal equivalent is `graphify update .`. Verify that the graph reflects the changes. If the CLI rejects a smaller graph after deletions, rerun `graphify update . --force`.
+
+Keep `AGENTS.md` and `CLAUDE.md` synchronized. Apply every edit to both files in the same change.
 
 ## Project Overview
 
