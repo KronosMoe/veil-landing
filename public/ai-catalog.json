@@ -6,11 +6,17 @@
   },
   "entries": [
     {
-      "identifier": "https://veil.in.th/llms.txt",
+      "identifier": "urn:air:veil:landing:site-guide",
       "displayName": "Veil site guide",
       "description": "Plain-language index of Veil's public pages for LLMs.",
-      "mediaType": "text/markdown",
-      "url": "https://veil.in.th/llms.txt"
+      "type": "text/markdown",
+      "url": "https://veil.in.th/llms.txt",
+      "representativeQueries": [
+        "What is Veil?",
+        "What does the Veil Free plan include?",
+        "How do I contact the Veil team?",
+        "How does Veil handle personal data?"
+      ]
     }
   ]
 }
