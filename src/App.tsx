@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { stateTransition } from './lib/app/motion'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BASE_PATH, CONTACT_PATH, PRICING_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from './constants/routes'
-import { LanguageContext, readLanguage, saveLanguage } from './hooks/use-language'
+import { type Language, LanguageContext, readLanguage, saveLanguage } from './hooks/use-language'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -19,11 +19,16 @@ function PreviousEnglishUrl() {
 }
 
 function App() {
-  const [language, setLanguage] = useState(readLanguage)
+  const [language, setLanguageState] = useState(readLanguage)
+
+  // Persist only an explicit choice, so an unset visitor keeps following the browser.
+  const setLanguage = useCallback((next: Language) => {
+    setLanguageState(next)
+    saveLanguage(next)
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = language
-    saveLanguage(language)
   }, [language])
 
   return (

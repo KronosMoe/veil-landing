@@ -4,12 +4,20 @@ export type Language = 'th' | 'en'
 
 const STORAGE_KEY = 'veil-landing-language'
 
+// A saved choice wins; otherwise follow the browser's language list, else English.
 export function readLanguage(): Language {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'th'
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === 'th' || saved === 'en') return saved
   } catch {
-    return 'th'
+    // Storage blocked: fall through to detection.
   }
+  const preferred = typeof navigator === 'undefined' ? [] : [...(navigator.languages ?? []), navigator.language]
+  for (const tag of preferred) {
+    const primary = tag?.toLowerCase().split('-')[0]
+    if (primary === 'th' || primary === 'en') return primary
+  }
+  return typeof navigator === 'undefined' ? 'th' : 'en'
 }
 
 export function saveLanguage(language: Language) {
