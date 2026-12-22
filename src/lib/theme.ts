@@ -1,4 +1,4 @@
-import { transitionTheme } from './theme-transition'
+import { transitionTheme } from './theme-transition.ts'
 
 export type Theme = 'light' | 'dark'
 
@@ -38,34 +38,41 @@ export function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme
 }
 
+function notifyTheme() {
+  listeners.forEach((listener) => listener())
+}
+
 export function setTheme(theme: Theme) {
-  transitionTheme(theme === 'dark', false, () => listeners.forEach((listener) => listener()))
+  transitionTheme(theme === 'dark', false, notifyTheme)
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme)
   } catch {
     // Persisting is best-effort; the toggle still works for this visit.
   }
-  listeners.forEach((listener) => listener())
 }
 
 export function toggleTheme() {
   setTheme(getTheme() === 'dark' ? 'light' : 'dark')
 }
 
-/** For useSyncExternalStore — also tracks the OS switching themes. */
+// The view transition may apply asynchronously. Notify all recordings and the
+// shader together once the new class is on the document.
+let system: MediaQueryList | undefined
+function onSystemChange() {
+  if (system && !readStoredTheme()) transitionTheme(system.matches, false, notifyTheme)
+}
+
 export function subscribeToTheme(listener: () => void) {
-  listeners.add(listener)
-
-  const media = window.matchMedia('(prefers-color-scheme: dark)')
-  const onSystemChange = () => {
-    if (readStoredTheme()) return
-    transitionTheme(prefersDark(), false, listener)
-    listener()
+  if (!system) {
+    system = window.matchMedia('(prefers-color-scheme: dark)')
+    system.addEventListener('change', onSystemChange)
   }
-  media.addEventListener('change', onSystemChange)
-
+  listeners.add(listener)
   return () => {
     listeners.delete(listener)
-    media.removeEventListener('change', onSystemChange)
+    if (!listeners.size) {
+      system?.removeEventListener('change', onSystemChange)
+      system = undefined
+    }
   }
 }

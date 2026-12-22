@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight, Check } from '@/assets/icons/veil'
@@ -7,7 +7,7 @@ import Seo from '@/components/seo'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { ActionLink, MotionCard, MotionSegment } from '@/components/ui/animated-controls'
 import Typography from '@/components/ui/typography'
-import { arrive, press, reveal } from '@/lib/landing-motion'
+import { arrive, detents, mechanism, press, timing } from '@/lib/landing-motion'
 import { PRICING_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
 import { PLANS, formatPrice, PERSONAL_FEATURES, PERSONAL_PLANS, SPACE_FEATURES, SPACE_PLANS } from '@/content/pricing'
 import { ROUTE_META } from '@/content/route-meta'
@@ -35,7 +35,7 @@ function PlanGroup({
   const billingPeriod = interval === 'monthly' ? t('/ เดือน', '/ month') : t('/ ปี', '/ year')
 
   return (
-    <MotionCard className="plan-group" {...reveal}>
+    <section className="plan-group">
       <header>
         <h2>{title}</h2>
         <p>{unit}</p>
@@ -46,15 +46,23 @@ function PlanGroup({
             <h3>{plan.name}</h3>
             <p>{plan.description[language === 'th' ? 0 : 1]}</p>
             <div className="plan-cost">
-              <motion.strong key={interval} initial={{ opacity: 0.45 }} animate={{ opacity: 1 }}>
-                ฿{formatPrice(plan[interval])}
-              </motion.strong>
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.strong
+                  key={interval}
+                  initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                  animate={{ clipPath: 'inset(0 0% 0 0)' }}
+                  exit={{ opacity: 0, transition: { duration: 0 } }}
+                  transition={{ duration: timing.overlay, ease: detents(6) }}
+                >
+                  ฿{formatPrice(plan[interval])}
+                </motion.strong>
+              </AnimatePresence>
               <span>{billingPeriod}</span>
             </div>
           </li>
         ))}
       </ul>
-    </MotionCard>
+    </section>
   )
 }
 
@@ -81,7 +89,6 @@ function FeatureTable({
       role="region"
       aria-labelledby={captionId}
       tabIndex={0}
-      {...reveal}
     >
       <table>
         <caption id={captionId}>{title}</caption>
@@ -153,12 +160,19 @@ export default function Pricing() {
         </motion.header>
         <motion.div className="pricing-period" {...arrive}>
           <ButtonGroup className="w-fit" label={t('รอบการเรียกเก็บเงิน', 'Billing period')}>
-            <MotionSegment {...press} selected={interval === 'monthly'} onClick={() => setInterval('monthly')}>
-              {t('รายเดือน', 'Monthly')}
-            </MotionSegment>
-            <MotionSegment {...press} selected={interval === 'yearly'} onClick={() => setInterval('yearly')}>
-              {t('รายปี', 'Yearly')}
-            </MotionSegment>
+            {(['monthly', 'yearly'] as const).map((period) => (
+              <MotionSegment key={period} {...press} selected={interval === period} onClick={() => setInterval(period)}>
+                {interval === period && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="billing-selection"
+                    layoutId="billing"
+                    transition={mechanism}
+                  />
+                )}
+                {period === 'monthly' ? t('รายเดือน', 'Monthly') : t('รายปี', 'Yearly')}
+              </MotionSegment>
+            ))}
           </ButtonGroup>
         </motion.div>
         <div className="plan-groups">
@@ -175,15 +189,15 @@ export default function Pricing() {
             interval={interval}
           />
         </div>
-        <motion.div className="pricing-billing" {...reveal}>
+        <div className="pricing-billing">
           <p>
             {t('แพ็กเกจแบบชำระเงินต่ออายุอัตโนมัติจนกว่าจะยกเลิก', 'Paid plans renew automatically until canceled.')}
           </p>
           <Link className="text-link" to={`${TERM_OF_SERVICE_PATH}#section-14`}>
             {t('เงื่อนไขการยกเลิกและคืนเงิน', 'Cancellation and refunds')} <ArrowUpRight size={16} />
           </Link>
-        </motion.div>
-        <motion.section {...reveal} className="pricing-comparison" id="compare" aria-labelledby="compare-heading">
+        </div>
+        <section className="pricing-comparison" id="compare" aria-labelledby="compare-heading">
           <header>
             <h2 id="compare-heading">{t('เปรียบเทียบฟีเจอร์', 'Compare features')}</h2>
             <nav aria-label={t('ขอบเขตแพ็กเกจ', 'Plan comparisons')}>
@@ -200,7 +214,7 @@ export default function Pricing() {
           </p>
           <FeatureTable id="compare-personal" title={personal} plans={PERSONAL_PLANS} features={PERSONAL_FEATURES} />
           <FeatureTable id="compare-space" title={space} plans={SPACE_PLANS} features={SPACE_FEATURES} />
-        </motion.section>
+        </section>
         <ActionLink href={APP_URL}>
           {t('เปิด Veil', 'Open Veil')} <ArrowUpRight size={16} />
         </ActionLink>

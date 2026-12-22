@@ -1,0 +1,281 @@
+/* The headline frames the device: one line above it, one below. */
+.hero {
+  position: relative;
+}
+.hero-scene {
+  position: relative;
+  /* Sticky makes this a stacking context, so it has to clear the canvas as a whole. */
+  z-index: 2;
+  display: grid;
+  gap: clamp(24px, 6vw, 40px);
+  padding: clamp(32px, 7vw, 64px) var(--gutter) clamp(48px, 9vw, 96px);
+}
+.hero-scene > * {
+  z-index: 2;
+}
+.hero h1 {
+  font-size: clamp(2.75rem, 12.4vw, 6.5rem);
+  font-weight: 560;
+  letter-spacing: -0.058em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.hero h1 > span {
+  display: block;
+}
+:lang(th) .hero h1 {
+  font-size: clamp(2rem, 8.4vw, 5rem);
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: normal;
+}
+.hero-copy p {
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.18vw, 1.25rem);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.actions .editorial-button,
+.closing .editorial-button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  gap: 14px;
+}
+.actions .text-link {
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+.hero-rest {
+  position: relative;
+  width: min(86%, 34rem);
+  aspect-ratio: 100 / 66;
+  margin-inline: auto;
+}
+.hero-rest img,
+.pair-device img,
+.closing-device img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 122%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.has-scene :is(.hero-rest, .pair-device, .closing-device) img {
+  visibility: hidden;
+}
+.hero-stage {
+  position: relative;
+  aspect-ratio: 1.6;
+  border-radius: var(--flow-radius-canvas);
+  background: var(--stage);
+}
+.hero-stage .clip {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Opening: the wordmark powers on where it lives in the header. */
+.power-on {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  place-items: center start;
+  grid-auto-flow: column;
+  gap: 0.12em;
+  background: var(--paper);
+  color: var(--brand-ink);
+  font-size: clamp(5rem, 15vw, 14rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-scene > .power-on {
+  z-index: 4;
+}
+.power-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.14em;
+  padding-right: 0.06em;
+}
+.power-mark svg {
+  width: 0.86em;
+  height: 0.86em;
+}
+.power-on i {
+  align-self: end;
+  width: 0.15em;
+  height: 0.15em;
+  margin-bottom: 0.13em;
+  border-radius: 0.02em;
+  background: var(--color-primary-500);
+}
+
+.annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.annotation {
+  position: absolute;
+  pointer-events: auto;
+}
+.pin-chat {
+  top: 22%;
+  left: 74%;
+}
+.pin-whiteboard {
+  top: 47%;
+  left: 17%;
+}
+.annotation button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: white;
+}
+.annotation button::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border: 2px solid white;
+  border-radius: var(--flow-radius-control);
+  background: var(--action);
+}
+.annotation button[aria-expanded='true']::before {
+  background: var(--color-primary-500);
+}
+.annotation button[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+}
+.annotation:has(button[aria-expanded='true']) {
+  z-index: 1;
+}
+.annotation-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(16rem, 68vw);
+}
+.pin-chat .annotation-panel {
+  right: 0;
+  left: auto;
+}
+.annotation-panel > div {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--flow-radius-canvas);
+  background: var(--paper);
+  box-shadow: var(--elevation-overlay);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .annotation svg {
+    transition: transform var(--motion-base) var(--ease-enter);
+  }
+}
+
+/* Tablet, and any wide window too short to pin: the copy sits beside the device. */
+@media (min-width: 701px) {
+  .hero-scene {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .hero h1,
+  .hero-stage {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep in step with PINNED in choreography.ts. */
+@media (min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    height: 300svh;
+    margin-top: -76px;
+  }
+  .hero-scene {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    padding: 0;
+    overflow: clip;
+  }
+  .hero-scene > * {
+    position: absolute;
+  }
+  .hero h1 {
+    inset: calc(76px + 3.4svh) var(--gutter) 4.6svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: min(8.05vw, 17svh);
+    pointer-events: none;
+  }
+  .hero h1 > span:last-child {
+    align-self: flex-end;
+  }
+  :lang(th) .hero h1 {
+    font-size: min(6.3vw, 12.5svh);
+  }
+  .hero-copy {
+    top: calc(76px + 5svh);
+    right: var(--gutter);
+    width: min(24.5vw, 25rem);
+  }
+  .hero-rest {
+    top: calc(38px + 49svh);
+    left: 41%;
+    width: min(43vw, 74svh);
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+  .hero-stage {
+    top: calc(38px + 50svh);
+    left: var(--gutter);
+    width: min(62vw, calc((100svh - 76px - 11svh) * 1.6));
+    transform: translateY(-50%);
+  }
+  .hero-stage {
+    visibility: hidden;
+  }
+  .hero-scene[data-live='true'] .hero-stage {
+    visibility: visible;
+  }
+  /* Without WebGL the still gives way to the recording directly. */
+  .home:not(.has-scene) .hero-rest {
+    opacity: calc(1 - var(--settle));
+  }
+  .home:not(.has-scene) .hero-stage {
+    visibility: visible;
+    opacity: var(--settle);
+  }
+  .home:not(.has-scene) .hero-scene:not([data-live='true']) .annotations {
+    visibility: hidden;
+  }
+}
+@media (max-width: 360px) {
+  .pin-whiteboard .annotation-panel {
+    top: auto;
+    bottom: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .hero-rest {
+    display: none;
+  }
+}

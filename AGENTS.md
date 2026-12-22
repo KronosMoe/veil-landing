@@ -31,7 +31,9 @@ Veil landing page — a single-page marketing/landing site for the Veil product 
 - **React 19** + **TypeScript** + **Vite 7**
 - **react-router-dom** for routing
 - **Tailwind CSS v4** (via `@tailwindcss/vite` plugin, imported in `src/global.css`, which also pulls in `src/styles/root.css`)
-- **framer-motion** for animations, the local Veil icon kit in
+- **framer-motion** for DOM animation, **three** with **@react-three/fiber** for the
+  home page's one lazy-loaded canvas
+- The local Veil icon kit in
   `src/assets/icons/veil` for icons (preloaded from `src/main.tsx`)
 - **pnpm** as package manager
 
@@ -91,11 +93,14 @@ manages. Keep the homepage, FAQ, and legal notices consistent.
 
 ### Motion
 
-The desktop Space sequence tracks the active step and swaps the product clip.
-The Cross-Space connector draws as it comes into view. Clips in
-`src/components/landing/clip.tsx` follow the page theme and begin playing when
-they near the screen. They use a WebM source with an HEVC MP4 fallback.
-Reduced motion keeps autoplay clips on their posters. The integrations catalogue uses a muted loop with no controls.
+Read `docs/LANDING-EXPERIENCE.md` before changing the home page: it records the
+visual language, the scroll choreography and the rendering architecture.
+Framer Motion moves the DOM. `src/components/landing/scene/` renders one
+decorative canvas behind section content, and every object in it has a CSS or
+image stand-in for loading, missing WebGL and reduced motion.
+Clips in `src/components/landing/clip.tsx` follow the page theme and begin
+playing when they near the screen. They use a WebM source with an HEVC MP4
+fallback. Reduced motion keeps autoplay clips on their posters.
 
 ### Theming
 

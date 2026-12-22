@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll } from 'framer-motion'
+import { motion, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from '@/assets/icons/veil'
@@ -9,12 +9,13 @@ import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRoot, DropdownMenuTr
 import { ActionLink, MotionButton } from '../ui/animated-controls'
 import DropdownSelect from '../ui/dropdown-select'
 import Button from '../ui/button'
-import { arrive, press, reveal } from '@/lib/landing-motion'
+import { useLandingReducedMotion } from '@/hooks/use-landing-reduced-motion'
+import { press, timing } from '@/lib/landing-motion'
 import ThemeToggle from '../ui/theme-toggle'
 import { VeilLogo } from '../landing/veil-logo'
 
 export default function EditorialShell({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const reduced = useReducedMotion()
+  const reduced = useLandingReducedMotion()
   const { scrollYProgress } = useScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   const [productOpen, setProductOpen] = useState(false)
@@ -41,7 +42,7 @@ export default function EditorialShell({ children, className = '' }: { children:
       <a href="#main-content" className="skip-content">
         {t('ข้ามไปยังเนื้อหา', 'Skip to content')}
       </a>
-      <motion.header {...arrive} className="editorial-header">
+      <header className="editorial-header">
         <Link to="/" className="editorial-logo" aria-label={t('หน้าแรก Veil', 'Veil home')}>
           <VeilLogo />
           <span>veil</span>
@@ -68,7 +69,12 @@ export default function EditorialShell({ children, className = '' }: { children:
         </div>
         <motion.nav
           initial={false}
-          animate={{ opacity: menuOpen ? [0.75, 1] : 1 }}
+          animate={
+            menuOpen && !reduced
+              ? { opacity: [0.75, 1], clipPath: ['inset(0 0 30% 0)', 'inset(0 0 0% 0)'] }
+              : { opacity: 1, clipPath: 'none' }
+          }
+          transition={{ duration: timing.overlay, ease: timing.ease }}
           className={menuOpen ? 'editorial-nav is-open' : 'editorial-nav'}
           aria-label={t('เมนูหลัก', 'Main navigation')}
           id="main-navigation"
@@ -107,9 +113,9 @@ export default function EditorialShell({ children, className = '' }: { children:
           </NavLink>
         </motion.nav>
         {!reduced && <motion.div aria-hidden="true" className="page-progress" style={{ scaleX: scrollYProgress }} />}
-      </motion.header>
+      </header>
       {children}
-      <motion.footer {...reveal} className="editorial-footer">
+      <footer className="editorial-footer">
         <section className="footer-brand">
           <Link to="/" className="editorial-logo" aria-label={t('หน้าแรก Veil', 'Veil home')}>
             <VeilLogo />
@@ -152,7 +158,7 @@ export default function EditorialShell({ children, className = '' }: { children:
               value={language}
               onChange={setLanguage}
               label={t('ภาษา', 'Language')}
-              ariaLabel={t('เลือกภาษา', 'Choose language')}
+              ariaLabel={t('เลือกภาษา ภาษาไทย', 'Choose language English')}
               options={[
                 { value: 'th', label: 'ภาษาไทย' },
                 { value: 'en', label: 'English' },
@@ -164,7 +170,7 @@ export default function EditorialShell({ children, className = '' }: { children:
             {t('กลับด้านบน', 'Back to top')} <ArrowRight className="back-top-icon" size={14} />
           </a>
         </div>
-      </motion.footer>
+      </footer>
     </div>
   )
 }

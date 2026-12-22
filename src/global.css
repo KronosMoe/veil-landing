@@ -9,6 +9,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans/latin.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 700;
+}
+@font-face {
   font-family: 'IBM Plex Sans Thai Looped';
   src: url('/fonts/ibm-plex-thai-looped/regular.woff2') format('woff2');
   font-display: swap;
@@ -29,7 +35,8 @@
   unicode-range: U+0E00-0E7F;
 }
 :root {
-  --paper: var(--content-bg);
+  --font-sans: 'IBM Plex Sans Thai Looped', 'IBM Plex Sans', system-ui, sans-serif;
+  --paper: #fff;
   --window: var(--window-bg);
   --control: var(--flow-shell-control);
   --ink: var(--flow-shell-ink);
@@ -39,7 +46,7 @@
   --selected: var(--color-selected);
   --action: var(--color-primary-600);
   --link: var(--color-primary-600);
-  --gutter: clamp(1rem, 4vw, 5rem);
+  --gutter: max(1rem, 5.2vw, (100vw - 108rem) / 2);
   --brand-ink: #000;
   color-scheme: light;
   font: 400 100%/1.625 var(--font-sans);
@@ -49,6 +56,8 @@
 }
 :root.dark {
   color-scheme: dark;
+  --paper: #1b1b1b;
+  --action: var(--color-primary-700);
   --brand-ink: #fff;
   --link: var(--color-primary-300);
 }
@@ -141,7 +150,7 @@ button:focus-visible {
   align-items: center;
 }
 .editorial-header {
-  min-height: 64px;
+  min-height: 76px;
   position: sticky;
   top: 0;
   background: var(--paper);
@@ -151,19 +160,19 @@ button:focus-visible {
 }
 .editorial-logo {
   color: var(--brand-ink);
-  font-size: 1.4rem;
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: -0.04em;
   gap: 7px;
   text-decoration: none;
 }
 .editorial-logo svg {
-  width: 25px;
-  height: 25px;
+  width: 30px;
+  height: 30px;
   color: var(--brand-ink);
 }
 .editorial-nav {
-  gap: 4px;
+  gap: clamp(12px, 2vw, 36px);
   margin: auto;
 }
 .editorial-nav a,
@@ -174,7 +183,6 @@ button:focus-visible {
   padding: 8px;
   border-radius: 8px;
 }
-.editorial-nav a:hover,
 .editorial-footer a:hover {
   background: var(--hover);
   color: var(--ink);
@@ -194,9 +202,7 @@ button:focus-visible {
 .text-link {
   color: var(--link);
 }
-.text-link:hover {
-  text-decoration: underline;
-}
+
 .theme-toggle,
 .mobile-menu {
   justify-content: center;
@@ -347,6 +353,10 @@ button:focus-visible {
   padding: 4px 8px;
   margin-inline: -8px;
 }
+.editorial-footer .footer-base > a {
+  margin-inline: 0;
+  padding-inline-end: 0;
+}
 .footer-base {
   grid-column: 1/-1;
   display: flex;
@@ -382,9 +392,61 @@ button:focus-visible {
   }
 }
 
-.editorial-nav a[aria-current='page'] {
+@media (min-width: 901px) {
+  .editorial-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .editorial-header {
+    justify-content: space-between;
+  }
+}
+.editorial-nav a,
+.editorial-product-trigger {
+  position: relative;
   color: var(--ink);
-  background: var(--selected);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.editorial-nav a::after,
+.editorial-product-trigger::after,
+.text-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 8px 4px;
+  height: 2px;
+  background: var(--link);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.text-link {
+  position: relative;
+}
+.text-link::after {
+  inset-inline: 0;
+}
+.editorial-nav a:is(:hover, :focus-visible, [aria-current='page'])::after,
+.editorial-product-trigger[aria-expanded='true']::after,
+.text-link:hover::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-nav a::after,
+  .editorial-product-trigger::after,
+  .text-link::after {
+    transition: transform var(--motion-base) var(--ease-enter);
+  }
+}
+@media (max-width: 360px) {
+  .editorial-header .editorial-logo {
+    font-size: 1.25rem;
+    gap: 4px;
+  }
+  .editorial-header .editorial-button {
+    padding-inline: 8px;
+    gap: 4px;
+  }
 }
 .footer-language {
   display: inline-flex;
@@ -401,5 +463,21 @@ button:focus-visible {
   .editorial-nav .editorial-product-trigger {
     justify-content: flex-start;
     padding-inline: 8px;
+  }
+}
+
+.footer-language label {
+  color: var(--muted);
+}
+.editorial-button:focus-visible,
+.pricing-period button:focus-visible {
+  outline: 2px solid var(--flow-focus-ink);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .header-actions .theme-toggle,
+  .header-actions .mobile-menu {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

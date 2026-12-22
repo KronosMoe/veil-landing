@@ -16,11 +16,13 @@
 }
 
 .pricing-intro {
-  margin-bottom: 24px;
+  margin-bottom: 36px;
 }
 
 .pricing-intro h1 {
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  font-weight: 550;
+  line-height: 1.16;
   margin-bottom: 8px;
 }
 
@@ -29,86 +31,153 @@
 }
 
 .pricing-period {
-  margin-bottom: 12px;
+  margin-bottom: 32px;
+}
+.pricing-intro h1:lang(en) {
+  letter-spacing: -0.05em;
+}
+.pricing-period button {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--flow-control);
+  padding-inline: 16px;
+  font-size: 0.9375rem;
+}
+.pricing-period button[aria-pressed='true'] {
+  background: transparent;
+}
+.billing-selection {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--flow-radius-compact);
+  background: var(--action);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 2px 4px -1px var(--plan-edge);
+}
+.pricing-period button:hover .billing-selection {
+  background: var(--color-primary-500);
+}
+.pricing-period button:active .billing-selection {
+  background: var(--color-primary-700);
+}
+
+/* Each group is one moulded chassis. Its plans are units in the same rail, priced on a display. */
+.pricing-page {
+  --chassis: var(--color-gray-200);
+  --plan: var(--color-gray-50);
+  --plan-edge: rgb(13 13 13 / 0.22);
+  --plan-light: rgb(255 255 255 / 0.9);
+}
+.dark .pricing-page {
+  --chassis: var(--color-gray-950);
+  --plan: var(--color-gray-800);
+  --plan-edge: rgb(0 0 0 / 0.6);
+  --plan-light: rgb(255 255 255 / 0.1);
 }
 
 .plan-groups {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 .plan-group {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  padding: clamp(10px, 1vw, 16px);
+  border-radius: 16px;
+  background: var(--chassis);
 }
 
 .plan-group > header {
-  padding: 16px 20px;
+  padding: 14px 12px 24px;
+}
+.plan-group h2,
+.pricing-comparison h2 {
+  font-size: clamp(1.625rem, 2.5vw, 2.75rem);
+  font-weight: 550;
+}
+.plan-group h2 {
+  margin-bottom: 6px;
 }
 
 .plan-group ul {
-  display: flex;
+  display: grid;
   flex: 1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
   padding: 0;
   list-style: none;
 }
 
 .plan-group li {
-  flex: 1;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 8px;
   min-width: 0;
-  padding: 16px;
-  border-block-start: 1px solid var(--line);
+  padding: 20px 12px 12px;
+  border-radius: 10px;
+  background: var(--plan);
+  box-shadow:
+    inset 0 1px 0 var(--plan-light),
+    0 1px 0 var(--plan-edge),
+    0 4px 8px -4px var(--plan-edge);
 }
-
-.plan-group li + li {
-  border-inline-start: 1px solid var(--line);
-}
-
 .plan-group h3 {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 600;
+}
+.plan-group li :is(h3, p) {
+  padding-inline: 4px;
 }
 
 .plan-group p {
   font-size: 0.9375rem;
 }
 
+/* Smoked display glass, the same in both appearances. */
 .plan-cost {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px;
-  border-block-start: 1px solid var(--line);
-  margin-top: 8px;
-  padding-top: 12px;
+  gap: 0 6px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--color-gray-950);
+  color: white;
   font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.6),
+    0 1px 0 var(--plan-light);
 }
 
 .plan-cost strong {
-  font-size: 1.375rem;
+  font-size: clamp(1.65rem, 2.2vw, 2.5rem);
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
 .plan-cost span {
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--color-gray-300);
 }
 
 .pricing-billing {
   align-items: center;
-  margin-block: 16px 48px;
+  margin-block: 24px 64px;
   font-size: 0.875rem;
 }
 
 .pricing-comparison {
   margin-bottom: 32px;
   border-top: 1px solid var(--line);
-  padding-top: 24px;
+  padding-top: 40px;
 }
 
 .pricing-comparison nav {
@@ -204,16 +273,8 @@
 }
 
 @media (max-width: 600px) {
-  .plan-group li {
-    padding: 12px 16px;
-  }
-
   .plan-group ul {
-    display: block;
-  }
-
-  .plan-group li + li {
-    border-inline-start: 0;
+    grid-auto-flow: row;
   }
 
   .comparison-scroll-hint {
@@ -231,4 +292,18 @@
 .feature-table thead th:first-child {
   font-weight: 400;
   color: var(--muted);
+}
+
+.feature-table tbody tr:not(.feature-category):hover > * {
+  background: var(--control);
+  color: var(--ink);
+}
+.pricing-comparison .feature-table {
+  border-radius: 0;
+  border-inline: 0;
+}
+.pricing-comparison .feature-table caption {
+  background: var(--paper);
+  font-size: 1.5rem;
+  padding: 24px 0;
 }
