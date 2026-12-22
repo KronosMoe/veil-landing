@@ -38,14 +38,14 @@ export const HERO = {
   body: 'Work gets scattered across chats, calls and boards, and decisions get lost in between. Veil keeps the people, the talk and the files in one Space, and only asks for your attention when it matters.',
   clip: {
     name: 'hero',
-    label: 'Mali, Krit and Sam reviewing a print proof in the Studio North Space',
+    label: 'Mali, Krit and Sam tracing a checkout fault in the Fieldnorth Space',
     ratio: 1920 / 1200,
   },
 }
 
 export const SPACE = {
   title: ['One job,', 'one Space.'],
-  body: 'Real work moves between talking, sketching and meeting. A Space gives the team a room for each, so nobody has to leave it to finish the job.',
+  body: 'A fault found in chat, drawn on a board and settled on a call usually ends up in three places. A Space keeps all of it in one, so nobody has to retell it.',
   steps: [
     {
       channel: 'chat',
@@ -53,7 +53,7 @@ export const SPACE = {
       text: 'Talk it through where the work is. Share the file, reply in a thread, mention the person who needs to act. Everyone reads the same version. Chats in a Space using MLS are end-to-end encrypted.',
       clip: {
         name: 'space-chat',
-        label: 'Three people discussing a print proof in a chat channel',
+        label: 'Three people working out a slow checkout in a thread',
         ratio: 1600 / 1258,
       },
     },
@@ -61,13 +61,13 @@ export const SPACE = {
       channel: 'whiteboard',
       label: 'Whiteboard',
       text: 'When words are not enough, sketch it together. Everyone draws on one board at the same time, on a canvas powered by Excalidraw, and the board stays in the Space for whoever picks it up next.',
-      clip: { name: 'space-whiteboard', label: 'Two people drawing on a shared whiteboard', ratio: 1600 / 1000 },
+      clip: { name: 'space-whiteboard', label: 'Krit and Sam drawing the order flow on one board', ratio: 1600 / 1000 },
     },
     {
       channel: 'meeting',
       label: 'Meeting',
       text: 'Then settle it face to face. Voice, video and screen sharing open from the same Space, and media is end-to-end encrypted in Spaces using MLS.',
-      clip: { name: 'space-meeting', label: 'A meeting with a shared screen showing the proof', ratio: 1600 / 1192 },
+      clip: { name: 'space-meeting', label: 'A meeting with checkout times shared on screen', ratio: 1600 / 1192 },
     },
   ] satisfies { channel: ChannelType; label: string; text: string; clip: ClipSource }[],
 }
@@ -76,7 +76,7 @@ export const PRIVATE = {
   title: ['Some talks are', 'just for two.'],
   body: 'Not everything belongs in a channel. Private chats are end-to-end encrypted, and so is a call you start from one, screen sharing included.',
   chat: { name: 'dm-chat', label: 'A private chat between Mali and Krit', ratio: 1600 / 1258 },
-  call: { name: 'dm-call', label: 'Mali and Krit on a call while Krit shares the print proof', ratio: 1600 / 486 },
+  call: { name: 'dm-call', label: 'Mali and Krit on a call while Krit shares the checkout times', ratio: 1600 / 486 },
 }
 
 export const INBOX = {
@@ -95,8 +95,14 @@ export const INBOX = {
 
 export const CHANNELS = {
   title: ['Shape the Space', 'around your work.'],
-  body: 'No two teams work the same way. Pick a type for each channel and it arrives with the tools that kind of work needs, group channels into categories and choose who can see each one, so the Space looks the way your team works.',
+  body: 'A quick question, a release note and a task list get lost in one long chat. Pick a type for each channel and it brings the tools that work needs. Group channels into categories and choose who can see each one.',
   clip: { name: 'channels', label: 'Mali creating a Blog channel and a Forum channel', ratio: 1280 / 982 },
+  /** The kinds of channel that the Space section has not already shown. */
+  clips: {
+    todo: { name: 'channel-tasks', label: 'Mali moving a launch task to Done', ratio: 1280 / 982 },
+    blog: { name: 'channel-blog', label: 'Mali opening a release note', ratio: 1280 / 982 },
+    forum: { name: 'channel-forum', label: 'Mali opening a question with an accepted answer', ratio: 1280 / 982 },
+  } as Partial<Record<ChannelType, ClipSource>>,
   types: [
     { channel: 'chat', label: 'Chat', text: 'Messages, threads, reactions and files.' },
     { channel: 'meeting', label: 'Meeting', text: 'Voice, video and screen sharing, open whenever you need it.' },
@@ -112,13 +118,13 @@ export const CHANNELS = {
 }
 
 export const CROSS_SPACE = {
-  title: ['Work with partners,', 'without adding guests.'],
-  body: 'Share one channel with a partner team. Their owner connects it from a link and both Spaces see the same conversation. Neither Space gains any members, so each team stays in its own Space.',
-  spaces: ['Studio North', 'Paper & Pulp'],
-  channel: 'paper-and-pulp',
+  title: ['Work with customers,', 'without adding guests.'],
+  body: 'Your team talks in one place and the customer waits for an email. Share a channel instead. Their owner connects it from a link, both Spaces see the same conversation, and neither gains any members.',
+  spaces: ['Fieldnorth', 'Pantry Lane'],
+  channel: 'pantry-lane',
   clip: {
     name: 'crossspace',
-    label: 'June from Paper & Pulp talking with Studio North in a shared channel',
+    label: 'June from Pantry Lane approving the fix in a channel shared with Fieldnorth',
     ratio: 1600 / 800,
   },
 }
@@ -151,7 +157,7 @@ export const THEMES = {
 export const APPS = {
   title: ['Keep your tools', 'in the conversation.'],
   body: 'Bring updates from the tools your team already uses into the channel where the work is discussed. Apps never read messages; members choose what to send them.',
-  catalogue: { name: 'apps', label: 'The app catalogue in Space settings', ratio: 1600 / 1000 },
+  clip: { name: 'webhook', label: 'A deploy update arriving in the launch channel', ratio: 1280 / 1006 },
   names: [
     'GitHub',
     'GitLab',

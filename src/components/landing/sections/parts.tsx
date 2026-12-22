@@ -36,6 +36,11 @@ export function Head({ title, body, className }: { title: readonly string[]; bod
   )
 }
 
-export function Stage({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('stage', className)}>{children}</div>
+/** The picture of a display. `name` is the frame the canvas draws around it. */
+export function Stage({ children, className, name }: { children: ReactNode; className?: string; name?: string }) {
+  return (
+    <div className={cn('stage', className)} data-object={name}>
+      {children}
+    </div>
+  )
 }

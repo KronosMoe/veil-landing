@@ -138,7 +138,7 @@ function Annotations() {
 
 /**
  * The headline frames the device. Scrolling opens the device and its display
- * becomes the product recording, which then sits in the same housing.
+ * becomes the product recording, which then sits in the same frame.
  */
 export default function Hero() {
   const { t } = useLanguage()
@@ -195,7 +195,7 @@ export default function Hero() {
           <img src={`/device/${theme === 'dark' ? 'graphite' : 'pale'}.webp`} alt="" width={1200} height={900} />
         </div>
         <div className="hero-stage" data-object="hero-stage">
-          <Clip clip={hero.clip} eager start={6} />
+          <Clip clip={hero.clip} eager />
           <Annotations />
         </div>
       </motion.div>

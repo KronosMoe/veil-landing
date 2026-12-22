@@ -9,7 +9,7 @@ import { phase } from '../choreography'
 import Clip from '../clip'
 import { Head } from './parts'
 
-/** Two devices and one signal. The call rises out of the chat it was started from. */
+/** Two people and one line between them. The call rises out of the chat it was started from. */
 export default function PrivateSection() {
   const { t } = useLanguage()
   const privateChat = t(PRIVATE_TH, PRIVATE)
@@ -23,9 +23,9 @@ export default function PrivateSection() {
       <div className="pair" ref={ref}>
         <span className="pair-link" data-object="private-link" aria-hidden="true" />
         <span className="pair-device" data-object="private-one" aria-hidden="true">
-          <img src="/device/pale.webp" alt="" loading="lazy" width={1200} height={900} />
+          M
         </span>
-        <div className="pair-window">
+        <div className="pair-window" data-object="private-display">
           <motion.div className="stage pair-call" style={{ y }}>
             <Clip clip={privateChat.call} />
           </motion.div>
@@ -34,7 +34,7 @@ export default function PrivateSection() {
           </div>
         </div>
         <span className="pair-device" data-object="private-two" aria-hidden="true">
-          <img src="/device/graphite.webp" alt="" loading="lazy" width={1200} height={900} />
+          K
         </span>
         <p className="caption">
           <LockKeyhole size={16} />{' '}

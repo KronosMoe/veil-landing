@@ -32,13 +32,14 @@ function Plate({
         initial={false}
         animate={{ y: depth * -38, scale: 1 - depth * 0.045 }}
         transition={mechanism}
-        style={{ aspectRatio: ratio }}
       >
         <span className="plate-tab" aria-hidden="true">
           <ChannelIcon type={step.channel} size={16} />
           {step.label}
         </span>
-        <Clip clip={step.clip} paused={depth > 0} />
+        <div style={{ aspectRatio: ratio, overflow: 'hidden' }}>
+          <Clip clip={step.clip} paused={depth > 0} />
+        </div>
       </motion.div>
     </motion.div>
   )
@@ -59,17 +60,20 @@ export default function SpaceSection() {
     if (active !== next) setActive(next)
   })
   const apart = useTransform(arriving, (value) => (reduce ? 0 : 1 - phase(value, 0.5, 1)))
-  // Daylight through a louvre. It crosses the wall as the page moves.
-  const x = useTransform(arriving, (value) => (reduce ? 0 : `${(value - 0.5) * 16}%`))
   const rotateX = useTransform(apart, [0, 1], [0, 54])
   const rotateZ = useTransform(apart, [0, 1], [0, -40])
   const scale = useTransform(apart, (value) => mix(1, 0.66, value))
   return (
-    <section className="chapter space" id="space">
-      <motion.span className="louvre" style={{ x }} aria-hidden="true" />
+    <section className="chapter space" id="space" data-object="space">
       <Head title={space.title} body={space.body} />
       <div className="space-story" ref={story}>
         <div className="deck-pin">
+          <span
+            className="deck-seat"
+            data-object="space-display"
+            aria-hidden="true"
+            style={{ '--ratio': space.steps[active].clip.ratio } as React.CSSProperties}
+          />
           <motion.div className="deck" style={{ rotateX, rotateZ, scale }}>
             {space.steps.map((step, i) => (
               <Plate

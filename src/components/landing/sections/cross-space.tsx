@@ -21,7 +21,7 @@ export default function CrossSpaceSection() {
   return (
     <section className="chapter cross-space" id="cross-space">
       <Head title={crossSpace.title} body={crossSpace.body} />
-      <div className="bridge" ref={ref} aria-hidden="true">
+      <div className="bridge" ref={ref} data-object="bridge" aria-hidden="true">
         <span className="dock" data-object="space-left">
           <b>{left[0]}</b>
           {left}
@@ -36,7 +36,7 @@ export default function CrossSpaceSection() {
           {right}
         </span>
       </div>
-      <Stage className="cross-stage">
+      <Stage className="cross-stage" name="cross-display">
         <Clip clip={crossSpace.clip} />
       </Stage>
     </section>

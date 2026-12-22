@@ -74,14 +74,14 @@ export default function VeilLanding() {
         <CrossSpaceSection />
         <ThemeSection />
         <AppsSection />
-        <section className="privacy-band" id="privacy">
+        <section className="privacy-band" id="privacy" data-object="privacy">
           <div className="vault" data-object="vault" aria-hidden="true">
             <span>
               <VeilLogo />
             </span>
           </div>
           <div>
-            <h2>{t('การเข้ารหัสจากต้นทางถึงปลายทาง', 'End-to-end encryption')}</h2>
+            <h2>{t('การเข้ารหัสจากต้นทางถึงปลายทาง', 'End\u2011to\u2011end encryption')}</h2>
             <p>
               {t(
                 'แชทและการโทรส่วนตัว รวมถึงแชทและสื่อประชุมที่ใช้ MLS เข้ารหัสจากต้นทางถึงปลายทาง ไวท์บอร์ด กระดานงาน และโพสต์ใช้คีย์ที่ Veil จัดการ',
@@ -95,7 +95,7 @@ export default function VeilLanding() {
         </section>
         <section className="faq-band">
           <div>
-            <h2>{t('คำถามเกี่ยวกับ Veil', 'Questions about Veil')}</h2>
+            <h2>{t('คำถามเกี่ยว\u2060กับ Veil', 'Questions about Veil')}</h2>
             <Link to={CONTACT_PATH}>
               {t('ถามทีม Veil', 'Ask a person')} <ArrowUpRight size={16} />
             </Link>
@@ -110,7 +110,7 @@ export default function VeilLanding() {
           <div className="closing-copy">
             <Title lines={[t('สร้างพื้นที่ทำงานของคุณ', 'Start your Space')]} />
             <div className="closing-actions">
-              <ActionLink href={APP_URL} color="secondary">
+              <ActionLink href={APP_URL}>
                 {t('เปิด Veil', 'Open Veil')} <ArrowUpRight size={18} />
               </ActionLink>
               <Link to={PRICING_PATH}>{t('ดูแพ็กเกจและราคา', 'See plans and pricing')}</Link>

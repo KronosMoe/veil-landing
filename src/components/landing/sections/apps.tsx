@@ -39,7 +39,7 @@ export default function AppsSection() {
   }, [visible, reduce, held, count])
 
   return (
-    <section className="chapter apps" id="apps">
+    <section className="chapter apps" id="apps" data-object="apps">
       <Head title={apps.title} body={apps.body} />
       <div className="patch" ref={ref}>
         <ul aria-label={t('รายชื่อแอปที่เชื่อมต่อได้', 'Apps in the catalogue')} onPointerLeave={() => setHeld(false)}>
@@ -71,8 +71,8 @@ export default function AppsSection() {
             />
           )}
         </svg>
-        <Stage>
-          <Clip clip={apps.catalogue} />
+        <Stage name="apps-display">
+          <Clip clip={apps.clip} />
         </Stage>
       </div>
     </section>

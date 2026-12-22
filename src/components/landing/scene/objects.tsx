@@ -5,62 +5,137 @@ import {
   Group,
   Mesh,
   ShaderMaterial,
+  Shape,
   TubeGeometry,
+  Vector2,
   Vector3,
   type BufferGeometry,
-  type Texture,
 } from 'three'
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { clamp, connection, inboxPose, phase, PINNED, trackProgress } from '../choreography'
-import { createAnchor, type Pulse } from './anchor'
-import { canvasTexture, drawMark, type Geometry, type Materials } from './kit'
-import { createMatrix } from './matrix'
+import { createAnchor, type Anchor, type Pulse } from './anchor'
+import { canvasTexture, drawMark, roundedPath, slab, WALL, type Geometry, type Materials } from './kit'
 
 const roomy = window.matchMedia(PINNED)
 
+const inboxProgress = (panel: Anchor, track: Anchor, height: number) =>
+  roomy.matches ? trackProgress(track.top, track.height, height) : clamp((height * 0.9 - panel.top) / (height * 0.75))
+
 type ObjectProps = { geometry: Geometry; materials: Materials; pulse: RefObject<Pulse> }
 
-export type Words = { texture: Texture; width: () => number }
+/** Messages passing through every channel, as the rows they are in the app. Quiet thins them out until none is left. */
+const createRows = (materials: Materials) =>
+  new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      size: { value: new Vector2(1, 1) },
+      time: { value: 0 },
+      quiet: { value: 0 },
+      row: { value: materials.hairline },
+      signal: { value: materials.signal.color },
+    },
+    vertexShader: `
+      varying vec2 at;
+      void main() {
+        at = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 at;
+      uniform vec2 size;
+      uniform vec3 row, signal;
+      uniform float time, quiet;
+      float hash(vec2 p) {
+        vec3 q = fract(p.xyx * vec3(.1031, .1030, .0973));
+        q += dot(q, q.yzx + 33.33);
+        return fract((q.x + q.y) * q.z);
+      }
+      float box(vec2 p, vec2 half_, float r) {
+        vec2 q = abs(p) - half_ + r;
+        return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r;
+      }
+      void main() {
+        vec2 p = vec2(at.x, 1. - at.y) * size;
+        float pitch = size.y / floor(size.y / 34. + .5);
+        float line = floor(p.y / pitch);
+        float u = p.x - time * mix(14., 46., hash(vec2(line, 3.))) + hash(vec2(line, 7.)) * 900.;
+        float slot = floor(u / 280.);
+        vec2 q = vec2(u - slot * 280., (fract(p.y / pitch) - .5) * pitch);
+        float seed = hash(vec2(slot, line));
+        float length_ = 60. + 130. * hash(vec2(line, slot + 5.));
+        float portrait = box(q - vec2(9., 0.), vec2(9.), 5.5);
+        float text = box(q - vec2(28. + length_ * .5, 0.), vec2(length_ * .5, 5.), 4.);
+        float shape = 1. - smoothstep(-.7, .7, min(portrait, text));
+        float here = (1. - smoothstep(seed - .1, seed + .02, quiet * 1.12)) * step(.12, seed);
+        // A few of them ask for something.
+        float asks = step(.93, hash(vec2(slot + 11., line)));
+        gl_FragColor = vec4(mix(row, signal, asks), shape * here);
+        #include <colorspace_fragment>
+      }
+    `,
+  })
 
-/** The Inbox panel: incoming signals thin out until one Vermilion indicator is left, then it is named. */
-export function SignalPanel({ geometry, materials, pulse, words }: ObjectProps & { words: Words }) {
+/** The Inbox panel: messages thin out until only what needs an answer is left, and the DOM names it. */
+export function SignalPanel({ geometry, materials, pulse }: ObjectProps) {
   const mesh = useRef<Mesh>(null)
   const anchors = useMemo(() => [createAnchor('inbox-panel'), createAnchor('inbox-track')] as const, [])
-  const material = useMemo(() => createMatrix('field', words.texture, materials.dark), [words, materials.dark])
+  const material = useMemo(() => createRows(materials), [materials])
   useEffect(() => () => material.dispose(), [material])
   useFrame(({ size, clock }) => {
     if (!mesh.current) return
     const panel = anchors[0](size.width, size.height)
     const track = anchors[1](size.width, size.height)
-    mesh.current.visible = !!panel?.onScreen
-    if (!panel?.onScreen || !track) return
+    const progress = panel && track ? inboxProgress(panel, track, size.height) : 1
+    const { quiet } = inboxPose(progress)
+    mesh.current.visible = !!panel?.onScreen && quiet < 1
+    if (!panel || !mesh.current.visible) return
     pulse.current.ambient = true
-    const progress = roomy.matches
-      ? trackProgress(track.top, track.height, size.height)
-      : clamp((size.height * 0.9 - panel.top) / (size.height * 0.75))
-    const pose = inboxPose(progress)
-    const rows = 32
     const { uniforms } = material
-    const columns = Math.round((panel.width / panel.height) * rows)
-    // A label longer than the panel passes through it, as it would on a pager.
-    const room = columns - rows
-    const long = pose.label > 0 && words.width() > room
-    uniforms.grid.value.set(columns, rows)
-    uniforms.travel.value = long ? ((clock.elapsedTime * 16) % (words.width() + room)) - room : 0
+    uniforms.size.value.set(panel.width, panel.height)
     uniforms.time.value = clock.elapsedTime
-    uniforms.quiet.value = pose.quiet
-    uniforms.label.value = pose.label
+    uniforms.quiet.value = quiet
     mesh.current.position.set(panel.x, -panel.y, 0)
     mesh.current.scale.set(panel.width, panel.height, 1)
   }, -1)
   return <mesh ref={mesh} geometry={geometry.plane} material={material} visible={false} />
 }
 
-/** Two rows of dots travel in opposite directions between the private devices. */
+/** One message each way between two people, on the line that joins them. */
 export function PrivateLink({ geometry, materials, pulse }: ObjectProps) {
   const mesh = useRef<Mesh>(null)
   const anchor = useMemo(() => createAnchor('private-link'), [])
-  const material = useMemo(() => createMatrix('link', null, materials.dark), [materials.dark])
+  const material = useMemo(
+    () =>
+      new ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { time: { value: 0 }, width: { value: 1 }, signal: { value: materials.signal.color } },
+        vertexShader: `
+          varying vec2 at;
+          void main() {
+            at = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          }
+        `,
+        fragmentShader: `
+          varying vec2 at;
+          uniform float time, width;
+          uniform vec3 signal;
+          float run(float x, float head) {
+            return smoothstep(head - 90. / width, head, x) * (1. - smoothstep(head, head + 2. / width, x));
+          }
+          void main() {
+            float beat = fract(time * .2) * 2.;
+            float there = run(at.x, beat * 1.2 - .1);
+            float back = run(1. - at.x, (beat - 1.) * 1.2 - .1);
+            gl_FragColor = vec4(signal, max(there, back));
+            #include <colorspace_fragment>
+          }
+        `,
+      }),
+    [materials],
+  )
   useEffect(() => () => material.dispose(), [material])
   useFrame(({ size, clock }) => {
     if (!mesh.current) return
@@ -68,23 +143,10 @@ export function PrivateLink({ geometry, materials, pulse }: ObjectProps) {
     mesh.current.visible = !!line?.onScreen
     if (!line?.onScreen) return
     pulse.current.ambient = true
-    material.uniforms.grid.value.set(Math.round(line.width / 12), 2)
     material.uniforms.time.value = clock.elapsedTime
-    // Each signal lights the device it reaches. The shader's two directions arrive half a cycle apart.
-    // The lamp stays clear of the housing, or the display glass mirrors it as a red speck.
-    const beat = clock.elapsedTime * 0.44
-    const arrival = Math.round(beat)
-    pulse.current.lamp = {
-      x: line.x + (arrival % 2 ? -0.39 : 0.39) * line.width,
-      y: line.y,
-      z: 18,
-      // The pale housing on the left throws back far more light than the graphite one.
-      power: (arrival % 2 ? 0.4 : 1.1) * (1 - phase(Math.abs(beat - arrival), 0, 0.3)),
-      reach: line.width * 0.44,
-    }
-    // Behind the devices, so the signal leaves one housing and enters the other.
-    mesh.current.position.set(line.x, -line.y, -48)
-    mesh.current.scale.set(line.width, 24, 1)
+    material.uniforms.width.value = line.width
+    mesh.current.position.set(line.x, -line.y, 3 - WALL)
+    mesh.current.scale.set(line.width, 3, 1)
   }, -1)
   return <mesh ref={mesh} geometry={geometry.plane} material={material} visible={false} />
 }
@@ -115,18 +177,17 @@ const cableMaterial = () =>
       void main() {
         if (along > draw) discard;
         vec3 n = normalize(facing);
-        float light = .46 + .54 * max(0., dot(n, normalize(vec3(-.3, .8, .6))));
-        float shine = pow(max(0., dot(n, normalize(vec3(-.2, .75, .7)))), 24.) * .35;
+        float light = .8 + .2 * max(0., dot(n, normalize(vec3(-.3, .8, .6))));
         // One message each way: it passes along the path, and nothing else crosses.
         float there = 1. - smoothstep(.0, .035, abs(along - fract(time * .16) * 1.2 + .1));
         float back = 1. - smoothstep(.0, .035, abs(1. - along - fract(time * .16 + .5) * 1.2 + .1));
-        gl_FragColor = vec4(mix(color * light + shine, core, max(there, back) * travel), 1.);
+        gl_FragColor = vec4(mix(color * light, core, max(there, back) * travel), 1.);
         #include <colorspace_fragment>
       }
     `,
   })
 
-/** One Vermilion cable between two Space docks. The docks keep their distance throughout. */
+/** One line between two Spaces, with a message passing each way. The Spaces keep their distance throughout. */
 export function Cable({ materials, pulse }: ObjectProps) {
   const group = useRef<Group>(null)
   const cable = useRef<Mesh>(null)
@@ -134,8 +195,8 @@ export function Cable({ materials, pulse }: ObjectProps) {
   const anchors = useMemo(() => ['space-left', 'space-right', 'space-channel'].map(createAnchor), [])
   const material = useMemo(() => {
     const next = cableMaterial()
-    next.uniforms.color.value = materials.signal.color
-    next.uniforms.core.value = materials.pale.color
+    next.uniforms.color.value = materials.hairline
+    next.uniforms.core.value = materials.signal.color
     return next
   }, [materials])
   const built = useRef('')
@@ -156,11 +217,8 @@ export function Cable({ materials, pulse }: ObjectProps) {
     if (key !== built.current) {
       built.current = key
       own.current.forEach((item) => item.dispose())
-      const depth = 46
-      const dock = new RoundedBoxGeometry(left.width, left.height, depth, 4, 12)
-      // Lay the grain at the same density as on the devices, whatever shape the dock takes.
-      const { position, uv } = dock.attributes
-      for (let i = 0; i < uv.count; i++) uv.setXY(i, position.getX(i) / 6, position.getY(i) / 6)
+      const depth = 14
+      const dock = slab(roundedPath(new Shape(), 0, 0, left.width, left.height, 12), depth, 1)
       const at = (box: { x: number; y: number }, dx = 0, dy = 0) =>
         new Vector3(box.x - left.x + dx, -(box.y - left.y) + dy, -depth / 2)
       const points = stacked
@@ -172,13 +230,12 @@ export function Cable({ materials, pulse }: ObjectProps) {
             at(right, -right.width / 2 - 46),
             at(right, -right.width / 2 + 2),
           ]
-      const tube = new TubeGeometry(new CatmullRomCurve3(points, false, 'catmullrom', 0.4), 120, 5.5, 12)
+      const tube = new TubeGeometry(new CatmullRomCurve3(points, false, 'catmullrom', 0.4), 120, 1.8, 8)
       own.current = [dock, tube]
       cable.current.geometry = tube
       const [a, b] = docks.current.children as Mesh[]
       a.geometry = b.geometry = dock
-      a.position.set(0, 0, -depth / 2)
-      b.position.set(right.x - left.x, -(right.y - left.y), -depth / 2)
+      b.position.set(right.x - left.x, -(right.y - left.y), 0)
     }
     group.current.position.set(left.x, -left.y, 0)
     const state = connection(clamp((size.height * 0.92 - left.top) / (size.height * 0.62)))
@@ -190,21 +247,21 @@ export function Cable({ materials, pulse }: ObjectProps) {
     <group ref={group} visible={false}>
       <mesh ref={cable} material={material} frustumCulled={false} />
       <group ref={docks}>
-        <mesh material={materials.pale} receiveShadow castShadow />
-        <mesh material={materials.graphite} receiveShadow castShadow />
+        <mesh material={[materials.frame, materials.edge]} />
+        <mesh material={[materials.frame, materials.edge]} />
       </group>
     </group>
   )
 }
 
-/** Smoked layers close around a core while one signal passes through them, visible only inside. */
-export function Vault({ geometry, materials, pulse }: ObjectProps) {
+/** Veils close around a core. What is inside stays inside. */
+export function Vault({ geometry, materials }: ObjectProps) {
   const root = useRef<Group>(null)
   const layers = useRef<Group>(null)
   const anchor = useMemo(() => createAnchor('vault'), [])
   const gl = useThree((state) => state.gl)
   const own = useMemo(() => {
-    const plate = (w: number, h: number) => new RoundedBoxGeometry(w, h, 3, 4, 1.4)
+    const plate = (w: number, h: number) => slab(roundedPath(new Shape(), 0, 0, w, h, 9), 1.6, 0.3)
     const print = canvasTexture(256, 256, (pen) => drawMark(pen, 40, 40, 176, '#f4f4f4'))
     return { plates: [plate(74, 74), plate(62, 62), plate(62, 62), plate(74, 74)], core: plate(44, 44), print }
   }, [])
@@ -223,10 +280,10 @@ export function Vault({ geometry, materials, pulse }: ObjectProps) {
     if (!box?.onScreen) return
     const travel = clamp((size.height - box.top) / (size.height + box.height))
     const open = 1 - phase(travel, 0.12, 0.6)
-    root.current.position.set(box.x, -box.y, 0)
+    // Clear of the page, because its layers are turned.
+    root.current.position.set(box.x, -box.y, 130)
     const scale = Math.min(box.width / 118, box.height / 96)
     root.current.scale.setScalar(scale)
-    pulse.current.lamp = { x: box.x, y: box.y + 19 * scale, z: 6 * scale, power: 0.8, reach: scale * 26 }
     root.current.rotation.set(0.32, -0.72 - open * 0.16, 0.02)
     layers.current.children.forEach((plate, i) => {
       plate.position.z = [-1.5, -1, 1, 1.5][i] * (9 + open * 17)
@@ -235,13 +292,12 @@ export function Vault({ geometry, materials, pulse }: ObjectProps) {
   return (
     <group ref={root} visible={false}>
       <mesh geometry={own.core} material={materials.graphite} castShadow />
-      <mesh geometry={geometry.plane} scale={[30, 30, 1]} position={[0, 0, 1.56]}>
+      <mesh geometry={geometry.plane} scale={[30, 30, 1]} position={[0, 0, 0.1]}>
         <meshBasicMaterial map={own.print.texture} transparent depthWrite={false} />
       </mesh>
-      <mesh geometry={geometry.chip} material={materials.signal} scale={[2.2, 2.2, 88]} position={[0, -19, 0]} />
       <group ref={layers}>
         {own.plates.map((plate, i) => (
-          <mesh key={plate.uuid} geometry={plate} material={materials.smoke} renderOrder={i + 1} />
+          <mesh key={plate.uuid} geometry={plate} material={materials.veil} renderOrder={i + 1} />
         ))}
       </group>
     </group>

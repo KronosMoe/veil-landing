@@ -6,19 +6,19 @@ import type { ClipSource } from '@/content/site'
 import { stateTransition } from '@/lib/app/motion'
 import { cn } from '@/lib/utils'
 
+// Chrome refuses a bare "hvc1", so this names the profile and the highest level the clips use.
+const HEVC = 'video/mp4; codecs="hvc1.1.6.L150.90"'
+
 /** A recorded product loop that follows the page theme and plays on repeat once it nears the screen. */
 export default function Clip({
   clip,
   eager = false,
   className,
-  start = 0,
   paused = false,
 }: {
   clip: ClipSource
   eager?: boolean
   className?: string
-  /** Seconds to skip before the first play. Each loop then runs in full. */
-  start?: number
   /** Holds the current frame while another surface is in front. */
   paused?: boolean
 }) {
@@ -57,9 +57,6 @@ export default function Clip({
         animate={{ opacity: 1 }}
         transition={stateTransition}
         key={load ? source : 'idle'}
-        onLoadedMetadata={(event) => {
-          if (event.currentTarget.duration > start) event.currentTarget.currentTime = start
-        }}
         onError={(event) => {
           const player = event.currentTarget
           if (load) setFailed(src + (player.currentSrc.endsWith('.webm') && !mp4Only ? '.webm' : '.mp4'))
@@ -73,7 +70,7 @@ export default function Clip({
         playsInline
       >
         {load && !mp4Only && <source src={src + '.webm'} type="video/webm" />}
-        {load && <source src={src + '.mp4'} type='video/mp4; codecs="hvc1"' />}
+        {load && <source src={src + '.mp4'} type={HEVC} />}
       </motion.video>
     </div>
   )

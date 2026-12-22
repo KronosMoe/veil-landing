@@ -4,33 +4,30 @@
   initial-value: 100%;
 }
 
+/* The page is the app's window, header and footer included. */
+.landing-site {
+  --paper: var(--window-bg);
+}
 .home {
+  position: relative;
   isolation: isolate;
   --pad: clamp(72px, 9.4vw, 168px);
   /* The app's workspace surface, so the edges of a recorded clip disappear into its frame. */
-  --stage: var(--color-gray-50);
-  /* Moulded surfaces: the shell, the recess a part sits in, and the smoked display glass. */
-  --shell: var(--color-gray-200);
-  --recess: var(--color-gray-300);
-  --glass: #1b1b1b;
-  --key-edge: rgb(13 13 13 / 0.22);
-  --key-light: rgb(255 255 255 / 0.9);
-  /* Light on the page itself: a lit wall, its falloff, and square dots printed on it. */
-  --lit: transparent;
-  --shade: rgb(13 13 13 / 0.08);
-  --dot: rgb(13 13 13 / 0.13);
-  --dots: conic-gradient(at 2px 2px, transparent 75%, var(--dot) 0);
+  --stage: var(--content-bg);
+  --muted: #565656;
+  background: var(--window-bg);
 }
 :root.dark .home {
-  --stage: var(--color-gray-950);
-  --shell: var(--color-gray-800);
-  --recess: var(--color-gray-950);
-  --glass: var(--color-gray-950);
-  --key-edge: rgb(0 0 0 / 0.6);
-  --key-light: rgb(255 255 255 / 0.1);
-  --lit: rgb(255 255 255 / 0.07);
-  --shade: rgb(0 0 0 / 0.3);
-  --dot: rgb(255 255 255 / 0.12);
+  --muted: var(--color-gray-400);
+}
+
+/* Without the canvas the line still runs down the page. */
+.home:not(.has-scene)::before {
+  content: '';
+  position: absolute;
+  inset: 100svh auto 0 calc(var(--gutter) / 2);
+  width: 1px;
+  background: var(--color-line-strong);
 }
 
 /* One fixed canvas renders every object, above section surfaces and below their content. */
@@ -39,6 +36,12 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
+}
+
+/* Low specificity, so a section can still pin its own column. */
+:where(.chapter, .privacy-band, .faq-band, .closing) > * {
+  position: relative;
+  z-index: 2;
 }
 
 .shutter {
@@ -51,50 +54,34 @@
   mask-size: 1.1em 100%;
 }
 
-/* A raised part and the socket it leaves. */
+/* The channel tiles, and the smaller ones beside a step. */
 .key,
-.cartridge {
+.tile {
   display: grid;
   place-items: center;
+  border: 1px solid var(--color-line);
   border-radius: var(--flow-radius-control);
-  background: var(--shell);
-  box-shadow:
-    inset 0 1px 0 var(--key-light),
-    0 1px 0 var(--key-edge),
-    0 3px 6px -2px var(--key-edge);
+  background: var(--stage);
+  color: var(--ink);
 }
 .key {
   flex: none;
   width: 36px;
   height: 36px;
 }
-.socket {
-  display: block;
-  flex: none;
-  width: 64px;
-  height: 64px;
-  border-radius: calc(var(--flow-radius-control) + 4px);
-  padding: 4px;
-  background: var(--recess);
-  box-shadow: inset 0 2px 4px var(--key-edge);
-}
-.cartridge {
-  position: relative;
+.tile {
   width: 56px;
   height: 56px;
-  color: var(--ink);
 }
-.cartridge::after {
-  content: '';
-  position: absolute;
-  inset: 6px 6px auto auto;
-  width: 5px;
-  height: 5px;
-  border-radius: 1px;
-  background: var(--color-gray-400);
+.tile[data-down='true'] {
+  border-color: transparent;
+  background: var(--action);
+  color: white;
 }
-.cartridge.is-docked::after {
-  background: var(--color-primary-500);
+/* The canvas draws these in depth. */
+.has-scene .tile {
+  border-color: transparent;
+  background: none;
 }
 
 /* Type */
@@ -103,12 +90,12 @@
 .privacy-band h2,
 .faq-band h2 {
   color: inherit;
-  font-weight: 560;
-  letter-spacing: -0.052em;
-  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
 }
 .head h2 {
-  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
 }
 .head p {
   max-width: 46ch;
@@ -145,6 +132,9 @@
   border-radius: var(--flow-radius-canvas);
   background: var(--stage);
 }
+.has-scene .stage {
+  border-color: transparent;
+}
 .clip {
   position: relative;
   width: 100%;
@@ -167,48 +157,9 @@
   position: relative;
   padding: var(--pad) var(--gutter);
 }
-/* Decoration sits on the section surface, under the canvas and the content. */
-.chapter > :is(.louvre, .wash),
-.spill {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-}
-.chapter > *,
-.inbox-scene > *,
-.privacy-band > *,
-.faq-band > *,
-.closing > * {
-  position: relative;
-  z-index: 2;
-}
-
 /* Space: an exploded stack of tools that closes into one window */
 .space {
   overflow: clip;
-}
-.louvre {
-  inset: 0 -12% auto;
-  height: 150svh;
-  background: repeating-linear-gradient(106deg, transparent 0 3.4vw, var(--slat) 4vw 7.4vw, transparent 8vw);
-  mask-image: radial-gradient(ellipse 52% 50% at 64% 44%, #000, transparent);
-  --slat: rgb(13 13 13 / 0.055);
-}
-.dark .louvre {
-  --slat: rgb(255 255 255 / 0.045);
-}
-.space .head h2 {
-  grid-column: 1 / -1;
-  font-size: clamp(3.25rem, 12.4vw, 14rem);
-  line-height: 0.9;
-}
-:lang(th) .space .head h2 {
-  font-size: clamp(2.25rem, 7.4vw, 8rem);
-  line-height: 1.3;
-}
-.space .head p {
-  grid-column: 1 / 7;
-  margin-top: clamp(8px, 2vw, 32px);
 }
 .space-story {
   display: grid;
@@ -224,11 +175,26 @@
   padding-top: 88px;
   perspective: 2400px;
 }
+.deck,
+.deck-seat {
+  grid-area: 1 / 1;
+  width: min(100%, calc((100svh - 76px - 156px) * 1.27));
+}
 .deck {
   position: relative;
-  width: min(100%, calc((100svh - 76px - 156px) * 1.27));
   aspect-ratio: 1.3;
   transform-style: preserve-3d;
+}
+/* The empty frame the tools close into: two tabs above the front one, then its window. */
+.deck-seat {
+  align-self: start;
+  margin-top: -76px;
+  padding-top: 116px;
+}
+.deck-seat::after {
+  content: '';
+  display: block;
+  aspect-ratio: var(--ratio);
 }
 .plate {
   position: absolute;
@@ -239,11 +205,11 @@
 .plate-body {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-line);
   border-radius: var(--flow-radius-canvas);
-  background: var(--shell);
+  background: var(--window-bg);
+  box-shadow: var(--elevation-overlay);
   transform-origin: 50% 0;
-  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.4);
 }
 .plate-tab {
   display: flex;
@@ -298,27 +264,6 @@
 }
 
 /* Private: two devices, one signal between them */
-.private {
-  background: var(--color-gray-100);
-}
-.dark .private {
-  background: var(--color-gray-900);
-}
-/* Each device lights its own side of the wall. */
-.private::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  --level: 64%;
-  --pool: rgb(255 255 255 / 0.95);
-  background:
-    radial-gradient(ellipse 34% 40% at 8% var(--level), var(--pool), transparent),
-    radial-gradient(ellipse 34% 40% at 92% var(--level), var(--pool), transparent),
-    linear-gradient(transparent, var(--shade));
-}
-.dark .private::before {
-  --pool: rgb(255 255 255 / 0.09);
-}
 .private .head {
   justify-items: center;
   text-align: center;
@@ -335,23 +280,34 @@
 }
 .pair-device {
   position: relative;
-  aspect-ratio: 100 / 70;
-  margin-right: 12%;
-  margin-left: -4%;
+  grid-area: 1 / 1;
+  justify-self: center;
+  display: grid;
+  place-content: center;
+  width: min(62%, 11rem);
+  aspect-ratio: 1;
+  border-radius: 30%;
+  background: #c2410c;
+  color: white;
+  font-size: 4rem;
+  font-weight: 600;
 }
 .pair-device:last-of-type {
-  margin-right: -4%;
-  margin-left: 12%;
+  grid-area: 1 / 3;
+  background: #1d4ed8;
+}
+.has-scene .pair-device {
+  background: none;
+  color: transparent;
 }
 .pair-link {
-  position: absolute;
-  top: 46%;
-  right: 24%;
-  left: 24%;
-  height: 24px;
+  grid-area: 1 / 1 / 2 / -1;
+  height: 3px;
+  margin-inline: 12%;
 }
 .pair-window {
   position: relative;
+  grid-area: 1 / 2;
   width: min(100%, calc((100svh - 140px) / 1.1));
   margin-inline: auto;
 }
@@ -373,53 +329,37 @@
   color: var(--link);
 }
 
-/* Inbox: the pager panel */
-.spill {
-  inset: 0;
-  background: radial-gradient(ellipse 74% 52% at 50% 62%, rgb(255 255 255 / 0.17), transparent);
-}
-.inbox {
-  position: relative;
-  color: var(--color-gray-50);
-  background: var(--glass);
-}
+/* Inbox: messages pass until one needs an answer */
 .inbox-scene {
+  position: relative;
   z-index: 2;
-  --line: rgb(255 255 255 / 0.16);
-  --link: var(--color-primary-300);
-  --color-line-strong: rgb(255 255 255 / 0.16);
   display: grid;
   gap: clamp(28px, 4vw, 48px);
   padding: var(--pad) var(--gutter);
 }
-.inbox p {
-  color: var(--color-gray-300);
-}
 .inbox-panel {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   height: 160px;
-  padding-inline: 48px;
+  padding-inline: 28px;
   overflow: hidden;
-  outline: 1px solid rgb(255 255 255 / 0.14);
-  outline-offset: 7px;
-  border-radius: 4px;
-  font-size: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--flow-radius-canvas);
+  background: var(--stage);
+  color: var(--ink);
+  font-size: 1.25rem;
   font-weight: 600;
-  background: radial-gradient(rgb(255 255 255 / 0.1) 1.5px, transparent 2px) 0 0 / 9px 9px var(--color-gray-950);
 }
-.inbox-panel i {
-  width: 28px;
-  height: 28px;
-  border-radius: 3px;
-  background: var(--color-primary-500);
+.inbox-panel svg {
+  color: var(--link);
 }
 .has-scene .inbox-panel {
+  border-color: transparent;
   background: none;
 }
 .has-scene .inbox-panel > * {
-  visibility: hidden;
+  opacity: var(--named);
 }
 .inbox-view {
   display: grid;
@@ -447,20 +387,7 @@
   font-size: 0.9375rem;
 }
 
-/* Channels: modules, sockets and one bay, between two rack rails */
-.channels::before,
-.channels::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  left: calc(var(--gutter) / 2 - 7px);
-  width: 14px;
-  background: repeating-linear-gradient(var(--recess) 0 10px, transparent 0 40px);
-}
-.channels::after {
-  right: calc(var(--gutter) / 2 - 7px);
-  left: auto;
-}
+/* Channels: six tiles and one canvas that takes the shape its channel needs */
 .rack {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -509,54 +436,13 @@
 .modules button[aria-pressed='true'] strong {
   color: var(--link);
 }
-.bay {
-  padding: 12px;
-  border-radius: calc(var(--flow-radius-canvas) + 12px);
-  background: var(--shell);
-  box-shadow:
-    inset 0 1px 0 var(--key-light),
-    0 1px 0 var(--key-edge);
-}
-.bay-slot {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0 0 12px;
-  font-size: 1.25rem;
-}
-.bay-slot::after {
-  content: '';
-  align-self: stretch;
-  flex: 1;
-  margin: 10px 8px 10px auto;
-  max-width: 11rem;
-  background: radial-gradient(var(--key-edge) 2px, transparent 2.4px) 0 0 / 11px 11px;
-}
 .bay-stage {
   transition: aspect-ratio var(--motion-overlay) var(--ease-enter);
 }
 
 /* Cross-Space: docks at opposite edges, one path */
 .cross-space {
-  background: var(--color-gray-100);
   overflow: clip;
-}
-.dark .cross-space {
-  background: var(--color-gray-900);
-}
-/* Two Spaces, each with its own ground. They thin out before they meet. */
-.cross-space::before,
-.cross-space::after {
-  content: '';
-  position: absolute;
-  inset: 0 58% 0 0;
-  background: var(--dots) 0 0 / 20px 20px;
-  mask-image: linear-gradient(90deg, #000, transparent);
-}
-.cross-space::after {
-  inset: 0 0 0 58%;
-  background: repeating-linear-gradient(135deg, var(--dot) 0 1px, transparent 0 14px);
-  mask-image: linear-gradient(-90deg, #000, transparent);
 }
 .bridge {
   display: grid;
@@ -571,16 +457,14 @@
   aspect-ratio: 1.5;
   padding: 18px 20px;
   border-radius: 12px;
-  background: var(--color-gray-200);
-  color: var(--color-gray-900);
+  border: 1px solid var(--color-line);
+  background: var(--stage);
+  color: var(--ink);
   font-size: clamp(1rem, 1.5vw, 1.375rem);
   font-weight: 600;
 }
-.dock.is-graphite {
-  background: var(--color-gray-800);
-  color: var(--color-gray-50);
-}
 .has-scene .dock {
+  border-color: transparent;
   background: none;
 }
 .dock b {
@@ -588,17 +472,20 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid currentColor;
   border-radius: 30%;
+  background: var(--color-gray-300);
 }
 .bridge-path,
 .bridge-channel {
   grid-area: 1 / 2;
 }
 .bridge-path {
-  height: 9px;
+  height: 2px;
   background: var(--color-primary-500);
   transform-origin: left;
+}
+:root.dark .dock b {
+  background: var(--color-gray-700);
 }
 .has-scene .bridge-path {
   visibility: hidden;
@@ -625,11 +512,6 @@
 }
 
 /* Themes: finish samples */
-.wash {
-  inset: 0;
-  opacity: 0.22;
-  mask-image: radial-gradient(ellipse 60% 62% at 36% 62%, #000, transparent);
-}
 .finishes {
   display: grid;
   grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
@@ -644,6 +526,10 @@
 }
 .housing .stage {
   border: 0;
+}
+.has-scene .housing {
+  background: none !important;
+  outline: 0;
 }
 .finish {
   position: absolute;
@@ -672,15 +558,10 @@
   font-weight: 600;
   text-align: start;
 }
-/* A moulded colour chip, with the hole it hangs from. */
 .sample {
   display: block;
   aspect-ratio: 1.15;
   border-radius: var(--flow-radius-control);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 1px 0 var(--key-edge);
-  mask: radial-gradient(circle at calc(100% - 14px) 14px, transparent 4.5px, #000 5px);
 }
 .samples button[aria-pressed='true'] .sample {
   outline: 2px solid var(--ink);
@@ -693,9 +574,6 @@
 }
 
 /* Apps: a patch field */
-.apps {
-  border-top: 1px solid var(--line);
-}
 .patch {
   display: grid;
   grid-template-columns: minmax(0, 13rem) minmax(64px, 0.42fr) minmax(0, 1.5fr);
@@ -721,12 +599,12 @@
   content: '';
   width: 14px;
   height: 14px;
-  border: 4px solid var(--shell);
+  border: 1px solid var(--color-line-strong);
   border-radius: 4px;
-  background: var(--color-gray-900);
-  box-shadow: 0 0 0 1px var(--color-line-strong);
+  background: var(--stage);
 }
 .patch li[data-active='true']::after {
+  border-color: transparent;
   background: var(--color-primary-500);
 }
 .patch svg {
@@ -744,7 +622,7 @@
 }
 .patch .wire-signal {
   stroke: var(--color-primary-500);
-  stroke-width: 3;
+  stroke-width: 2;
 }
 
 /* Encryption */
@@ -752,32 +630,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px clamp(32px, 6vw, 112px);
-  padding: clamp(48px, 5vw, 88px) var(--gutter);
-  background: var(--color-gray-200);
-}
-.dark .privacy-band {
-  background: var(--color-gray-800);
-}
-/* The layers around the core carry on into the wall, fainter each time. */
-/* Under the canvas, unlike the rest of the band, so the rings stay behind the core. */
-.privacy-band > .vault {
-  z-index: 0;
-}
-.vault::before {
-  content: '';
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: clamp(14rem, 30vw, 32rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--dot);
-  border-radius: 2rem;
-  outline: 1px solid var(--dot);
-  outline-offset: 2.5rem;
-  background: radial-gradient(rgb(255 255 255 / 0.55), transparent 70%);
-  transform: translate(-50%, -50%);
-}
-.dark .vault::before {
-  background: radial-gradient(rgb(255 255 255 / 0.08), transparent 70%);
+  padding: var(--pad) var(--gutter);
 }
 .vault {
   grid-row: 1 / 3;
@@ -793,8 +646,8 @@
   border-radius: 1rem;
   background: var(--color-gray-900);
   color: var(--color-gray-50);
-  outline: 14px solid rgb(13 13 13 / 0.35);
-  box-shadow: 0 0 0 30px rgb(13 13 13 / 0.16);
+  outline: 14px solid var(--color-line-strong);
+  box-shadow: 0 0 0 30px var(--color-line);
 }
 .vault svg {
   width: 6rem;
@@ -809,6 +662,7 @@
 .privacy-band h2,
 .faq-band h2 {
   font-size: clamp(2.25rem, 4.2vw, 4.5rem);
+  text-wrap: balance;
 }
 .privacy-band p {
   max-width: 52ch;
@@ -838,7 +692,7 @@
 .faq-band {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 24px;
+  gap: 24px clamp(24px, 5vw, 88px);
   padding: var(--pad) var(--gutter);
 }
 .faq-band > div:first-child {
@@ -887,7 +741,7 @@
   font-size: 1rem;
 }
 
-/* Closing: the device again, on the signal colour */
+/* Closing: the device again, closed and ready to use */
 .closing {
   position: relative;
   display: grid;
@@ -896,23 +750,9 @@
   gap: 32px;
   min-height: 74svh;
   padding: clamp(56px, 7vw, 120px) var(--gutter);
-  overflow: clip;
-  background: var(--action);
-  color: white;
-}
-/* The hero's wall again, in the signal colour. */
-.closing::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  --dot: rgb(255 255 255 / 0.26);
-  background:
-    radial-gradient(ellipse 60% 80% at 78% 50%, rgb(255 255 255 / 0.12), transparent 55%, rgb(0 0 0 / 0.16)),
-    var(--dots) 0 0 / 20px 20px;
 }
 .closing h2 {
-  font-size: clamp(3rem, 8.4vw, 10rem);
-  line-height: 0.94;
+  font-size: clamp(2.75rem, 6.6vw, 7.5rem);
 }
 :lang(th) .closing h2 {
   font-size: clamp(2.25rem, 5vw, 6rem);
@@ -925,13 +765,10 @@
   margin-top: clamp(28px, 3vw, 56px);
 }
 .closing-actions a:not(.editorial-button) {
-  color: white;
+  color: var(--ink);
   font-size: 0.9375rem;
   font-weight: 600;
   text-underline-offset: 4px;
-}
-.closing a:focus-visible {
-  outline-color: white;
 }
 .closing-device {
   position: relative;
@@ -942,13 +779,12 @@
 
 /* Keep in step with PINNED in choreography.ts. */
 @media (min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  /* The pager's cover has to clear the page before the first heading arrives under it. */
+  .space {
+    padding-top: calc(var(--pad) + 26svh);
+  }
   .inbox {
     height: 320svh;
-  }
-  .spill {
-    position: sticky;
-    inset: 0 auto auto;
-    height: 100svh;
   }
   .inbox-scene {
     --tall: calc(100svh - 76px - 16vw);
@@ -998,10 +834,6 @@
 
 /* Tablet: previews take the full measure and the objects move above them. */
 @media (max-width: 960px) {
-  .channels::before,
-  .channels::after {
-    display: none;
-  }
   .head h2,
   .head p,
   .space .head p {
@@ -1035,24 +867,17 @@
   .pair {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .private::before {
-    --level: 36%;
-  }
   .pair-window {
-    grid-row: 2;
-    grid-column: 1 / -1;
+    grid-area: 2 / 1 / 3 / -1;
     width: 100%;
   }
-  .pair-device,
+  .pair-device {
+    width: 7rem;
+  }
   .pair-device:last-of-type {
-    margin-inline: 8%;
+    grid-area: 1 / 2;
   }
-  .pair-link {
-    top: 0;
-    right: 32%;
-    left: 32%;
-    margin-top: 14vw;
-  }
+
   .inbox-view,
   .finishes {
     grid-template-columns: minmax(0, 1fr);
@@ -1155,17 +980,7 @@
   }
 }
 @media (forced-colors: active) {
-  .hero::before,
-  .channels::before,
-  .channels::after,
-  .cross-space::before,
-  .cross-space::after,
-  .private::before,
-  .vault::before,
-  .closing::before,
-  .louvre,
-  .spill,
-  .wash,
+  .home:not(.has-scene)::before,
   .pair-device,
   .pair-link,
   .closing-device,

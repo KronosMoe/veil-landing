@@ -1,11 +1,6 @@
 import { Color, NearestFilter, ShaderMaterial, Vector2, type Texture } from 'three'
 import { canvasTexture, drawMark, FONT } from './kit'
 
-/** One segmented display drives the device screen, the Inbox panel and the private link between two devices. */
-export type MatrixMode = 'device' | 'field' | 'link'
-
-const MODES: Record<MatrixMode, number> = { device: 0, field: 1, link: 2 }
-
 const vertexShader = `
   varying vec2 at;
   void main() {
@@ -20,7 +15,7 @@ const fragmentShader = `
   uniform sampler2D glyph, picture;
   uniform vec2 glyphSize;
   uniform vec3 ink, glass, signal;
-  uniform float time, quiet, label, screen, ghost, travel;
+  uniform float time, label, screen, ghost;
 
   float hash(vec2 p) {
     vec3 q = fract(p.xyx * vec3(.1031, .1030, .0973));
@@ -41,56 +36,22 @@ const fragmentShader = `
     dot = mix(dot, .7, smoothstep(.32, .5, soft));
     float lit = 0., hot = 0.;
 
-    #if MODE == 0
-      // The mark holds, a message arrives column by column, then the mark returns.
-      float beat = mod(time, 9.);
-      float sweep = cell.x / grid.x * .8;
-      float message = smoothstep(0., .06, (beat - 3.6) * .9 - sweep) * (1. - smoothstep(0., .06, (beat - 7.6) * .9 - sweep));
-      vec4 sheet = read(cell);
-      lit = mix(sheet.r, sheet.g, message);
-      hot = sheet.b * message * step(.35, fract(time * 1.1));
-      float edge = abs((beat - 3.6) * .9 - sweep);
-      lit = max(lit, step(edge, .02) * .5);
-      lit *= smoothstep(0., .1, label * 1.4 - cell.x / grid.x * .9 - hash(cell) * .3);
-    #elif MODE == 1
-      // Each row carries signals at its own pace. Quiet thins them out, never all at once.
-      float speed = 5. + 17. * hash(vec2(cell.y, 3.));
-      float lane = cell.x - floor(time * speed);
-      float run = hash(vec2(floor(lane / 5.), cell.y));
-      float busy = step(1. - .34 * (1. - quiet), run) * step(mod(lane, 5.), 1. + 3. * hash(vec2(cell.y, floor(lane / 5.))));
-      lit = busy * (.35 + .65 * run) * step(quiet, hash(cell.yy + 9.) * .8 + .22);
-      hot = step(.93, hash(vec2(floor(lane / 5.), cell.y + 40.))) * busy;
-      vec2 home = vec2(grid.y * .5, floor(grid.y * .5));
-      vec2 from = cell + .5 - home;
-      float square = max(abs(from.x), abs(from.y));
-      float ring = fract(time * .38) * grid.y * .46;
-      float arrive = smoothstep(.55, 1., quiet);
-      float clearing = step(square, grid.y * .46);
-      lit *= 1. - clearing * arrive;
-      hot = max(hot * (1. - arrive), arrive * step(square, grid.y * .14));
-      hot = max(hot, arrive * step(abs(square - ring), .6) * (1. - ring / (grid.y * .46)) * .7);
-      vec4 words = read(vec2(cell.x - grid.y + floor(travel), cell.y)) * step(grid.y, cell.x);
-      lit = max(lit, words.r * step((cell.x - grid.y) / glyphSize.x, label * 1.05 - .02));
-    #else
-      // Two directions, one path.
-      float there = fract(cell.x / grid.x - time * .22);
-      float back = fract(-cell.x / grid.x - time * .22 + .5);
-      float upper = step(cell.y, .5);
-      hot = mix(smoothstep(.86, 1., back), smoothstep(.86, 1., there), upper);
-      lit = .3;
-    #endif
+    // The mark holds, a message arrives column by column, then the mark returns.
+    float beat = mod(time, 9.);
+    float sweep = cell.x / grid.x * .8;
+    float message = smoothstep(0., .06, (beat - 3.6) * .9 - sweep) * (1. - smoothstep(0., .06, (beat - 7.6) * .9 - sweep));
+    vec4 sheet = read(cell);
+    lit = mix(sheet.r, sheet.g, message);
+    hot = sheet.b * message * step(.35, fract(time * 1.1));
+    float edge = abs((beat - 3.6) * .9 - sweep);
+    lit = max(lit, step(edge, .02) * .5);
+    lit *= smoothstep(0., .1, label * 1.4 - cell.x / grid.x * .9 - hash(cell) * .3);
 
     vec3 off = mix(glass, ink, ghost);
     vec3 color = mix(glass, mix(mix(off, ink, clamp(lit, 0., 1.)), signal, clamp(hot, 0., 1.)), dot);
-    float alpha = 1.;
-    #if MODE == 0
-      float flip = smoothstep(0., .12, screen * 1.2 - hash(cell) * .4 - .6 * abs(at.x - .5) * 2.);
-      color = mix(color, texture2D(picture, at).rgb, flip);
-    #elif MODE == 2
-      alpha = dot * max(lit, hot);
-      color = mix(ink, signal, hot);
-    #endif
-    gl_FragColor = vec4(color, alpha);
+    float flip = smoothstep(0., .12, screen * 1.2 - hash(cell) * .4 - .6 * abs(at.x - .5) * 2.);
+    color = mix(color, texture2D(picture, at).rgb, flip);
+    gl_FragColor = vec4(color, 1.);
     #include <colorspace_fragment>
   }
 `
@@ -135,27 +96,22 @@ export function createGlyph(width: number, height: number, draw: (pen: CanvasRen
   return glyph
 }
 
-export function createMatrix(mode: MatrixMode, glyph: Texture | null, dark: boolean) {
+/** The segmented display of a device. */
+export function createMatrix(glyph: Texture, dark: boolean) {
   const css = getComputedStyle(document.documentElement)
   const token = (name: string) => new Color(css.getPropertyValue(name).trim())
-  const image = glyph?.image as HTMLCanvasElement | undefined
-  const link = mode === 'link'
+  const image = glyph.image as HTMLCanvasElement
   return new ShaderMaterial({
-    defines: { MODE: MODES[mode] },
-    transparent: link,
-    depthWrite: !link,
     uniforms: {
       grid: { value: new Vector2(...SCREEN_GRID) },
       glyph: { value: glyph },
-      glyphSize: { value: new Vector2(image?.width ?? 1, image?.height ?? 1) },
+      glyphSize: { value: new Vector2(image.width, image.height) },
       picture: { value: null },
-      ink: { value: token(link && !dark ? '--color-gray-700' : '--color-gray-100') },
-      glass: { value: token('--color-background') },
+      ink: { value: token(dark ? '--color-gray-100' : '--color-gray-900') },
+      glass: { value: token(dark ? '--color-gray-950' : '--color-gray-50') },
       signal: { value: token('--color-primary-500') },
       time: { value: 0 },
-      quiet: { value: 0 },
       label: { value: 0 },
-      travel: { value: 0 },
       screen: { value: 0 },
       ghost: { value: 0.022 },
     },

@@ -18,6 +18,8 @@ export type PagerPose = {
   power?: number
   /** 1 once the device fills the scene and has nothing left to cast a shadow on. */
   settle?: number
+  /** How far the front cover has come off towards the reader, in device units. */
+  lift?: number
 }
 
 const rad = Math.PI / 180
@@ -61,9 +63,9 @@ export default function Pager({
   const face = useRef<Group>(null)
   const keys = useRef<Group>(null)
   const lens = useRef<Mesh>(null)
-  const matrix = useMemo(() => createMatrix('device', glyph, materials.dark), [glyph, materials.dark])
+  const matrix = useMemo(() => createMatrix(glyph, materials.dark), [glyph, materials.dark])
   useEffect(() => () => matrix.dispose(), [matrix])
-  const shadow = useMemo(createShadow, [])
+  const shadow = useMemo(() => createShadow({ half: [47, 29], radius: 9, blur: 34 }), [])
   useEffect(() => () => shadow.dispose(), [shadow])
   const shell = reveal ? materials.hero : materials[finish]
   const grille = materials[finish]
@@ -82,16 +84,17 @@ export default function Pager({
     group.scale.setScalar(next.scale)
     back.current.position.z = -14 - next.open * 40
     board.current.position.z = -1.6 - next.open * 20
-    face.current.position.z = -1 + next.open * 22
-    keys.current.position.z = next.open * 34
-    lens.current.position.z = 1.3 + next.open * 44
+    const lift = next.lift ?? 0
+    face.current.position.z = -1 + next.open * 22 + lift
+    keys.current.position.z = next.open * 34 + lift * 1.12
+    lens.current.position.z = 1.3 + next.open * 44 + lift
     const { uniforms } = matrix as ShaderMaterial
     uniforms.time.value = clock.elapsedTime + phaseOffset
     uniforms.label.value = next.power ?? 1
     uniforms.screen.value = next.screen ?? 0
     if (picture) uniforms.picture.value = picture()
     if (!uniforms.picture.value) uniforms.screen.value = 0
-    shadow.uniforms.strength.value = (materials.dark ? 0.62 : 0.3) * (1 - (next.settle ?? 0))
+    shadow.uniforms.strength.value = (materials.dark ? 0.5 : 0.16) * (1 - (next.settle ?? 0))
     // The glass clears as the recording comes up behind it.
     glass.opacity = materials.smoke.opacity * (1 - uniforms.screen.value)
   }, -1)
@@ -102,7 +105,7 @@ export default function Pager({
         <mesh geometry={geometry.shadow} material={shadow} position={[-8, -16, -58]} renderOrder={-1} />
         <group ref={back}>
           <mesh geometry={geometry.back} material={shell} castShadow receiveShadow />
-          <mesh geometry={geometry.clip} material={materials.metal} position={[8, 0, -2.4]} />
+          <mesh geometry={geometry.clip} material={materials.inset} position={[8, 0, -2.4]} />
           <mesh geometry={geometry.top} material={materials.inset} position={[36, 27, 8.6]} castShadow />
         </group>
         <mesh ref={board} geometry={geometry.board} material={materials.board} castShadow receiveShadow />

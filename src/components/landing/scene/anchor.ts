@@ -1,6 +1,14 @@
 import type { Box } from '../choreography'
 
-export type Anchor = Box & { height: number; top: number; left: number; onScreen: boolean }
+export type Anchor = Box & {
+  height: number
+  top: number
+  left: number
+  /** Width of the first child, which is the content between the gutters when the element is a section. */
+  inner: number
+  onScreen: boolean
+  element: HTMLElement
+}
 
 /** Finds a DOM element by `data-object` and reports its box from the centre of the viewport, in CSS pixels. */
 export function createAnchor(name: string) {
@@ -17,6 +25,8 @@ export function createAnchor(name: string) {
       height: rect.height,
       top: rect.top,
       left: rect.left,
+      inner: element.firstElementChild?.getBoundingClientRect().width ?? rect.width,
+      element,
       onScreen: rect.top < height + 60 && rect.bottom > -60,
     }
   }
@@ -25,6 +35,8 @@ export function createAnchor(name: string) {
 /** Ambient displays ask for another frame only while they are on screen. */
 export type Pulse = {
   ambient: boolean
-  /** The signal's own light, in the same coordinates as an anchor. Set on every frame that needs it. */
-  lamp: { x: number; y: number; z: number; power: number; reach: number }
+  /** Strength of the shadows on the page. The cover passes so close that its shadow would only blot the copy. */
+  shade: number
+  /** How far the signal has run, and its height on the page, for parts that answer as it passes. */
+  signal: { reach: number; y: number; scroll: number }
 }

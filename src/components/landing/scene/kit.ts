@@ -3,7 +3,6 @@ import {
   BoxGeometry,
   CanvasTexture,
   Color,
-  DataTexture,
   ExtrudeGeometry,
   Mesh,
   MeshBasicMaterial,
@@ -12,7 +11,6 @@ import {
   Path,
   PlaneGeometry,
   PMREMGenerator,
-  RepeatWrapping,
   Scene,
   Shape,
   SRGBColorSpace,
@@ -58,7 +56,10 @@ export function drawMark(pen: CanvasRenderingContext2D, x: number, y: number, he
 
 export const FONT = '"IBM Plex Sans Thai Looped", "IBM Plex Sans", sans-serif'
 
-function roundedPath<T extends Path>(path: T, cx: number, cy: number, w: number, h: number, r: number) {
+/** How far the page's surface lies behind its content, in pixels. Everything floating over it is thinner. */
+export const WALL = 48
+
+export function roundedPath<T extends Path>(path: T, cx: number, cy: number, w: number, h: number, r: number) {
   const [l, t, b, e] = [cx - w / 2, cy + h / 2, cy - h / 2, cx + w / 2]
   path.moveTo(l + r, b)
   path.lineTo(e - r, b).quadraticCurveTo(e, b, e, b + r)
@@ -66,6 +67,18 @@ function roundedPath<T extends Path>(path: T, cx: number, cy: number, w: number,
   path.lineTo(l + r, t).quadraticCurveTo(l, t, l, t - r)
   path.lineTo(l, b + r).quadraticCurveTo(l, b, l + r, b)
   return path
+}
+
+/** A flat part whose front lies on the page. */
+export function slab(shape: Shape, depth: number, bevel: number, small = false) {
+  return new ExtrudeGeometry(shape, {
+    depth: depth - bevel * 2,
+    bevelSize: bevel,
+    bevelThickness: bevel,
+    bevelOffset: -bevel,
+    bevelSegments: small ? 2 : 3,
+    curveSegments: small ? 6 : 12,
+  }).translate(0, 0, bevel - depth)
 }
 
 /** Rounded at every corner, with a shoulder that seats the top key. */
@@ -123,7 +136,6 @@ export function createGeometry(small: boolean) {
     top: key(17, 8, 7, 1.8),
     key: key(8, 4.6, 3, 1.2),
     clip: key(26, 44, 2, 0.9),
-    chip: new BoxGeometry(1, 1, 1),
     plane: new PlaneGeometry(1, 1),
     shadow: new PlaneGeometry(170, 134),
   }
@@ -131,44 +143,44 @@ export function createGeometry(small: boolean) {
 
 export type Geometry = ReturnType<typeof createGeometry>
 
-/** Lines at the 45° and 90° a board is routed in, one Vermilion trace, and the mark in place of a silkscreen. */
-function drawBoard(pen: CanvasRenderingContext2D) {
-  pen.fillStyle = '#1b1b1b'
-  pen.fillRect(0, 0, 1024, 640)
-  pen.lineWidth = 3
-  pen.lineJoin = 'round'
-  for (let i = 0; i < 26; i++) {
-    const y = 40 + i * 22
-    const x = 60 + ((i * 173) % 420)
-    const drop = ((i * 37) % 5) * 22 - 44
-    pen.strokeStyle = i === 12 ? '#c94b2c' : 'rgb(255 255 255 / 0.2)'
+/** What is inside a pager from Veil: the window, with its Space rail, navigation and canvas. */
+function drawWindow(pen: CanvasRenderingContext2D, dark: boolean) {
+  const css = getComputedStyle(document.documentElement)
+  const fill = (name: string, x: number, y: number, w: number, h: number, r: number) => {
+    pen.fillStyle = css.getPropertyValue(name).trim()
     pen.beginPath()
-    pen.moveTo(x, y)
-    pen.lineTo(x + 200, y)
-    pen.lineTo(x + 200 + Math.abs(drop), y + drop)
-    pen.lineTo(980, y + drop)
-    pen.stroke()
-    pen.fillStyle = i === 12 ? '#c94b2c' : '#8a8a8a'
-    pen.fillRect(x - 7, y - 7, 14, 14)
+    pen.roundRect(x, y, w, h, r)
+    pen.fill()
   }
-  drawMark(pen, 86, 470, 110, 'rgb(255 255 255 / 0.4)')
-}
-
-function grain() {
-  const size = 128
-  const data = new Uint8Array(size * size * 4)
-  let seed = 7
-  for (let i = 0; i < size * size; i++) {
-    seed = (seed * 16807) % 2147483647
-    data.fill(110 + (seed % 90), i * 4, i * 4 + 3)
-    data[i * 4 + 3] = 255
+  const quiet = dark ? '--color-gray-800' : '--color-gray-200'
+  const mark = dark ? '--color-gray-700' : '--color-gray-300'
+  fill(dark ? '--color-gray-900' : '--color-gray-100', 0, 0, 1024, 640, 0)
+  fill(quiet, 360, 34, 320, 34, 12)
+  for (let i = 0; i < 4; i++) fill(i ? mark : '--color-primary-500', 34, 104 + i * 74, 50, 50, 15)
+  for (let i = 0; i < 8; i++) {
+    if (i === 2) fill(quiet, 104, 100 + i * 52, 200, 42, 10)
+    fill(mark, 118, 114 + i * 52, 14, 14, 4)
+    fill(mark, 144, 114 + i * 52, 80 + ((i * 53) % 70), 14, 5)
   }
-  const texture = new DataTexture(data, size, size)
-  texture.wrapS = texture.wrapT = RepeatWrapping
-  texture.repeat.set(0.09, 0.09)
-  texture.generateMipmaps = true
-  texture.needsUpdate = true
-  return texture
+  fill(dark ? '--color-gray-950' : '--color-gray-50', 324, 92, 668, 520, 20)
+  for (let i = 0; i < 6; i++) {
+    fill(mark, 352, 140 + i * 78, 44, 44, 13)
+    fill(mark, 414, 144 + i * 78, 110, 12, 5)
+    fill(quiet, 414, 168 + i * 78, 160 + ((i * 97) % 140), 12, 5)
+  }
+  // The side that shows when the pager opens: what is next, and what is due.
+  for (const [y, h] of [
+    [124, 170],
+    [312, 128],
+    [458, 130],
+  ]) {
+    fill(mark, 748, y, 216, h, 16)
+    fill(dark ? '--color-gray-900' : '--color-gray-100', 750, y + 2, 212, h - 4, 14)
+    fill(mark, 770, y + 24, 104, 14, 5)
+    fill(quiet, 770, y + 52, 168, 12, 5)
+    fill(quiet, 770, y + 74, 132, 12, 5)
+  }
+  fill(mark, 770, 240, 96, 34, 10)
 }
 
 /** A studio of soft boxes, so the reflections belong to this page and need no download. */
@@ -236,22 +248,18 @@ function perforate(material: MeshStandardMaterial, trail: Texture) {
 
 export type Finish = 'pale' | 'graphite'
 
-/** Every material on the page. Colours come from the Flow ramps, so nothing here is off-palette. */
+/** Every material on the page: matte, even fills from the Flow ramps, with one Vermilion. */
 export function createMaterials(dark: boolean, trail: Texture) {
   const css = getComputedStyle(document.documentElement)
   const token = (name: string) => new Color(css.getPropertyValue(name).trim())
-  const texture = grain()
-  const graphite = dark ? '--color-gray-700' : '--color-gray-800'
-  const shell = (finish: Finish) =>
-    new MeshStandardMaterial({
-      color: token(finish === 'pale' ? '--color-gray-200' : graphite),
-      roughness: finish === 'pale' ? 0.62 : 0.5,
-      bumpMap: texture,
-      bumpScale: finish === 'pale' ? 0.5 : 0.9,
-    })
+  const matte = (name: string, roughness = 0.82) => new MeshStandardMaterial({ color: token(name), roughness })
+  const shell = (finish: Finish) => matte(finish === 'pale' ? '--color-gray-50' : '--color-gray-700')
+  /** Flat parts keep the exact token on their front, and show their depth as a hairline around it. */
+  const flat = (name: string) => new MeshBasicMaterial({ color: token(name), toneMapped: false })
+  const edge = flat(dark ? '--color-gray-700' : '--color-gray-300')
   const hero = shell(dark ? 'graphite' : 'pale')
   const reveal = perforate(hero, trail)
-  const board = canvasTexture(1024, 640, drawBoard)
+  const board = canvasTexture(1024, 640, (pen) => drawWindow(pen, dark))
   board.texture.repeat.set(1 / DEVICE.width, 1 / DEVICE.height)
   board.texture.offset.set(0.5, 0.5)
   const etched = (color: string) => {
@@ -274,24 +282,32 @@ export function createMaterials(dark: boolean, trail: Texture) {
     graphite: shell('graphite'),
     etchedPale: etched('#4c4c4c'),
     etchedGraphite: etched('#d5d5d5'),
-    signal: new MeshStandardMaterial({
-      color: token('--color-primary-500'),
-      roughness: 0.42,
-      bumpMap: texture,
-      bumpScale: 0.3,
-    }),
-    inset: new MeshStandardMaterial({ color: token('--color-gray-900'), roughness: 0.8 }),
-    metal: new MeshStandardMaterial({ color: token('--color-gray-400'), roughness: 0.34, metalness: 0.9 }),
-    board: new MeshStandardMaterial({ map: board.texture, roughness: 0.55 }),
+    signal: matte('--color-primary-500', 0.6),
+    /** Recessed parts, and the small keys. */
+    inset: matte(dark ? '--color-gray-900' : '--color-gray-300'),
+    board: new MeshStandardMaterial({ map: board.texture, roughness: 0.82 }),
     smoke: new MeshPhysicalMaterial({
-      color: '#0b0b0b',
-      roughness: 0.12,
+      color: token(dark ? '--color-gray-950' : '--color-gray-50'),
+      roughness: 0.16,
       clearcoat: 1,
-      clearcoatRoughness: 0.08,
+      clearcoatRoughness: 0.1,
       transparent: true,
-      opacity: 0.3,
+      opacity: dark ? 0.3 : 0.24,
       depthWrite: false,
     }),
+    /** The window frame around a canvas, and the canvas itself. */
+    frame: flat(dark ? '--color-gray-800' : '--color-gray-50'),
+    canvas: flat(dark ? '--color-gray-950' : '--color-gray-50'),
+    action: flat(dark ? '--color-primary-700' : '--color-primary-600'),
+    edge,
+    veil: new MeshPhysicalMaterial({
+      color: token(dark ? '--color-gray-500' : '--color-gray-50'),
+      roughness: 0.3,
+      transparent: true,
+      opacity: dark ? 0.16 : 0.5,
+      depthWrite: false,
+    }),
+    hairline: token(dark ? '--color-gray-700' : '--color-gray-300'),
     dark,
   }
 }

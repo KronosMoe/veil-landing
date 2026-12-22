@@ -54,7 +54,7 @@ export function heroPose(progress: number, rest: Box, stage: Box) {
 export function inboxPose(progress: number) {
   return {
     quiet: phase(progress, 0.06, 0.42),
-    label: phase(progress, 0.56, 0.8),
+    label: phase(progress, 0.38, 0.46),
     open: phase(progress, 0.46, 0.78),
   }
 }

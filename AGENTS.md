@@ -93,6 +93,8 @@ manages. Keep the homepage, FAQ, and legal notices consistent.
 
 ### Motion
 
+The look comes from `../veil/DESIGN.md` (Veil Flow): neutral surfaces, hairlines,
+flat fills and one Vermilion action, with 3D and motion on top.
 Read `docs/LANDING-EXPERIENCE.md` before changing the home page: it records the
 visual language, the scroll choreography and the rendering architecture.
 Framer Motion moves the DOM. `src/components/landing/scene/` renders one

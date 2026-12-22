@@ -1,39 +1,33 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import {
-  Color,
   DataTexture,
   LinearFilter,
   MathUtils,
   NeutralToneMapping,
   PCFShadowMap,
-  Plane,
   RedFormat,
   SRGBColorSpace,
   TextureLoader,
   VideoTexture,
   type DirectionalLight,
   type PerspectiveCamera,
-  Vector3,
   type Texture,
 } from 'three'
-import { INBOX } from '@/content/site'
-import { INBOX_TH } from '@/content/site-th'
-import { useLanguage } from '@/hooks/use-language'
 import { useTheme } from '@/hooks/use-theme'
-import { clamp, heroPose, phase, PINNED, trackProgress } from '../choreography'
+import { clamp, heroPose, inboxPose, mix, phase, PINNED, trackProgress } from '../choreography'
 import { createTrail } from '../trail'
-import { createAnchor, type Anchor, type Pulse } from './anchor'
-import { createGeometry, createMaterials, createStudio, FONT } from './kit'
+import { createAnchor, type Pulse } from './anchor'
+import { createGeometry, createMaterials, createStudio, WALL } from './kit'
 import { createGlyph, drawScreen, SCREEN_GRID } from './matrix'
-import { Lamp, SignalField, type Wave } from './light'
+import { Board } from './board'
 import { Cable, PrivateLink, SignalPanel, Vault } from './objects'
+import { Display, Keys, Portrait } from './parts'
 import Pager, { type PagerPose } from './pager'
 
 const FOV = 26
 const roomy = window.matchMedia(PINNED)
 const { damp } = MathUtils
-const white = new Color('#fff')
 
 type Pointer = { x: number; y: number }
 
@@ -48,7 +42,10 @@ function Rig({ pulse, lean, onSlow }: { pulse: RefObject<Pulse>; lean: RefObject
 
   useLayoutEffect(() => {
     const draw = () => {
-      if (!document.hidden) invalidate()
+      if (document.hidden) return
+      invalidate()
+      // The Inbox panel takes its new height a frame after the scroll, and moves what is below it.
+      requestAnimationFrame(() => requestAnimationFrame(() => invalidate()))
     }
     const main = gl.domElement.closest('main')
     const resize = new ResizeObserver(draw)
@@ -115,7 +112,7 @@ function Rig({ pulse, lean, onSlow }: { pulse: RefObject<Pulse>; lean: RefObject
       shadow-mapSize={[1536, 1536]}
       shadow-bias={-0.0006}
       shadow-normalBias={1.2}
-      shadow-radius={5}
+      shadow-radius={12}
     />
   )
 }
@@ -155,6 +152,15 @@ function createBrush(small: boolean) {
   return { brush, texture }
 }
 
+/** The Inbox display opens beneath the signal panel, in step with the DOM. */
+function useInboxOpen() {
+  const track = useMemo(() => createAnchor('inbox-track'), [])
+  return (height: number) => {
+    const box = track(1, height)
+    return box && roomy.matches ? inboxPose(trackProgress(box.top, box.height, height)).open : 1
+  }
+}
+
 function Objects({
   small,
   dark,
@@ -169,31 +175,18 @@ function Objects({
   const gl = useThree((state) => state.gl)
   const scene = useThree((state) => state.scene)
   const invalidate = useThree((state) => state.invalidate)
-  const { t } = useLanguage()
-  const label = t(INBOX_TH, INBOX).points[0].label
   const geometry = useMemo(() => createGeometry(small), [small])
   const { brush, texture: trail } = useMemo(() => createBrush(small), [small])
   const materials = useMemo(() => createMaterials(dark, trail), [dark, trail])
   const screen = useMemo(() => createGlyph(...SCREEN_GRID, drawScreen), [])
-  const words = useMemo(() => {
-    let width = 0
-    const glyph = createGlyph(320, 32, (pen) => {
-      pen.fillStyle = '#f00'
-      pen.font = `600 17px ${FONT}`
-      pen.fillText(label, 2, 22)
-      width = Math.ceil(pen.measureText(label).width) + 2
-    })
-    return { ...glyph, width: () => width }
-  }, [label])
   const picture = useMemo(() => createPicture(dark ? 'dark' : 'light', invalidate), [dark, invalidate])
-  const floor = useMemo(() => new Plane(new Vector3(0, 1, 0), 0), [])
   const pointer = useRef<Pointer>({ x: 0, y: 0 })
   const started = useRef(0)
 
   useEffect(() => {
     const studio = createStudio(gl, dark)
     scene.environment = studio
-    scene.environmentIntensity = dark ? 0.85 : 0.72
+    scene.environmentIntensity = dark ? 0.85 : 1
     invalidate()
     return () => studio.dispose()
   }, [gl, scene, dark, invalidate])
@@ -204,7 +197,6 @@ function Objects({
     void document.fonts.ready.then(() => {
       if (!current) return
       screen.paint()
-      words.paint()
       materials.etchedPale.print.paint()
       materials.etchedGraphite.print.paint()
       invalidate()
@@ -212,7 +204,7 @@ function Objects({
     return () => {
       current = false
     }
-  }, [screen, words, materials, invalidate])
+  }, [screen, materials, invalidate])
 
   useEffect(
     () => () => {
@@ -222,16 +214,9 @@ function Objects({
   )
   useEffect(() => () => picture.dispose(), [picture])
   useEffect(() => {
-    gl.clippingPlanes = [floor]
-  }, [gl, floor])
-
-  useEffect(() => {
-    const hero = document.querySelector<HTMLElement>('.hero-scene')
-    if (!hero) return
     const move = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
-      const box = hero.getBoundingClientRect()
-      const at = { x: (event.clientX - box.left) / box.width, y: (event.clientY - box.top) / box.height }
+      const at = { x: event.clientX / window.innerWidth, y: event.clientY / window.innerHeight }
       brush.paint(at)
       pointer.current = { x: at.x * 2 - 1, y: at.y * 2 - 1 }
       invalidate()
@@ -241,23 +226,21 @@ function Objects({
       pointer.current = { x: 0, y: 0 }
       invalidate()
     }
-    hero.addEventListener('pointermove', move, { passive: true })
-    hero.addEventListener('pointerleave', leave)
+    window.addEventListener('pointermove', move, { passive: true })
+    document.documentElement.addEventListener('pointerleave', leave)
     return () => {
-      hero.removeEventListener('pointermove', move)
-      hero.removeEventListener('pointerleave', leave)
+      window.removeEventListener('pointermove', move)
+      document.documentElement.removeEventListener('pointerleave', leave)
     }
   }, [brush, invalidate])
 
   const read = useMemo(
     () => ({
       track: createAnchor('hero-track'),
-      frame: createAnchor('hero-scene'),
       rest: createAnchor('hero-rest'),
       stage: createAnchor('hero-stage'),
-      one: createAnchor('private-one'),
-      two: createAnchor('private-two'),
       closing: createAnchor('closing'),
+      field: createAnchor('closing-field'),
     }),
     [],
   )
@@ -273,13 +256,8 @@ function Objects({
       pulse.current.ambient = true
     }
     if (!started.current) started.current = performance.now()
-    // The device ends full-bleed. Cut it at the foot of the hero so it scrolls away with its section.
-    const track = read.track(size.width, size.height)
-    floor.constant = track?.onScreen ? track.y + track.height / 2 : 1e6
-    const frame = read.frame(size.width, size.height)
-    if (!frame) return
     // The scale lives in x, so the shader needs one uniform for both height and density.
-    materials.reveal.trailFrame.value.set(frame.left, frame.top, frame.width, frame.height)
+    materials.reveal.trailFrame.value.set(0, 0, size.width, size.height)
     materials.reveal.screenSize.value.set(viewport.dpr, size.height * viewport.dpr)
   }, -1.5)
 
@@ -287,6 +265,7 @@ function Objects({
     const track = read.track(width, height)
     const rest = read.rest(width, height)
     const stage = read.stage(width, height)
+    pulse.current.shade = 1
     if (!track?.onScreen || !rest || !stage) return
     const pinned = roomy.matches
     const progress = pinned ? trackProgress(track.top, track.height, height) : phase(-track.top / height, 0, 1.4) * 0.3
@@ -295,33 +274,16 @@ function Objects({
     if (!pose.live) pulse.current.ambient = true
     const free = 1 - pose.settle
     const power = phase(performance.now() - started.current, 500, 1500)
-    // Opening the housing lets the light of the signal inside it out.
-    pulse.current.lamp = { x: pose.x, y: pose.y, z: 0, power: pose.open * power, reach: pose.scale * 80 }
+    // Past the hero the cover comes off, and the reader is inside.
+    const lift = pinned ? phase((height - track.top - track.height) / height, 0, 0.42) : 0
+    pulse.current.shade = 1 - phase(lift, 0, 0.3)
     return {
+      lift: (lift * height * 0.95) / pose.scale,
       ...pose,
       screen: pinned ? pose.screen : 0,
       yaw: pose.yaw + lean.current.x * 9 * free,
       pitch: pose.pitch + lean.current.y * 6 * free,
       power,
-    }
-  }
-
-  const facing = (anchor: 'one' | 'two') => (width: number, height: number) => {
-    const box = read[anchor](width, height)
-    if (!box?.onScreen) return
-    pulse.current.ambient = true
-    const side = anchor === 'one' ? 1 : -1
-    const travel = clamp((height - box.top) / (height + box.height))
-    const turned = phase(travel, 0.05, 0.55)
-    const scale = box.width / 112
-    return {
-      x: box.x - 11 * scale,
-      y: box.y - 5 * scale,
-      scale,
-      pitch: 12,
-      yaw: side * (62 - turned * 32),
-      roll: side * -4,
-      open: 0,
     }
   }
 
@@ -332,50 +294,48 @@ function Objects({
     const travel = phase((height - box.top) / height, 0.1, 0.9)
     const scale = box.width / 112
     const open = (1 - travel) * 0.8
-    pulse.current.lamp = { x: box.x, y: box.y, z: 0, power: open, reach: scale * 80 }
-    return { x: box.x - 11 * scale, y: box.y - 5 * scale, scale, pitch: 16, yaw: -26, roll: 5, open }
+    // The message lands: the display wakes when the signal reaches the end of its line.
+    const power = clamp(
+      (pulse.current.signal.y - pulse.current.signal.scroll - box.top - box.height * 0.1) / (box.height * 0.3),
+    )
+    return { x: box.x - 11 * scale, y: box.y - 5 * scale, scale, pitch: 16, yaw: -26, roll: 5, open, power }
   }
 
-  // One signal leaves the device as it powers on, and another as scrolling opens it.
-  const heroWave = (box: Anchor, height: number): Wave => {
-    const track = read.track(box.width, height)
-    const rest = read.rest(box.width, height)
-    return {
-      x: rest ? rest.x - box.x + box.width / 2 : 0,
-      y: rest ? rest.y - box.y + box.height / 2 : 0,
-      first: clamp((performance.now() - started.current - 900) / 1900),
-      second: track && roomy.matches ? clamp(trackProgress(track.top, track.height, height) / 0.5) : 0,
-    }
+  /** The page is far behind a whole pager, and right behind the page once the reader is inside it. */
+  const depth = (height: number) => {
+    const track = read.track(1, height)
+    const end = read.field(1, height)
+    if (!track || !end || !roomy.matches) return WALL + (end && roomy.matches ? 0 : 60)
+    const inside = phase(trackProgress(track.top, track.height, height), 0.44, 0.8)
+    const outside = phase((height - end.top) / height, 0.05, 0.75)
+    return mix(mix(height * 0.8, WALL, inside), height * 0.5, outside)
   }
-  const closingWave = (box: Anchor, height: number): Wave => {
-    const device = read.closing(box.width, height)
-    return {
-      x: device ? device.x - box.x + box.width / 2 : 0,
-      y: device ? device.y - box.y + box.height / 2 : 0,
-      first: clamp((height - box.top) / height),
-    }
-  }
+
+  const inbox = useInboxOpen()
 
   const device = { geometry, materials, glyph: screen.texture }
+  const parts = { geometry, materials, pulse }
   return (
     <>
-      <Lamp materials={materials} pulse={pulse} />
-      <SignalField
-        name="hero-scene"
-        trail={trail}
-        ink={dark ? materials.pale.color : materials.graphite.color}
-        signal={materials.signal.color}
-        wave={heroWave}
-      />
-      <SignalField name="closing-field" ink={white} signal={white} wave={closingWave} />
+      <Board geometry={geometry} materials={materials} pulse={pulse} depth={depth} />
       <Pager {...device} finish={dark ? 'graphite' : 'pale'} reveal picture={picture.read} pose={hero} />
-      <Pager {...device} finish="pale" phaseOffset={2} pose={facing('one')} />
-      <Pager {...device} finish="graphite" phaseOffset={5.6} pose={facing('two')} />
       <Pager {...device} finish={dark ? 'graphite' : 'pale'} phaseOffset={1} pose={closing} />
       <PrivateLink geometry={geometry} materials={materials} pulse={pulse} />
-      <SignalPanel geometry={geometry} materials={materials} pulse={pulse} words={words} />
+      <SignalPanel geometry={geometry} materials={materials} pulse={pulse} />
       <Cable geometry={geometry} materials={materials} pulse={pulse} />
       <Vault geometry={geometry} materials={materials} pulse={pulse} />
+      {/* The portraits Mali and Krit have in the recordings. */}
+      <Portrait {...parts} name="private-one" letter="M" color="#c2410c" side={1} />
+      <Portrait {...parts} name="private-two" letter="K" color="#1d4ed8" side={-1} />
+      <Keys {...parts} />
+      <Display {...parts} small={small} name="space-display" />
+      <Display {...parts} small={small} name="private-display" />
+      <Display {...parts} small={small} name="inbox-panel" />
+      <Display {...parts} small={small} name="inbox-display" open={inbox} />
+      <Display {...parts} small={small} name="channel-display" />
+      <Display {...parts} small={small} name="cross-display" />
+      <Display {...parts} small={small} name="theme-display" />
+      <Display {...parts} small={small} name="apps-display" />
     </>
   )
 }
@@ -385,7 +345,11 @@ export default function Stage() {
   const [retired, setRetired] = useState(false)
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
   const [small] = useState(() => window.innerWidth <= 960)
-  const pulse = useRef<Pulse>({ ambient: false, lamp: { x: 0, y: 0, z: 0, power: 0, reach: 1 } })
+  const pulse = useRef<Pulse>({
+    ambient: false,
+    shade: 1,
+    signal: { reach: 0, y: 0, scroll: 0 },
+  })
   const lean = useRef<Pointer>({ x: 0, y: 0 })
 
   // `has-scene` swaps the CSS stand-ins for the rendered objects, and back again if the context is lost.
