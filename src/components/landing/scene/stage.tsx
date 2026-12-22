@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import {
+  Color,
   DataTexture,
   LinearFilter,
   MathUtils,
@@ -22,20 +23,22 @@ import { useLanguage } from '@/hooks/use-language'
 import { useTheme } from '@/hooks/use-theme'
 import { clamp, heroPose, phase, PINNED, trackProgress } from '../choreography'
 import { createTrail } from '../trail'
-import { createAnchor, type Pulse } from './anchor'
+import { createAnchor, type Anchor, type Pulse } from './anchor'
 import { createGeometry, createMaterials, createStudio, FONT } from './kit'
 import { createGlyph, drawScreen, SCREEN_GRID } from './matrix'
+import { Lamp, SignalField, type Wave } from './light'
 import { Cable, PrivateLink, SignalPanel, Vault } from './objects'
 import Pager, { type PagerPose } from './pager'
 
 const FOV = 26
 const roomy = window.matchMedia(PINNED)
 const { damp } = MathUtils
+const white = new Color('#fff')
 
 type Pointer = { x: number; y: number }
 
 /** Keeps one world unit equal to one CSS pixel at z = 0, so an object can sit exactly on a DOM box. */
-function Rig({ pulse, onSlow }: { pulse: RefObject<Pulse>; onSlow: () => void }) {
+function Rig({ pulse, lean, onSlow }: { pulse: RefObject<Pulse>; lean: RefObject<Pointer>; onSlow: () => void }) {
   const invalidate = useThree((state) => state.invalidate)
   const gl = useThree((state) => state.gl)
   const light = useRef<DirectionalLight>(null)
@@ -71,7 +74,6 @@ function Rig({ pulse, onSlow }: { pulse: RefObject<Pulse>; onSlow: () => void })
       lens.updateProjectionMatrix()
       if (light.current) {
         const reach = Math.max(size.width, size.height) * 0.75
-        light.current.position.set(-size.width * 0.32, size.height * 0.85, distance * 0.62)
         Object.assign(light.current.shadow.camera, {
           left: -reach,
           right: reach,
@@ -83,6 +85,12 @@ function Rig({ pulse, onSlow }: { pulse: RefObject<Pulse>; onSlow: () => void })
         light.current.shadow.camera.updateProjectionMatrix()
       }
     }
+    // The key light follows the pointer, so highlights and shadows roll across the housing.
+    light.current?.position.set(
+      size.width * (-0.32 + lean.current.x * 0.34),
+      size.height * (0.85 - lean.current.y * 0.3),
+      distance * 0.62,
+    )
     const now = performance.now()
     const delta = now - last.current
     last.current = now
@@ -147,7 +155,17 @@ function createBrush(small: boolean) {
   return { brush, texture }
 }
 
-function Objects({ small, dark, pulse }: { small: boolean; dark: boolean; pulse: RefObject<Pulse> }) {
+function Objects({
+  small,
+  dark,
+  pulse,
+  lean,
+}: {
+  small: boolean
+  dark: boolean
+  pulse: RefObject<Pulse>
+  lean: RefObject<Pointer>
+}) {
   const gl = useThree((state) => state.gl)
   const scene = useThree((state) => state.scene)
   const invalidate = useThree((state) => state.invalidate)
@@ -170,7 +188,6 @@ function Objects({ small, dark, pulse }: { small: boolean; dark: boolean; pulse:
   const picture = useMemo(() => createPicture(dark ? 'dark' : 'light', invalidate), [dark, invalidate])
   const floor = useMemo(() => new Plane(new Vector3(0, 1, 0), 0), [])
   const pointer = useRef<Pointer>({ x: 0, y: 0 })
-  const lean = useRef<Pointer>({ x: 0, y: 0 })
   const started = useRef(0)
 
   useEffect(() => {
@@ -277,12 +294,15 @@ function Objects({ small, dark, pulse }: { small: boolean; dark: boolean; pulse:
     const pose = heroPose(progress, rest, stage)
     if (!pose.live) pulse.current.ambient = true
     const free = 1 - pose.settle
+    const power = phase(performance.now() - started.current, 500, 1500)
+    // Opening the housing lets the light of the signal inside it out.
+    pulse.current.lamp = { x: pose.x, y: pose.y, z: 0, power: pose.open * power, reach: pose.scale * 80 }
     return {
       ...pose,
       screen: pinned ? pose.screen : 0,
       yaw: pose.yaw + lean.current.x * 9 * free,
       pitch: pose.pitch + lean.current.y * 6 * free,
-      power: phase(performance.now() - started.current, 500, 1500),
+      power,
     }
   }
 
@@ -311,20 +331,43 @@ function Objects({ small, dark, pulse }: { small: boolean; dark: boolean; pulse:
     pulse.current.ambient = true
     const travel = phase((height - box.top) / height, 0.1, 0.9)
     const scale = box.width / 112
+    const open = (1 - travel) * 0.8
+    pulse.current.lamp = { x: box.x, y: box.y, z: 0, power: open, reach: scale * 80 }
+    return { x: box.x - 11 * scale, y: box.y - 5 * scale, scale, pitch: 16, yaw: -26, roll: 5, open }
+  }
+
+  // One signal leaves the device as it powers on, and another as scrolling opens it.
+  const heroWave = (box: Anchor, height: number): Wave => {
+    const track = read.track(box.width, height)
+    const rest = read.rest(box.width, height)
     return {
-      x: box.x - 11 * scale,
-      y: box.y - 5 * scale,
-      scale,
-      pitch: 16,
-      yaw: -26,
-      roll: 5,
-      open: (1 - travel) * 0.8,
+      x: rest ? rest.x - box.x + box.width / 2 : 0,
+      y: rest ? rest.y - box.y + box.height / 2 : 0,
+      first: clamp((performance.now() - started.current - 900) / 1900),
+      second: track && roomy.matches ? clamp(trackProgress(track.top, track.height, height) / 0.5) : 0,
+    }
+  }
+  const closingWave = (box: Anchor, height: number): Wave => {
+    const device = read.closing(box.width, height)
+    return {
+      x: device ? device.x - box.x + box.width / 2 : 0,
+      y: device ? device.y - box.y + box.height / 2 : 0,
+      first: clamp((height - box.top) / height),
     }
   }
 
   const device = { geometry, materials, glyph: screen.texture }
   return (
     <>
+      <Lamp materials={materials} pulse={pulse} />
+      <SignalField
+        name="hero-scene"
+        trail={trail}
+        ink={dark ? materials.pale.color : materials.graphite.color}
+        signal={materials.signal.color}
+        wave={heroWave}
+      />
+      <SignalField name="closing-field" ink={white} signal={white} wave={closingWave} />
       <Pager {...device} finish={dark ? 'graphite' : 'pale'} reveal picture={picture.read} pose={hero} />
       <Pager {...device} finish="pale" phaseOffset={2} pose={facing('one')} />
       <Pager {...device} finish="graphite" phaseOffset={5.6} pose={facing('two')} />
@@ -342,7 +385,8 @@ export default function Stage() {
   const [retired, setRetired] = useState(false)
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
   const [small] = useState(() => window.innerWidth <= 960)
-  const pulse = useRef<Pulse>({ ambient: false })
+  const pulse = useRef<Pulse>({ ambient: false, lamp: { x: 0, y: 0, z: 0, power: 0, reach: 1 } })
+  const lean = useRef<Pointer>({ x: 0, y: 0 })
 
   // `has-scene` swaps the CSS stand-ins for the rendered objects, and back again if the context is lost.
   useEffect(() => {
@@ -371,8 +415,8 @@ export default function Stage() {
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power', toneMapping: NeutralToneMapping }}
       onCreated={({ gl }) => setCanvas(gl.domElement)}
     >
-      <Rig pulse={pulse} onSlow={() => setRetired(true)} />
-      <Objects small={small} dark={theme === 'dark'} pulse={pulse} />
+      <Rig pulse={pulse} lean={lean} onSlow={() => setRetired(true)} />
+      <Objects small={small} dark={theme === 'dark'} pulse={pulse} lean={lean} />
     </Canvas>
   )
 }

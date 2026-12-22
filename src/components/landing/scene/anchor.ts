@@ -23,4 +23,8 @@ export function createAnchor(name: string) {
 }
 
 /** Ambient displays ask for another frame only while they are on screen. */
-export type Pulse = { ambient: boolean }
+export type Pulse = {
+  ambient: boolean
+  /** The signal's own light, in the same coordinates as an anchor. Set on every frame that needs it. */
+  lamp: { x: number; y: number; z: number; power: number; reach: number }
+}

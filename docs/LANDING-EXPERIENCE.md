@@ -74,6 +74,28 @@ always sit in a frame and stay readable. The rules:
 - Small-radius squares for pixels, keys and indicators, never circles or pills.
 - Links, fields and buttons look like Veil's own controls, not like hardware.
 
+## Light and background
+
+Light comes from something on the page, and each background says something about
+its section. Decoration stays under the canvas and the content, takes no pointer
+events and is `aria-hidden` or a pseudo-element.
+
+- **Hero and closing** — a lit wall with a printed dot field. CSS draws the dots;
+  `SignalField` in `scene/light.tsx` raises them under the pointer and as a signal
+  leaves the device. Both use a 20px pitch from the same corner: change them together.
+- **Space** — daylight through a louvre, crossing the wall as the page scrolls.
+- **Private** — each device lights its side of the wall, and an arriving signal
+  lights the device it reaches.
+- **Inbox** — the panel lights the room, which dims as the signals go quiet.
+- **Channels** — rack rails. **Cross-Space** — two grounds that never meet.
+- **Themes** — the chosen finish throws its colour on the wall.
+- **Encryption** — the layers around the core carry on into the wall.
+- Apps and FAQ stay plain on purpose.
+
+The key light follows the pointer in the hero. `Lamp` is one shared point light
+that the object on screen sets through `pulse.lamp`; keep it at one, because the
+number of lights is compiled into every material.
+
 ## Motion
 
 Framer Motion drives all DOM motion with the values in `src/lib/landing-motion.ts`:
@@ -97,7 +119,8 @@ Anything sticky that must cover it needs its own `z-index: 2`.
   elements marked `data-object`, read by `scene/anchor.ts`.
 - `scene/kit.ts` builds all geometry, materials and the studio lighting in code.
   `scene/pager.tsx` is the device, `scene/objects.tsx` the Inbox panel, the
-  private link, the cable and the vault, `scene/matrix.ts` the dot-matrix shader.
+  private link, the cable and the vault, `scene/matrix.ts` the dot-matrix shader,
+  `scene/light.tsx` the lamp and the dot field.
 - The hero display shows the same `<video>` as the DOM stage. Once the device is
   face-on the DOM version takes over, so the text is sharp and controls work.
 - The pointer opens perforations in the hero shell. `trail.ts` records the stroke.

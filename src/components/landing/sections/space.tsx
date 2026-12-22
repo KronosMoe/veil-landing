@@ -59,11 +59,14 @@ export default function SpaceSection() {
     if (active !== next) setActive(next)
   })
   const apart = useTransform(arriving, (value) => (reduce ? 0 : 1 - phase(value, 0.5, 1)))
+  // Daylight through a louvre. It crosses the wall as the page moves.
+  const x = useTransform(arriving, (value) => (reduce ? 0 : `${(value - 0.5) * 16}%`))
   const rotateX = useTransform(apart, [0, 1], [0, 54])
   const rotateZ = useTransform(apart, [0, 1], [0, -40])
   const scale = useTransform(apart, (value) => mix(1, 0.66, value))
   return (
     <section className="chapter space" id="space">
+      <motion.span className="louvre" style={{ x }} aria-hidden="true" />
       <Head title={space.title} body={space.body} />
       <div className="space-story" ref={story}>
         <div className="deck-pin">

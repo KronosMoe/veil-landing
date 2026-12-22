@@ -106,7 +106,7 @@ export default function VeilLanding() {
             ))}
           </div>
         </section>
-        <section className="closing" id="begin">
+        <section className="closing" id="begin" data-object="closing-field">
           <div className="closing-copy">
             <Title lines={[t('สร้างพื้นที่ทำงานของคุณ', 'Start your Space')]} />
             <div className="closing-actions">

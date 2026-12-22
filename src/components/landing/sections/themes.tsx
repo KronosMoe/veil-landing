@@ -21,6 +21,14 @@ export default function ThemeSection() {
   const color = themes.themes.find(([name]) => name === finish)?.[1]
   return (
     <section className="chapter themes" id="make-it-yours">
+      {/* The chosen finish throws its colour on the wall behind the window. */}
+      <motion.span
+        className="wash"
+        aria-hidden="true"
+        initial={false}
+        animate={{ backgroundColor: color ?? 'rgba(128, 128, 128, 0)' }}
+        transition={{ duration: timing.layout, ease: timing.ease }}
+      />
       <Head title={themes.title} body={themes.body} />
       <div className="finishes">
         <motion.div

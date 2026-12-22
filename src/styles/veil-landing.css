@@ -15,6 +15,11 @@
   --glass: #1b1b1b;
   --key-edge: rgb(13 13 13 / 0.22);
   --key-light: rgb(255 255 255 / 0.9);
+  /* Light on the page itself: a lit wall, its falloff, and square dots printed on it. */
+  --lit: transparent;
+  --shade: rgb(13 13 13 / 0.08);
+  --dot: rgb(13 13 13 / 0.13);
+  --dots: conic-gradient(at 2px 2px, transparent 75%, var(--dot) 0);
 }
 :root.dark .home {
   --stage: var(--color-gray-950);
@@ -23,6 +28,9 @@
   --glass: var(--color-gray-950);
   --key-edge: rgb(0 0 0 / 0.6);
   --key-light: rgb(255 255 255 / 0.1);
+  --lit: rgb(255 255 255 / 0.07);
+  --shade: rgb(0 0 0 / 0.3);
+  --dot: rgb(255 255 255 / 0.12);
 }
 
 /* One fixed canvas renders every object, above section surfaces and below their content. */
@@ -156,7 +164,15 @@
 }
 
 .chapter {
+  position: relative;
   padding: var(--pad) var(--gutter);
+}
+/* Decoration sits on the section surface, under the canvas and the content. */
+.chapter > :is(.louvre, .wash),
+.spill {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
 }
 .chapter > *,
 .inbox-scene > *,
@@ -168,6 +184,19 @@
 }
 
 /* Space: an exploded stack of tools that closes into one window */
+.space {
+  overflow: clip;
+}
+.louvre {
+  inset: 0 -12% auto;
+  height: 150svh;
+  background: repeating-linear-gradient(106deg, transparent 0 3.4vw, var(--slat) 4vw 7.4vw, transparent 8vw);
+  mask-image: radial-gradient(ellipse 52% 50% at 64% 44%, #000, transparent);
+  --slat: rgb(13 13 13 / 0.055);
+}
+.dark .louvre {
+  --slat: rgb(255 255 255 / 0.045);
+}
 .space .head h2 {
   grid-column: 1 / -1;
   font-size: clamp(3.25rem, 12.4vw, 14rem);
@@ -275,6 +304,21 @@
 .dark .private {
   background: var(--color-gray-900);
 }
+/* Each device lights its own side of the wall. */
+.private::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --level: 64%;
+  --pool: rgb(255 255 255 / 0.95);
+  background:
+    radial-gradient(ellipse 34% 40% at 8% var(--level), var(--pool), transparent),
+    radial-gradient(ellipse 34% 40% at 92% var(--level), var(--pool), transparent),
+    linear-gradient(transparent, var(--shade));
+}
+.dark .private::before {
+  --pool: rgb(255 255 255 / 0.09);
+}
 .private .head {
   justify-items: center;
   text-align: center;
@@ -330,6 +374,10 @@
 }
 
 /* Inbox: the pager panel */
+.spill {
+  inset: 0;
+  background: radial-gradient(ellipse 74% 52% at 50% 62%, rgb(255 255 255 / 0.17), transparent);
+}
 .inbox {
   position: relative;
   color: var(--color-gray-50);
@@ -399,7 +447,20 @@
   font-size: 0.9375rem;
 }
 
-/* Channels: modules, sockets and one bay */
+/* Channels: modules, sockets and one bay, between two rack rails */
+.channels::before,
+.channels::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--gutter) / 2 - 7px);
+  width: 14px;
+  background: repeating-linear-gradient(var(--recess) 0 10px, transparent 0 40px);
+}
+.channels::after {
+  right: calc(var(--gutter) / 2 - 7px);
+  left: auto;
+}
 .rack {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -483,6 +544,20 @@
 .dark .cross-space {
   background: var(--color-gray-900);
 }
+/* Two Spaces, each with its own ground. They thin out before they meet. */
+.cross-space::before,
+.cross-space::after {
+  content: '';
+  position: absolute;
+  inset: 0 58% 0 0;
+  background: var(--dots) 0 0 / 20px 20px;
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+.cross-space::after {
+  inset: 0 0 0 58%;
+  background: repeating-linear-gradient(135deg, var(--dot) 0 1px, transparent 0 14px);
+  mask-image: linear-gradient(-90deg, #000, transparent);
+}
 .bridge {
   display: grid;
   grid-template-columns: clamp(190px, 20vw, 320px) minmax(0, 1fr) clamp(190px, 20vw, 320px);
@@ -550,6 +625,11 @@
 }
 
 /* Themes: finish samples */
+.wash {
+  inset: 0;
+  opacity: 0.22;
+  mask-image: radial-gradient(ellipse 60% 62% at 36% 62%, #000, transparent);
+}
 .finishes {
   display: grid;
   grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
@@ -678,6 +758,27 @@
 .dark .privacy-band {
   background: var(--color-gray-800);
 }
+/* The layers around the core carry on into the wall, fainter each time. */
+/* Under the canvas, unlike the rest of the band, so the rings stay behind the core. */
+.privacy-band > .vault {
+  z-index: 0;
+}
+.vault::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(14rem, 30vw, 32rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--dot);
+  border-radius: 2rem;
+  outline: 1px solid var(--dot);
+  outline-offset: 2.5rem;
+  background: radial-gradient(rgb(255 255 255 / 0.55), transparent 70%);
+  transform: translate(-50%, -50%);
+}
+.dark .vault::before {
+  background: radial-gradient(rgb(255 255 255 / 0.08), transparent 70%);
+}
 .vault {
   grid-row: 1 / 3;
   display: grid;
@@ -788,6 +889,7 @@
 
 /* Closing: the device again, on the signal colour */
 .closing {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
@@ -797,6 +899,16 @@
   overflow: clip;
   background: var(--action);
   color: white;
+}
+/* The hero's wall again, in the signal colour. */
+.closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --dot: rgb(255 255 255 / 0.26);
+  background:
+    radial-gradient(ellipse 60% 80% at 78% 50%, rgb(255 255 255 / 0.12), transparent 55%, rgb(0 0 0 / 0.16)),
+    var(--dots) 0 0 / 20px 20px;
 }
 .closing h2 {
   font-size: clamp(3rem, 8.4vw, 10rem);
@@ -832,6 +944,11 @@
 @media (min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .inbox {
     height: 320svh;
+  }
+  .spill {
+    position: sticky;
+    inset: 0 auto auto;
+    height: 100svh;
   }
   .inbox-scene {
     --tall: calc(100svh - 76px - 16vw);
@@ -881,6 +998,10 @@
 
 /* Tablet: previews take the full measure and the objects move above them. */
 @media (max-width: 960px) {
+  .channels::before,
+  .channels::after {
+    display: none;
+  }
   .head h2,
   .head p,
   .space .head p {
@@ -913,6 +1034,9 @@
   }
   .pair {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .private::before {
+    --level: 36%;
   }
   .pair-window {
     grid-row: 2;
@@ -1031,6 +1155,17 @@
   }
 }
 @media (forced-colors: active) {
+  .hero::before,
+  .channels::before,
+  .channels::after,
+  .cross-space::before,
+  .cross-space::after,
+  .private::before,
+  .vault::before,
+  .closing::before,
+  .louvre,
+  .spill,
+  .wash,
   .pair-device,
   .pair-link,
   .closing-device,

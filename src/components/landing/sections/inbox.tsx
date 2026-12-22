@@ -16,9 +16,12 @@ export default function InboxSection() {
   const pinned = useMedia(PINNED)
   const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] })
   const open = useTransform(scrollYProgress, (value) => (pinned ? inboxPose(value).open : 1))
+  // The panel is the light in this room, so the room dims as the signals thin out.
+  const spill = useTransform(scrollYProgress, (value) => (pinned ? 1 - inboxPose(value).quiet * 0.75 : 0.5))
   const clipPath = useTransform(open, (value) => `inset(0 0 ${(1 - value) * 100}% 0 round 12px)`)
   return (
     <section className="inbox" id="inbox" ref={track} data-object="inbox-track">
+      <motion.span className="spill" style={{ opacity: spill }} aria-hidden="true" />
       <motion.div className="inbox-scene" style={{ '--open': open } as React.CSSProperties}>
         <Head title={inbox.title} body={inbox.body} />
         <div className="inbox-panel" data-object="inbox-panel" aria-hidden="true">

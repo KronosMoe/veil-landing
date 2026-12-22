@@ -2,6 +2,16 @@
 .hero {
   position: relative;
 }
+/* The wall behind the device: a pool of light on a printed dot field. The canvas raises the same dots. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 78% at 41% 50%, var(--lit), transparent 55%, var(--shade)),
+    var(--dots) 0 0 / 20px 20px;
+  mask-image: linear-gradient(#000 78%, transparent);
+}
 .hero-scene {
   position: relative;
   /* Sticky makes this a stacking context, so it has to clear the canvas as a whole. */
@@ -206,6 +216,23 @@
   .hero {
     height: 300svh;
     margin-top: -76px;
+  }
+  /* The wall and the scene share one cell, so both stay pinned for exactly as long as the track. */
+  :is(.hero, .inbox) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero::before,
+  .hero-scene,
+  .inbox-scene,
+  .spill {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .hero::before {
+    position: sticky;
+    inset: 0 auto auto;
+    height: 100svh;
   }
   .hero-scene {
     position: sticky;

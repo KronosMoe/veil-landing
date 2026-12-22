@@ -70,6 +70,18 @@ export function PrivateLink({ geometry, materials, pulse }: ObjectProps) {
     pulse.current.ambient = true
     material.uniforms.grid.value.set(Math.round(line.width / 12), 2)
     material.uniforms.time.value = clock.elapsedTime
+    // Each signal lights the device it reaches. The shader's two directions arrive half a cycle apart.
+    // The lamp stays clear of the housing, or the display glass mirrors it as a red speck.
+    const beat = clock.elapsedTime * 0.44
+    const arrival = Math.round(beat)
+    pulse.current.lamp = {
+      x: line.x + (arrival % 2 ? -0.39 : 0.39) * line.width,
+      y: line.y,
+      z: 18,
+      // The pale housing on the left throws back far more light than the graphite one.
+      power: (arrival % 2 ? 0.4 : 1.1) * (1 - phase(Math.abs(beat - arrival), 0, 0.3)),
+      reach: line.width * 0.44,
+    }
     // Behind the devices, so the signal leaves one housing and enters the other.
     mesh.current.position.set(line.x, -line.y, -48)
     mesh.current.scale.set(line.width, 24, 1)
@@ -186,7 +198,7 @@ export function Cable({ materials, pulse }: ObjectProps) {
 }
 
 /** Smoked layers close around a core while one signal passes through them, visible only inside. */
-export function Vault({ geometry, materials }: ObjectProps) {
+export function Vault({ geometry, materials, pulse }: ObjectProps) {
   const root = useRef<Group>(null)
   const layers = useRef<Group>(null)
   const anchor = useMemo(() => createAnchor('vault'), [])
@@ -212,7 +224,9 @@ export function Vault({ geometry, materials }: ObjectProps) {
     const travel = clamp((size.height - box.top) / (size.height + box.height))
     const open = 1 - phase(travel, 0.12, 0.6)
     root.current.position.set(box.x, -box.y, 0)
-    root.current.scale.setScalar(Math.min(box.width / 118, box.height / 96))
+    const scale = Math.min(box.width / 118, box.height / 96)
+    root.current.scale.setScalar(scale)
+    pulse.current.lamp = { x: box.x, y: box.y + 19 * scale, z: 6 * scale, power: 0.8, reach: scale * 26 }
     root.current.rotation.set(0.32, -0.72 - open * 0.16, 0.02)
     layers.current.children.forEach((plate, i) => {
       plate.position.z = [-1.5, -1, 1, 1.5][i] * (9 + open * 17)
