@@ -17,9 +17,6 @@ export default function EditorialShell({ children, className = '' }: { children:
   }, [pathname, hash])
   return (
     <div className={`editorial-site ${className}`} id="top">
-      <a href="#main-content" className="skip-content">
-        {t('ข้ามไปยังเนื้อหา', 'Skip to content')}
-      </a>
       <SiteHeader />
       {children}
       <footer className="editorial-footer">
