@@ -17,9 +17,7 @@ const ORIGIN = 'https://veil.in.th'
 export default function Seo({ title, description, path, noIndex = false }: Props) {
   const { language } = useLanguage()
   const imageAlt =
-    language === 'th'
-      ? 'Space ใน Veil ที่มีแชนเนลแชท ประชุม ไวท์บอร์ด และงาน'
-      : 'A Veil Space with channels for chat, meetings, whiteboards and tasks.'
+    language === 'th' ? 'Veil คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน' : 'Veil. Keep the work with the conversation.'
   const url = ORIGIN + path
 
   return (
