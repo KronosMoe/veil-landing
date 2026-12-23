@@ -1,7 +1,7 @@
 # Graph Report - veil-landing  (2026-12-23)
 
 ## Corpus Check
-- 111 files · ~177,441 words
+- 111 files · ~178,045 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: .woff2 5, (none) 2, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `900e7882`
+- Built from commit: `f0e1da93`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -75,12 +75,12 @@
   src/components/ui/dropdown-menu.tsx → src/lib/utils.ts
 - `DropdownMenuSeparator` --calls--> `cn()`  [EXTRACTED]
   src/components/ui/dropdown-menu.tsx → src/lib/utils.ts
-- `EditorialShell()` --calls--> `SiteHeader()`  [EXTRACTED]
-  src/components/layout/editorial-shell.tsx → src/components/layout/site-header.tsx
-- `SiteHeader()` --calls--> `ArrowUpRight`  [EXTRACTED]
-  src/components/layout/site-header.tsx → src/assets/icons/veil/line.ts
-- `SiteHeader()` --calls--> `ChevronDown`  [EXTRACTED]
-  src/components/layout/site-header.tsx → src/assets/icons/veil/line.ts
+- `plans` --calls--> `formatPrice`  [EXTRACTED]
+  src/content/legal-th.ts → src/content/pricing.ts
+- `PrivacyPolicy()` --calls--> `LegalLayout()`  [EXTRACTED]
+  src/pages/PrivacyPolicy.tsx → src/components/legal/legal-layout.tsx
+- `PrivacyPolicy()` --calls--> `useLanguage()`  [EXTRACTED]
+  src/pages/PrivacyPolicy.tsx → src/hooks/use-language.ts
 
 ## Import Cycles
 - None detected.
@@ -246,15 +246,15 @@ Nodes (3): Collapse(), disclosureMotion(), useReducedMotion()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `veil-landing.tsx` to `useLanguage`, `channels.tsx`, `dependencies`, `stage.tsx`, `index.ts`, `hero.tsx`, `toolbar.variants.ts`, `Pricing.tsx`, `cn`, `dropdown-menu.tsx`, `site-header.tsx`, `textarea.tsx`, `animated-controls.tsx`, `typography.tsx`, `Contact.tsx`, `App.tsx`, `package.json`, `input.tsx`, `collapse.tsx`?**
-  _High betweenness centrality (0.244) - this node is a cross-community bridge._
+  _High betweenness centrality (0.222) - this node is a cross-community bridge._
 - **Should `solid.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.008097165991902834 - nodes in this community are weakly interconnected._
-- **Why does `createTrail()` connect `createTrail` to `stage.tsx`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `framer-motion` connect `veil-landing.tsx` to `useLanguage`, `motion.ts`, `collapse.tsx`, `dependencies`, `hero.tsx`, `Pricing.tsx`, `dropdown-menu.tsx`, `site-header.tsx`, `animated-controls.tsx`, `Contact.tsx`, `App.tsx`, `package.json`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `line.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.009009009009009009 - nodes in this community are weakly interconnected._
 - **Why does `createIcon()` connect `index.ts` to `solid.ts`, `line.ts`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `channels.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.058823529411764705 - nodes in this community are weakly interconnected._
 - **Should `veil-landing.tsx` be split into smaller, more focused modules?**
