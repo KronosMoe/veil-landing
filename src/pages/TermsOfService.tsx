@@ -85,6 +85,8 @@ We run Veil carefully, but it is a small project, not a company, and we do not p
 
 You can delete your account whenever you like, from within the app. Deletion is scheduled fourteen days after your request. Signing back in during that window cancels it. Shared messages, recipients’ copies and certain historical records can remain after your account closes. See [retention and deletion](/privacy-policy#section-7).
 
+A paid plan ends when the account it belongs to is finally deleted, or when the Space it belongs to is deleted, and Veil stops billing it. Deleting an account or a Space does not refund the time left on a plan, except under the refund rules in [section 14](#section-14).
+
 We may suspend or close an account that breaks these terms, or where keeping it open would put other people or the service at risk. Where it is possible and sensible, we will tell you why.
 
 ### 10. No warranty, and limits on what we owe you
@@ -111,15 +113,19 @@ Email ${email} or use the [contact form](/contact). You can also find Veil on ${
 
 ### 14. Payment, cancellation and refunds
 
-**Payment and access.** Stripe processes payments over an encrypted connection, and card details go directly to Stripe. The app shows the amount, billing interval and renewal date before you confirm your purchase. This is a digital service. Access begins for your account or Space once payment is confirmed.
+**Payment and access.** Stripe processes payments over an encrypted connection, and card details go directly to Stripe. The app shows the amount, billing interval and renewal date before you confirm your purchase. This is a digital service. Access begins for your account or Space once payment is confirmed. Prices are the final amounts in Thai baht. Veil is not yet registered for VAT, so no VAT is added and Veil does not issue tax invoices. You receive a receipt for each payment.
 
 **Automatic renewal.** Paid plans renew monthly or yearly until you turn renewal off. Check the app for the renewal date and price that apply to your plan.
 
 **How to cancel.** For a personal plan, open **Settings → Subscriptions**. For a Space plan, the Space owner can open **Space Settings → Subscriptions**. Cancel before the next billing period to stop the next charge. Paid access continues until the current period ends, then the account or Space returns to its free plan and the applicable limits and retention rules take effect. If you cannot access the app, email ${email}.
 
-**Refunds.** Veil refunds verified duplicate or erroneous charges and payments that must be refunded by law. Ordinary cancellation does not qualify for a prorated refund for unused time. Email ${email} with your account email, plan and receipt reference if available. Avoid sending full card numbers, security codes or passwords. Approved refunds go through Stripe to the original payment method unless the law requires otherwise. The time for the credit to appear depends on your payment provider.
+**Refunds.** You can have a payment refunded in full if you ask within seven days of the charge. This applies to a first payment, a monthly renewal and a yearly renewal alike. Each person has one such refund: it counts personal and Space plans together, and signing up again with the same email does not bring it back. To ask, open **Settings → Subscriptions** and choose **Request refund** beside the plan. Space plans you own are listed there too. The button appears only while the charge is inside the seven days and your refund is still available. The plan ends as soon as the refund is issued, and the account or Space returns to its free plan and the applicable limits and retention rules take effect. Veil refunds through Stripe to the original payment method, and the time for the credit to appear depends on your payment provider.
 
-**Thai consumer rights.** If the right to cancel under section 33 of Thailand’s Direct Sales and Direct Marketing Act B.E. 2545 (2002) applies, you may send written notice by email within seven days after receiving the service. Veil will issue a full refund within fifteen days after receiving the notice, as required by section 36. Other rights and remedies available under Thai law still apply.
+Duplicate or erroneous charges and refunds the law requires are handled separately. They do not use up your one refund, and the seven-day limit does not apply to them. Email ${email} with your account email, plan and receipt reference if available. Avoid sending full card numbers, security codes or passwords.
+
+Ordinary cancellation outside the seven days does not qualify for a prorated refund for unused time. If a payment is reversed through your bank or card issuer and Veil loses the dispute, the plan that payment covered ends.
+
+**Thai consumer rights.** If the right to cancel under section 33 of Thailand’s Direct Sales and Direct Marketing Act B.E. 2545 (2002) applies, you may send written notice by email within seven days after receiving the service. Veil will issue a full refund within fifteen days after receiving the notice, as required by section 36. This refund does not use up your one refund above. Other rights and remedies available under Thai law still apply.
 `
 
 export default function TermsOfService() {
@@ -129,7 +135,7 @@ export default function TermsOfService() {
       title={t('ข้อกำหนดการให้บริการ', 'Terms of Service')}
       description={ROUTE_META[TERM_OF_SERVICE_PATH][language].description}
       path={TERM_OF_SERVICE_PATH}
-      lastUpdated="2026-12-13"
+      lastUpdated="2026-12-23"
       content={t(TERMS_TH, content)}
       summary={
         <>
@@ -141,8 +147,8 @@ export default function TermsOfService() {
           </p>
           <p>
             {t(
-              'แพ็กเกจส่วนตัวและแพ็กเกจ Space แยกกัน แพ็กเกจแบบชำระเงินต่ออายุอัตโนมัติจนกว่าจะยกเลิก',
-              'Personal and Space plans are separate. Paid plans renew until you cancel.',
+              'แพ็กเกจส่วนตัวและแพ็กเกจ Space แยกกัน แพ็กเกจแบบชำระเงินต่ออายุอัตโนมัติจนกว่าจะยกเลิก ขอคืนเงินเต็มจำนวนได้ภายใน 7 วัน คนละหนึ่งครั้ง',
+              'Personal and Space plans are separate. Paid plans renew until you cancel. You can ask for a full refund within 7 days, once per person.',
             )}
           </p>
           <p>

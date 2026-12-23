@@ -27,13 +27,15 @@ For privacy questions or a rights request, email [support@veil.in.th](mailto:sup
 
 **Your work and conversations.** We handle the messages, replies, reactions, poll responses, uploads, saved Files, drawings, announcements, questions, tasks, assignments, event details and meeting interactions you create. Other people may also mention you, invite you, assign work to you or include information about you in a post or report.
 
-**Delivery and activity.** We use Space and channel memberships, roles, invitations, recipient and device identifiers, timestamps, read state, mentions, task deadlines and notification preferences to determine who can receive an item and where it belongs in Inbox. For calls and meetings we process participant identifiers, connection and timing information, and the audio, video or screen content you choose to transmit. If you enable push notifications, we store the subscription or device token needed to deliver them.
+**Delivery and activity.** We use Space and channel memberships, roles, invitations, recipient and device identifiers, timestamps, read state, mentions, task deadlines and notification preferences to determine who can receive an item and where it belongs in Inbox. For calls and meetings we process participant identifiers, connection and timing information, and the audio, video or screen content you choose to transmit. If you enable push notifications, we store the subscription or device token needed to deliver them. If you turn on **Email me what needs my attention**, we email you when something in your Inbox stays unread for 15 minutes while you are away. The email says who and where, never the message, and carries an unsubscribe link.
 
 **Space administration and support.** We keep records of permissions, moderation reports and submitted evidence, decisions and administrative actions. Space insights use membership and posting activity to show counts and trends. If you contact support, we receive the contact details and correspondence you provide.
 
-**Plans and billing.** If you subscribe to Veil Plus, Space Team or Space Business, Veil uses your account or Space, plan, billing interval, subscription status and payment or refund records to activate features, bill you, issue receipts and handle cancellation or refund requests. Veil stores Stripe customer, subscription and invoice references and the billing name, email, address and tax ID you provide for receipts. Stripe receives card details directly through its payment system. Veil does not receive or store full card numbers or card security codes. See the [payment, cancellation and refund terms](/terms-of-service#section-14).
+**Plans and billing.** If you subscribe to Veil Plus, Space Team or Space Business, Veil uses your account or Space, plan, billing interval, subscription status and payment or refund records to activate features, bill you, issue receipts and handle cancellation or refund requests. Veil stores Stripe customer, subscription and invoice references and the billing name, email, address and tax ID you provide for receipts. Veil also keeps a record of each refund: the amount, the date, the charge it refers to and a one-way hash of your email address. The hash lets Veil keep the one-refund rule if you delete your account and sign up again. Stripe receives card details directly through its payment system. Veil does not receive or store full card numbers or card security codes. See the [payment, cancellation and refund terms](/terms-of-service#section-14).
 
 **Connected services.** When an authorised member connects an app, we process the provider and Space identifiers, connection credentials and permissions, configured channel routes and delivery or action records. Depending on the feature, this may include a resource link and its preview, task details being synchronised, or an incoming webhook payload.
+
+**AI apps.** If you connect an AI app to Veil's MCP server, it can read or change your personal tasks and the tasks assigned to you, only with the permissions you approve. Veil keeps a short record of each request: which app, the action, the result and the time. You can see it and revoke access at any time in **Settings → AI & MCP**. What the app reads is available to that app, and its provider's policy applies.
 
 Without information required by law or for the service agreement, we may be unable to create an account, verify your identity, activate a paid plan or issue the relevant billing documents.
 
@@ -42,8 +44,8 @@ Without information required by law or for the service agreement, we may be unab
 The PDPA requires a lawful basis for each purpose. Ours are:
 
 - **Performance of a contract (s.24(3))** — creating and maintaining your account, delivering your messages, operating Spaces and channels, carrying calls, providing connected features you request, and handling subscriptions, cancellations, refunds and support.
-- **Legitimate interests (s.24(5))** — keeping the service secure and available, retaining authentication records to detect unauthorised access, investigating reports, maintaining audit records, and diagnosing faults. We have weighed these against your rights and freedoms.
-- **Consent (s.19)** — push notifications, and any optional profile information you choose to provide. You may withdraw consent at any time under section 19 paragraph five, and withdrawal is as easy as giving it. Withdrawal does not affect processing carried out before it.
+- **Legitimate interests (s.24(5))** — keeping the service secure and available, keeping the one-refund rule from being sidestepped, retaining authentication records to detect unauthorised access, investigating reports, maintaining audit records, and diagnosing faults. We have weighed these against your rights and freedoms.
+- **Consent (s.19)** — push notifications, the attention email, connecting an AI app, and any optional profile information you choose to provide. You may withdraw consent at any time under section 19 paragraph five, and withdrawal is as easy as giving it. Withdrawal does not affect processing carried out before it.
 - **Legal obligation (s.24(6))** — where Thai law requires us to retain or disclose data.
 
 Inbox personalisation helps organise your activity. We do not use your personal data for advertising or for automated decisions that produce legal effects.
@@ -66,8 +68,9 @@ Authorised devices hold the keys needed to open encrypted history. If you set up
 
 - **People you share with.** Conversation participants and members with channel access can receive what you share. In a cross-Space channel, this includes authorised members of the partner Space. People who share a Space with you can find you in People.
 - **Space administrators and moderators.** Their permissions determine which membership details, reports, audit events and Space insights they can view. A report can include content the reporter chooses to disclose.
-- **Service providers.** Email providers deliver verification and account messages. Browser or operating system push providers handle notifications if you enable them. Media services route calls, and object storage holds uploaded files. When you open the GIF picker, your device connects to KLIPY to load results. KLIPY receives your IP address and any search terms you enter.
+- **Service providers.** Email providers deliver verification, account, billing and attention messages. Browser or operating system push providers handle notifications if you enable them. Media services route calls, and object storage holds uploaded files. When you open the GIF picker, your device connects to KLIPY to load results. KLIPY receives your IP address and any search terms you enter.
 - **Payment providers.** Stripe Payments (Thailand) Limited and parties involved in payment processing handle billing, receipts, refunds, fraud prevention and legal obligations. See [Stripe’s Privacy Policy](https://stripe.com/privacy).
+- **AI apps.** An AI app you connect receives the personal tasks its permissions allow. The app's provider handles that information under its own policy.
 - **Apps and webhook destinations.** An enabled integration exchanges the information needed for the requested preview, action, event delivery or task sync. The external provider handles the information it receives under its own policy. Check the destination and permissions before connecting an app or sending content.
 - **Authorities.** We may disclose information in response to a lawful order or other legal obligation.
 
@@ -85,7 +88,7 @@ You can disable push notifications, adjust quiet hours, hide optional profile de
 
 Account details and preferences are used while your account is active. Shared content generally remains available until it is deleted or its retention setting expires. A Space chat channel can expire messages after one day, seven days, one month, six months or one year. A saved attachment can remain in Files after its original message expires. Removing a post cannot erase a recipient’s download or a copy already sent to another service. Meeting interactions such as chat and polls are cleared when the meeting ends unless the room is set to keep its history.
 
-We use session and security records to authenticate devices, investigate abuse and meet legal obligations. The Space audit history available to administrators depends on the plan. Its viewing window is 30 days on Space Free, 180 days on Space Team and 365 days on Space Business. Space attachments may be subject to the retention period of the plan or the settings of the Space. We retain transaction records after cancellation or account closure as needed for accounting or tax duties, refunds, disputes and legal claims.
+We use session and security records to authenticate devices, investigate abuse and meet legal obligations. Session records (the sign-in IP address and a description of the device) and sign-in challenges are deleted 90 days after they expire. The Space audit history available to administrators depends on the plan. Its viewing window is 30 days on Space Free, 180 days on Space Team and 365 days on Space Business. Space attachments may be subject to the retention period of the plan or the settings of the Space. We retain transaction records after cancellation or account closure as needed for accounting or tax duties, refunds, disputes and legal claims. Refund records, including the one-way email hash, are kept on the same terms.
 
 You can request account deletion in the app. Signing back in during the **14-day grace period** cancels the request. When deletion is finalised, Veil removes the active account, sessions, preferences, push subscriptions and Space memberships. Shared records may remain. A deleted-account record retains your account identifier, username, creation and deletion dates, and any legacy account key material held for that account. Other participants can see “Deleted account” on historical records.
 
@@ -131,7 +134,7 @@ export default function PrivacyPolicy() {
       title={t('ประกาศความเป็นส่วนตัว', 'Privacy Notice')}
       description={ROUTE_META[PRIVACY_POLICY_PATH][language].description}
       path={PRIVACY_POLICY_PATH}
-      lastUpdated="2026-12-13"
+      lastUpdated="2026-12-23"
       content={t(PRIVACY_TH, content)}
       summary={
         <>
