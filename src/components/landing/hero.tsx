@@ -191,6 +191,9 @@ export default function Hero() {
             </a>
           </motion.div>
         </motion.div>
+        <motion.div className="scroll-cue" aria-hidden="true" style={{ opacity: copy, visibility }}>
+          <ArrowDown strokeWidth={1.5} />
+        </motion.div>
         <div className="hero-rest" data-object="hero-rest" aria-hidden="true">
           <img src={`/device/${theme === 'dark' ? 'graphite' : 'pale'}.webp`} alt="" width={1200} height={900} />
         </div>

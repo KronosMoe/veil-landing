@@ -29,7 +29,9 @@ display wakes when the signal arrives.
 
 1. **Hero** — the headline frames a communication device. Scrolling opens it into
    layers, one of them the app's window, then its display becomes the app: three
-   people finding a checkout fault.
+   people finding a checkout fault. While it is pinned, an arrow at the lower left fades
+   in after a second, moves up and down three times to say that the page scrolls,
+   then rests.
 2. **Space** (`#space`) — Chat, Whiteboard and Meeting float apart and close into
    one canvas. On desktop the steps bring each tab to the front; on narrow screens
    each step carries its own clip.

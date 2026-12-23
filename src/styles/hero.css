@@ -52,6 +52,10 @@
   color: var(--ink);
   font-size: 0.9375rem;
 }
+/* The scroll cue belongs to the pinned hero. Elsewhere the page visibly continues below. */
+.scroll-cue {
+  display: none;
+}
 .hero-rest {
   position: relative;
   width: min(86%, 34rem);
@@ -201,6 +205,17 @@
   }
 }
 
+@keyframes cue-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cue-bob {
+  50% {
+    translate: 0 12px;
+  }
+}
+
 /* Keep in step with PINNED in choreography.ts. */
 @media (min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .hero {
@@ -208,6 +223,7 @@
     margin-top: -76px;
   }
   .hero-scene {
+    --cue-size: clamp(40px, 3.2vw, 64px);
     position: sticky;
     top: 0;
     display: block;
@@ -223,19 +239,41 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    font-size: min(8.05vw, 17svh);
+    /* The rem cap is where --gutter stops the content growing; past it a line would wrap. */
+    font-size: min(8.05vw, 17svh, 9.7rem);
     pointer-events: none;
   }
   .hero h1 > span:last-child {
     align-self: flex-end;
+    /* Leaves the lower left to the scroll cue, however long the line gets. */
+    max-width: calc(100% - var(--cue-size) - 24px);
   }
   :lang(th) .hero h1 {
-    font-size: min(6.3vw, 12.5svh);
+    font-size: min(6.3vw, 12.5svh, 7.6rem);
   }
   .hero-copy {
     top: calc(76px + 5svh);
     right: var(--gutter);
     width: min(24.5vw, 25rem);
+  }
+  .scroll-cue {
+    display: block;
+    left: var(--gutter);
+    bottom: 6svh;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .scroll-cue svg {
+    width: var(--cue-size);
+    height: auto;
+    opacity: 0.65;
+    animation:
+      cue-in 0.8s var(--ease-enter) 1s backwards,
+      cue-bob 1.6s ease-in-out 1s 3;
+  }
+  /* The cue is the one down arrow while it shows. */
+  .actions .text-link svg {
+    display: none;
   }
   .hero-rest {
     top: calc(38px + 49svh);
