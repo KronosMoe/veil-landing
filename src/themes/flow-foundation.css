@@ -1,0 +1,125 @@
+/* Synced from Veil's global.css and themes/veil-flow.css by scripts/sync-veil-ui.mjs. */
+
+:root {
+  --flow-space-1: 0.25rem;
+  --flow-space-2: 0.5rem;
+  --flow-space-3: 0.75rem;
+  --flow-space-4: 1rem;
+  --flow-space-6: 1.5rem;
+  --flow-space-8: 2rem;
+  --flow-space-12: 3rem;
+  --flow-space-16: 4rem;
+  --flow-frame-inset: var(--flow-space-3);
+  --flow-navigation-gutter: var(--flow-space-1);
+  --flow-rail-width: calc(3.75rem + 1px);
+  --flow-radius-compact: 0.25rem;
+  --flow-radius-control: 0.5rem;
+  --flow-radius-canvas: 0.75rem;
+  --flow-radius-dialog: 1rem;
+  --radius-default: var(--flow-radius-compact);
+  --flow-type-display: 2rem;
+  --flow-type-page: 1.5rem;
+  --flow-type-section: 1.25rem;
+  --flow-type-subheading: 1rem;
+  --flow-type-body: 0.875rem;
+  --flow-type-label: 0.8125rem;
+  --flow-type-caption: 0.75rem;
+  --flow-type-code: 0.8125rem;
+  --flow-page-header-height: 3rem;
+  --flow-menu-inset: 0.375rem;
+  --flow-control: max(24px, 2.25rem);
+  --flow-nav-row: max(24px, 2.25rem);
+  --flow-content-padding: var(--flow-space-6);
+  --flow-section-gap: var(--flow-space-6);
+  --flow-message-avatar: 2.25rem;
+  --flow-table-row: 2.5rem;
+  --flow-row-padding: var(--flow-space-2);
+  --flow-focus-ink: var(--color-gray-700);
+  --flow-shell-ink: var(--color-gray-900);
+  --flow-shell-muted: var(--color-gray-600);
+  --flow-shell-control: var(--color-gray-50);
+  --flow-panel-bg: var(--color-gray-100);
+  --window-bg: var(--color-gray-100);
+  --nav-tint: transparent;
+  --content-bg: var(--color-gray-50);
+}
+
+:root.dark {
+  --flow-focus-ink: var(--color-gray-200);
+  --flow-shell-ink: var(--color-gray-50);
+  --flow-shell-muted: var(--color-gray-400);
+  --flow-shell-control: var(--color-gray-800);
+  --flow-panel-bg: var(--color-gray-900);
+  --window-bg: var(--color-gray-900);
+  --content-bg: var(--color-gray-950);
+}
+
+:root {
+  --color-status-online: #1ed760;
+  --color-status-idle: #ffb300;
+  --color-status-dnd: #e0102f;
+  --color-presence: var(--color-status-online);
+  --color-notification: var(--color-primary-600);
+  --color-line: rgb(13 13 13 / 0.1);
+  --color-line-strong: rgb(13 13 13 / 0.2);
+  --color-hover: rgb(13 13 13 / 0.05);
+  --color-press: rgb(13 13 13 / 0.1);
+  --color-selected: rgb(13 13 13 / 0.08);
+  --elevation-overlay: 0 12px 32px -12px rgb(13 13 13 / 0.22), 0 2px 6px -2px rgb(13 13 13 / 0.08);
+  --motion-instant: 0ms;
+  --motion-micro: 80ms;
+  --motion-expressive: 320ms;
+  --motion-fast: 120ms; /* hover, press and colour feedback */
+  --motion-base: 180ms; /* toggles, tabs, disclosure, menus */
+  --motion-overlay: 240ms; /* dialogs, drawers, panels entering */
+  --motion-exit: 180ms; /* overlay exit */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* state changes in place */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); /* arriving: fast start, soft landing, no overshoot */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* leaving: gets out of the way */
+}
+
+.dark {
+  --color-gray-400: #b1b1b1;
+  --color-gray-500: #999999;
+  --color-gray-600: #6e6e6e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-hover: rgb(255 255 255 / 0.05);
+  --color-press: rgb(255 255 255 / 0.09);
+  --color-selected: rgb(255 255 255 / 0.1);
+  --elevation-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+@utility flow-control {
+  min-block-size: var(--flow-control);
+  border-radius: var(--flow-radius-control);
+}
+
+@utility flow-nav-row {
+  min-block-size: var(--flow-nav-row);
+  border-radius: var(--flow-radius-control);
+}
+
+@utility flow-menu {
+  box-shadow: var(--elevation-overlay);
+  padding: var(--flow-menu-inset);
+  border-radius: calc(var(--flow-radius-control) + var(--flow-menu-inset));
+}
+
+@utility flow-detail-radius {
+  border-radius: var(--flow-radius-compact);
+}
+
+@utility flow-control-radius {
+  border-radius: var(--flow-radius-control);
+}
+
+@utility flow-card-radius {
+  border-radius: var(--flow-radius-canvas);
+}
+
+@keyframes submit-check {
+  0% { transform: scale(0.85); }
+  62% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
