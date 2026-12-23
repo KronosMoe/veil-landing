@@ -1,27 +1,27 @@
 # Graph Report - veil-landing  (2026-12-23)
 
 ## Corpus Check
-- 109 files · ~173,575 words
+- 111 files · ~177,441 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: .woff2 5, (none) 2, .ico 1)
 
 ## Summary
-- 1179 nodes · 2417 edges · 36 communities (33 shown, 3 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.85)
+- 1210 nodes · 2471 edges · 41 communities (38 shown, 3 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c0ebf2d9`
+- Built from commit: `900e7882`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - solid.ts
 - line.ts
-- NotFound.tsx
+- useLanguage
 - channels.tsx
 - veil-landing.tsx
-- theme.ts
+- createTrail
 - compilerOptions
 - compilerOptions
 - eslint.config.js
@@ -33,7 +33,7 @@
 - scripts
 - block-non-pnpm-install.sh
 - format-edited-file.sh
-- legal-layout.tsx
+- hero.tsx
 - toolbar.variants.ts
 - dropdown.variants.ts
 - Pricing.tsx
@@ -48,10 +48,15 @@
 - Contact.tsx
 - App.tsx
 - package.json
-- dropdown-select.tsx
-- editorial-shell.tsx
+- input.tsx
+- check-thai.mjs
 - prettier-plugin-tailwindcss@^0.7.1
+- sync-veil-ui.mjs
+- motion.ts
+- reviewSource
 - vite.config.ts
+- walk
+- collapse.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `useLanguage()` - 49 edges
@@ -66,21 +71,21 @@
 10. `useLandingReducedMotion()` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Board()` --indirect_call--> `createAnchor()`  [INFERRED]
-  src/components/landing/scene/board.tsx → src/components/landing/scene/anchor.ts
-- `useTheme()` --indirect_call--> `getTheme()`  [INFERRED]
-  src/hooks/use-theme.ts → src/lib/theme.ts
-- `useTheme()` --indirect_call--> `subscribeToTheme()`  [INFERRED]
-  src/hooks/use-theme.ts → src/lib/theme.ts
 - `DropdownMenuLabel` --calls--> `cn()`  [EXTRACTED]
   src/components/ui/dropdown-menu.tsx → src/lib/utils.ts
 - `DropdownMenuSeparator` --calls--> `cn()`  [EXTRACTED]
   src/components/ui/dropdown-menu.tsx → src/lib/utils.ts
+- `EditorialShell()` --calls--> `SiteHeader()`  [EXTRACTED]
+  src/components/layout/editorial-shell.tsx → src/components/layout/site-header.tsx
+- `SiteHeader()` --calls--> `ArrowUpRight`  [EXTRACTED]
+  src/components/layout/site-header.tsx → src/assets/icons/veil/line.ts
+- `SiteHeader()` --calls--> `ChevronDown`  [EXTRACTED]
+  src/components/layout/site-header.tsx → src/assets/icons/veil/line.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 3 thin omitted)
+## Communities (41 total, 3 thin omitted)
 
 ### Community 0 - "solid.ts"
 Cohesion: 0.01
@@ -88,23 +93,23 @@ Nodes (246): ActivitySolid, ArrowBigUpSolid, ArrowDownAZSolid, ArrowDownNarrowWi
 
 ### Community 1 - "line.ts"
 Cohesion: 0.01
-Nodes (217): Activity, ArrowBigUp, ArrowLeftRight, ArrowUp, ArrowUpDown, AtSign, AudioLines, BadgeCheck (+209 more)
+Nodes (221): Activity, ArrowBigUp, ArrowLeftRight, ArrowUp, ArrowUpDown, AtSign, AudioLines, BadgeCheck (+213 more)
 
-### Community 2 - "NotFound.tsx"
-Cohesion: 0.32
-Nodes (9): ArrowLeft, ArrowUpRight, FolderOpen, EditorialShell(), Props, Seo(), Home(), MotionLink (+1 more)
+### Community 2 - "useLanguage"
+Cohesion: 0.19
+Nodes (20): react-router-dom, ArrowLeft, ArrowUpRight, ChevronDown, FolderOpen, FaqItem(), EditorialShell(), LegalLayout() (+12 more)
 
 ### Community 3 - "channels.tsx"
 Cohesion: 0.06
-Nodes (32): channelIconMap, protectedChannelIconMap, protectedSolidMap, solidMap, BlogIcon, BlogProtectedIcon, ChatIcon, ChatProtectedIcon (+24 more)
+Nodes (33): channelIconMap, ChannelType, protectedChannelIconMap, protectedSolidMap, solidMap, BlogIcon, BlogProtectedIcon, ChatIcon (+25 more)
 
 ### Community 4 - "veil-landing.tsx"
-Cohesion: 0.09
-Nodes (59): framer-motion, react, ChannelIcon, ChannelType, CircleAlert, LockKeyhole, Plus, Clip() (+51 more)
+Cohesion: 0.10
+Nodes (49): framer-motion, react, ChannelIcon, CircleAlert, LockKeyhole, Clip(), AppsSection(), wire() (+41 more)
 
-### Community 5 - "theme.ts"
-Cohesion: 0.08
-Nodes (28): check, declarations(), extract(), files, geometry, imports, shared, Board() (+20 more)
+### Community 5 - "createTrail"
+Cohesion: 0.15
+Nodes (4): createTrail(), stamp(), Point, paths
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.08
@@ -127,8 +132,8 @@ Cohesion: 0.11
 Nodes (18): dependencies, clsx@^2.1.1, framer-motion@^14.14.0, @radix-ui/react-dropdown-menu@2.1.16, react@^19.1.1, react-dom@^19.1.1, react-router-dom@^7.14.2, @react-three/fiber@^9.8.2 (+10 more)
 
 ### Community 11 - "stage.tsx"
-Cohesion: 0.06
-Nodes (77): @react-three/fiber, three, Box, clamp(), connection(), deckDepth(), DEVICE, heroPose() (+69 more)
+Cohesion: 0.05
+Nodes (94): @react-three/fiber, three, Box, clamp(), connection(), deckDepth(), DEVICE, heroPose() (+86 more)
 
 ### Community 12 - "index.ts"
 Cohesion: 0.17
@@ -142,49 +147,49 @@ Nodes (5): compilerOptions, baseUrl, paths, files, references
 Cohesion: 0.33
 Nodes (6): scripts, build, dev, lint, preview, sync:veil-ui
 
-### Community 17 - "legal-layout.tsx"
-Cohesion: 0.20
-Nodes (12): react-router-dom, FileText, ShieldCheck, Props, arrive, mechanism, press, reveal (+4 more)
+### Community 17 - "hero.tsx"
+Cohesion: 0.16
+Nodes (17): ArrowDown, Plus, Annotations(), Hero(), nowhere, PowerOn(), useIntro(), VeilLogo() (+9 more)
 
 ### Community 18 - "toolbar.variants.ts"
 Cohesion: 0.09
-Nodes (22): ArrowDownAZ, ArrowDownNarrowWide, ArrowDownWideNarrow, ArrowDownZA, CalendarArrowDown, CalendarArrowUp, ButtonGroupItemProps, ButtonGroupProps (+14 more)
+Nodes (23): ArrowDownAZ, ArrowDownNarrowWide, ArrowDownWideNarrow, ArrowDownZA, CalendarArrowDown, CalendarArrowUp, ButtonGroupItem(), ButtonGroupItemProps (+15 more)
 
 ### Community 19 - "dropdown.variants.ts"
-Cohesion: 0.09
-Nodes (21): contextMenuAvailableSpaceVars, contextMenuContentStyles, contextMenuDangerItemStyles, contextMenuItemStyles, dashboardRowStyles, dropdownAvailableSpaceVars, dropdownMenuContentStyles, dropdownSelectTriggerStyles (+13 more)
+Cohesion: 0.10
+Nodes (19): contextMenuAvailableSpaceVars, contextMenuContentStyles, contextMenuDangerItemStyles, contextMenuItemStyles, dashboardRowStyles, dropdownAvailableSpaceVars, itemDepthCheckedStyles, itemDepthHighlightedStyles (+11 more)
 
 ### Community 20 - "Pricing.tsx"
-Cohesion: 0.13
-Nodes (19): ArrowDown, MotionSegment, ButtonGroup(), Group, Localized, PERSONAL_FEATURES, PERSONAL_PLANS, Row (+11 more)
+Cohesion: 0.14
+Nodes (17): MotionSegment, ButtonGroup(), Group, Localized, PERSONAL_FEATURES, PERSONAL_PLANS, Row, SPACE_FEATURES (+9 more)
 
 ### Community 21 - "TermsOfService.tsx"
 Cohesion: 0.20
-Nodes (15): LegalLayout(), plans, PRIVACY_TH, socials, TERMS_TH, formatPrice, PLANS, LEGAL_CONTACT (+7 more)
+Nodes (14): plans, PRIVACY_TH, socials, TERMS_TH, formatPrice, PLANS, APP_URL, LEGAL_CONTACT (+6 more)
 
 ### Community 22 - "cn"
-Cohesion: 0.24
-Nodes (14): Card, CardContent, CardDescription, CardFooter, CardHeader, CardProps, CardTitle, Typography (+6 more)
+Cohesion: 0.23
+Nodes (13): Card, CardContent, CardDescription, CardFooter, CardHeader, CardProps, CardTitle, CardPadding (+5 more)
 
 ### Community 23 - "dropdown-menu.tsx"
-Cohesion: 0.15
-Nodes (15): Check, ChevronRight, DropdownMenuCheckboxItem, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem (+7 more)
+Cohesion: 0.09
+Nodes (25): Check, ChevronRight, DropdownMenuCheckboxItem, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem (+17 more)
 
 ### Community 24 - "theme.ts"
-Cohesion: 0.14
-Nodes (15): getTheme(), listeners, notifyTheme(), onSystemChange(), prefersDark(), readStoredTheme(), resolveInitialTheme(), setTheme() (+7 more)
+Cohesion: 0.19
+Nodes (13): listeners, notifyTheme(), onSystemChange(), prefersDark(), readStoredTheme(), resolveInitialTheme(), setTheme(), Theme (+5 more)
 
 ### Community 25 - "site-header.tsx"
-Cohesion: 0.06
-Nodes (39): ArrowRight, Menu, Moon, Sun, X, VeilLogo(), VeilLogoProps, Bars() (+31 more)
+Cohesion: 0.11
+Nodes (24): ArrowRight, Menu, X, Bars(), fade, part, Roll(), row (+16 more)
 
 ### Community 26 - "textarea.tsx"
 Cohesion: 0.33
 Nodes (7): TextArea, TextareaProps, colorStyles, sizeStyles, TextareaColor, TextareaSize, textareaVariants()
 
 ### Community 27 - "animated-controls.tsx"
-Cohesion: 0.22
-Nodes (13): Button, ButtonProps, ButtonGroupItem(), StateLayer(), blendColorStyles, ButtonColor, ButtonSize, ButtonVariant (+5 more)
+Cohesion: 0.23
+Nodes (12): Button, ButtonProps, StateLayer(), blendColorStyles, ButtonColor, ButtonSize, ButtonVariant, buttonVariants() (+4 more)
 
 ### Community 28 - "typography.tsx"
 Cohesion: 0.43
@@ -195,24 +200,44 @@ Cohesion: 0.21
 Nodes (11): Copy, Send, MotionCard, MotionInput, MotionTextArea, CONTACT_TOPICS, CONTACT_TOPICS_TH, ActionState (+3 more)
 
 ### Community 30 - "App.tsx"
-Cohesion: 0.29
-Nodes (8): App(), PreviousEnglishUrl(), PrivacyPolicy, TermsOfService, Language, LanguageContext, readLanguage(), saveLanguage()
+Cohesion: 0.22
+Nodes (13): App(), PreviousEnglishUrl(), PrivacyPolicy, TermsOfService, BASE_PATH, CONTACT_PATH, PRICING_PATH, PRIVACY_POLICY_PATH (+5 more)
 
 ### Community 31 - "package.json"
 Cohesion: 0.15
 Nodes (12): @types/node@^24.6.0, @types/three@^0.188.0, vite-plugin-eslint2@^5.0.4, @vitejs/plugin-react@^5.0.4, name, private, type, version (+4 more)
 
-### Community 32 - "dropdown-select.tsx"
-Cohesion: 0.14
-Nodes (17): ChevronDown, FaqItem(), Collapse(), DropdownOption, DropdownSelect(), DropdownSelectProps, Input, InputProps (+9 more)
+### Community 32 - "input.tsx"
+Cohesion: 0.33
+Nodes (7): Input, InputProps, colorStyles, InputColor, InputSize, inputVariants(), sizeStyles
 
-### Community 33 - "editorial-shell.tsx"
-Cohesion: 0.57
-Nodes (5): BASE_PATH, CONTACT_PATH, PRICING_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH
+### Community 33 - "check-thai.mjs"
+Cohesion: 0.11
+Nodes (13): all, english, files(), found, glossary, MALFORMED, options, paths (+5 more)
+
+### Community 35 - "sync-veil-ui.mjs"
+Cohesion: 0.22
+Nodes (7): check, declarations(), extract(), files, geometry, imports, shared
+
+### Community 36 - "motion.ts"
+Cohesion: 0.20
+Nodes (9): drawerEndMotion, drawerMotion, DURATION, EASE, exitTransition, noticeMotion, scrimMotion, stateTransition (+1 more)
+
+### Community 37 - "reviewSource"
+Cohesion: 0.32
+Nodes (8): errors, isText(), parse(), reviewSource(), reviewText(), selfTest(), variables(), words()
 
 ### Community 38 - "vite.config.ts"
 Cohesion: 0.33
 Nodes (3): ROUTE_META, escape(), routeHeads()
+
+### Community 39 - "walk"
+Cohesion: 0.53
+Nodes (6): leaves(), lineOf(), reviewDictionary(), reviewUse(), usedParameters(), walk()
+
+### Community 40 - "collapse.tsx"
+Cohesion: 0.70
+Nodes (3): Collapse(), disclosureMotion(), useReducedMotion()
 
 ## Knowledge Gaps
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -220,17 +245,17 @@ Nodes (3): ROUTE_META, escape(), routeHeads()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `veil-landing.tsx` to `channels.tsx`, `theme.ts`, `dependencies`, `stage.tsx`, `index.ts`, `legal-layout.tsx`, `toolbar.variants.ts`, `Pricing.tsx`, `cn`, `dropdown-menu.tsx`, `site-header.tsx`, `textarea.tsx`, `animated-controls.tsx`, `typography.tsx`, `Contact.tsx`, `App.tsx`, `package.json`, `dropdown-select.tsx`, `editorial-shell.tsx`?**
-  _High betweenness centrality (0.250) - this node is a cross-community bridge._
+- **Why does `react` connect `veil-landing.tsx` to `useLanguage`, `channels.tsx`, `dependencies`, `stage.tsx`, `index.ts`, `hero.tsx`, `toolbar.variants.ts`, `Pricing.tsx`, `cn`, `dropdown-menu.tsx`, `site-header.tsx`, `textarea.tsx`, `animated-controls.tsx`, `typography.tsx`, `Contact.tsx`, `App.tsx`, `package.json`, `input.tsx`, `collapse.tsx`?**
+  _High betweenness centrality (0.244) - this node is a cross-community bridge._
 - **Should `solid.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.008097165991902834 - nodes in this community are weakly interconnected._
-- **Why does `scripts` connect `scripts` to `package.json`?**
+- **Why does `createTrail()` connect `createTrail` to `stage.tsx`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `line.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.009174311926605505 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.009009009009009009 - nodes in this community are weakly interconnected._
 - **Why does `createIcon()` connect `index.ts` to `solid.ts`, `line.ts`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `channels.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.058823529411764705 - nodes in this community are weakly interconnected._
 - **Should `veil-landing.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08767709168671478 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10301810865191147 - nodes in this community are weakly interconnected._
