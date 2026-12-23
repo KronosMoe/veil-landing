@@ -49,7 +49,8 @@ Standalone builds use the checked-in component files.
 Routes are defined in `src/App.tsx` with `BrowserRouter`. The footer language selection applies across the site, persists on the device, and defaults to Thai. Both languages share the same URLs. Path constants live in `src/constants/routes.ts`.
 
 - `/` → `src/pages/Home.tsx`, which renders `src/components/landing/veil-landing.tsx`
-  inside the shared header and footer (`src/components/layout/editorial-shell.tsx`).
+  inside the shared header (`src/components/layout/site-header.tsx`) and footer
+  (`src/components/layout/editorial-shell.tsx`).
   The sections, the recorded clips and how to re-record them are described in
   `docs/LANDING-EXPERIENCE.md`.
 - `/pricing` → `src/pages/Pricing.tsx` shows personal and Space prices in THB and separate comparisons.

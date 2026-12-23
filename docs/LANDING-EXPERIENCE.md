@@ -137,6 +137,14 @@ Anything sticky that must cover it needs its own `z-index: 2`.
   devices drop to a pixel ratio of 1, then lose the canvas.
 - Narrow screens use lighter geometry, no shadow map and a lower pixel ratio.
 
+The header (`site-header.tsx`) uses the same parts. It arrives once per visit, a part at a
+time. One hover tray and one selected-state underline glide between links on `mechanism`, and the
+current underline follows the section in view. Labels roll to a copy of themselves, the Open Veil
+arrow leaves and re-enters along its diagonal, and the wordmark folds into the mark once the page
+is scrolled. Below 900px the menu is a sheet that wipes open and then its rows rise in turn, with
+Features as an inline disclosure. Everything is solid and flat; under reduced motion the tray,
+underline and sheet still change state but nothing travels.
+
 The `has-scene` class on `<main>` hides the CSS and image stand-ins. They cover
 loading, missing WebGL, a lost context, reduced motion, forced colors, data saver
 and low device memory. `public/device/{pale,graphite}.webp` are renders of the
