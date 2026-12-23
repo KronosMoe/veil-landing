@@ -1,0 +1,715 @@
+{
+  "about": "Thai terms for Veil. Read by scripts/check-thai.mjs: `disallowed` fails, `review` warns, `exceptions` are longer words that may contain a disallowed one, `allowFiles` are files left alone. See docs/LOCALIZATION.md in the veil repository.",
+  "locale": "th-TH",
+  "classes": {
+    "preserve": "Keep the English.",
+    "translate": "Use the Thai word.",
+    "transliterate": "Use the Thai spelling of the English word.",
+    "contextual": "Depends on where it appears; read the definition."
+  },
+  "status": {
+    "approved": "Decided by the owner, 2026-12-22.",
+    "proposed": "In use throughout the app, waiting for a native reader to confirm."
+  },
+  "terms": [
+    {
+      "en": "Veil",
+      "th": "Veil",
+      "class": "preserve",
+      "definition": "The product name.",
+      "disallowed": ["วีล"],
+      "exceptions": ["วีลแชร์"],
+      "status": "approved"
+    },
+    {
+      "en": "Space",
+      "th": "Space",
+      "class": "preserve",
+      "definition": "The place a group works in: its members, channels, tasks and files. Same form for one or many.",
+      "note": "พื้นที่ทำงาน is allowed only as a plain description, such as a landing headline or the canvas area on screen.",
+      "disallowed": ["สเปซ", "สเปส"],
+      "review": ["พื้นที่ทำงาน"],
+      "status": "approved"
+    },
+    {
+      "en": "Space (storage)",
+      "th": "พื้นที่จัดเก็บ",
+      "class": "translate",
+      "definition": "Room left for files, in Files and billing. Not the feature.",
+      "disallowed": ["Space จัดเก็บ", "Space เก็บไฟล์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Cross-Space",
+      "th": "Cross-Space",
+      "class": "preserve",
+      "definition": "The feature that joins channels of two Spaces. The action of working across them is \"ข้าม Space\".",
+      "disallowed": ["ข้ามพื้นที่ทำงาน", "ครอสสเปซ"],
+      "status": "approved"
+    },
+    {
+      "en": "Inbox",
+      "th": "Inbox",
+      "class": "preserve",
+      "definition": "The one list of what needs the reader’s attention.",
+      "disallowed": ["อินบ็อกซ์", "อินบอกซ์", "กล่องจดหมาย", "กล่องขาเข้า"],
+      "review": ["กล่องข้อความ"],
+      "status": "approved"
+    },
+    {
+      "en": "Free, Plus, Team, Business",
+      "th": "Free, Plus, Team, Business",
+      "class": "preserve",
+      "definition": "Plan names, written as sold: Veil Plus, Space Team, Space Business. \"แพ็กเกจ Free\" names the plan; \"ฟรี\" is the everyday adjective.",
+      "disallowed": ["เวล พลัส", "แพ็กเกจทีม", "แพ็กเกจธุรกิจ"],
+      "review": ["แพ็กเกจฟรี"],
+      "status": "approved"
+    },
+    {
+      "en": "Plan",
+      "th": "แพ็กเกจ",
+      "class": "transliterate",
+      "definition": "A subscription a person or Space pays for.",
+      "disallowed": ["แพคเกจ", "แพ็คเกจ", "แพกเกจ"],
+      "status": "approved"
+    },
+    {
+      "en": "API, SDK, OAuth, MCP, QR Code",
+      "th": "API, SDK, OAuth, MCP, QR Code",
+      "class": "preserve",
+      "definition": "Technical names on developer and security surfaces.",
+      "disallowed": ["เอพีไอ", "คิวอาร์โค้ด"],
+      "status": "approved"
+    },
+    {
+      "en": "Webhook",
+      "th": "Webhook",
+      "class": "preserve",
+      "definition": "An address another service posts to.",
+      "disallowed": ["เว็บฮุก", "เว็บฮุค"],
+      "status": "approved"
+    },
+    {
+      "en": "PIN",
+      "th": "PIN",
+      "class": "preserve",
+      "definition": "The six-digit recovery PIN is \"PIN กู้คืน\".",
+      "disallowed": ["รหัสพิน", "พินกู้คืน"],
+      "status": "approved"
+    },
+    {
+      "en": "Channel",
+      "th": "แชนเนล",
+      "class": "transliterate",
+      "definition": "A chat, meeting, whiteboard, blog or forum inside a Space.",
+      "note": "ช่อง stays the word for a form field, a gap (ช่องว่าง) or a means (ช่องทาง).",
+      "disallowed": ["ชาแนล", "แชนแนล", "แชนเนิล", "ช่องแชท", "ช่องประชุม"],
+      "status": "approved"
+    },
+    {
+      "en": "Category",
+      "th": "หมวดหมู่",
+      "class": "translate",
+      "definition": "A group of channels in a Space, or a group of apps.",
+      "status": "proposed"
+    },
+    {
+      "en": "Chat",
+      "th": "แชท",
+      "class": "transliterate",
+      "definition": "Talking by text, and the place it happens.",
+      "disallowed": ["แชต", "การสนทนาส่วนตัว"],
+      "status": "approved"
+    },
+    {
+      "en": "Private chat",
+      "th": "แชทส่วนตัว",
+      "class": "translate",
+      "definition": "A chat between people, outside any Space.",
+      "disallowed": ["ข้อความตรง"],
+      "status": "proposed"
+    },
+    {
+      "en": "Thread (chat)",
+      "th": "เธรด",
+      "class": "transliterate",
+      "definition": "Replies gathered under one message.",
+      "disallowed": ["เทรด", "กระทู้ย่อย"],
+      "status": "approved"
+    },
+    {
+      "en": "Thread (programming)",
+      "th": "เธรด (Thread)",
+      "class": "contextual",
+      "definition": "A thread of execution. Only in developer text; not used in the product today.",
+      "status": "proposed"
+    },
+    {
+      "en": "Message",
+      "th": "ข้อความ",
+      "class": "translate",
+      "definition": "One thing somebody sent in a chat.",
+      "disallowed": ["เมสเสจ"],
+      "status": "proposed"
+    },
+    {
+      "en": "Reaction",
+      "th": "รีแอ็กชัน",
+      "class": "transliterate",
+      "definition": "An emoji put on a message.",
+      "disallowed": ["รีแอคชัน", "รีแอคชั่น", "รีแอ็คชัน", "ปฏิกิริยา"],
+      "status": "proposed"
+    },
+    {
+      "en": "Emoji",
+      "th": "อีโมจิ",
+      "class": "transliterate",
+      "definition": "A picture character.",
+      "disallowed": ["อิโมจิ", "อีโมจี"],
+      "status": "proposed"
+    },
+    {
+      "en": "Mention",
+      "th": "กล่าวถึง",
+      "class": "translate",
+      "definition": "Naming a person or role in a message with @. \"แท็ก\" is only a label on a blog or forum post.",
+      "disallowed": ["เมนชัน", "เมนชั่น"],
+      "status": "proposed"
+    },
+    {
+      "en": "Reply",
+      "th": "ตอบกลับ",
+      "class": "translate",
+      "definition": "Answering one message.",
+      "status": "proposed"
+    },
+    {
+      "en": "Forward",
+      "th": "ส่งต่อ",
+      "class": "translate",
+      "definition": "Sending a message on to another chat.",
+      "status": "proposed"
+    },
+    {
+      "en": "Pin (message)",
+      "th": "ปักหมุด",
+      "class": "translate",
+      "definition": "Keeping a message at hand. Not the recovery PIN.",
+      "disallowed": ["พินข้อความ"],
+      "status": "proposed"
+    },
+    {
+      "en": "Attachment",
+      "th": "ไฟล์แนบ",
+      "class": "translate",
+      "definition": "A file sent with a message or task.",
+      "disallowed": ["สิ่งที่แนบมา"],
+      "status": "proposed"
+    },
+    {
+      "en": "Poll",
+      "th": "โพล",
+      "class": "transliterate",
+      "definition": "A question with options to vote on.",
+      "review": ["แบบสำรวจ"],
+      "status": "proposed"
+    },
+    {
+      "en": "Meeting",
+      "th": "ประชุม",
+      "class": "translate",
+      "definition": "Several people talking live in a Space. Noun in prose: การประชุม.",
+      "disallowed": ["มีตติ้ง", "มีทติ้ง"],
+      "status": "proposed"
+    },
+    {
+      "en": "Call",
+      "th": "โทร",
+      "class": "translate",
+      "definition": "Calling a person from a private chat. Noun in prose: การโทร or สาย.",
+      "status": "proposed"
+    },
+    {
+      "en": "Participant",
+      "th": "ผู้เข้าร่วม",
+      "class": "translate",
+      "definition": "Somebody in a meeting or call.",
+      "status": "proposed"
+    },
+    {
+      "en": "Ringtone",
+      "th": "เสียงเรียกเข้า",
+      "class": "contextual",
+      "definition": "What the person being called hears. The paid caller ringtone is heard by the person calling: \"เสียงรอสาย\".",
+      "status": "proposed"
+    },
+    {
+      "en": "Mute",
+      "th": "ปิดเสียง",
+      "class": "translate",
+      "definition": "For a microphone \"ปิดไมค์\" or \"ปิดเสียง\"; for notifications \"ปิดการแจ้งเตือน\".",
+      "status": "proposed"
+    },
+    {
+      "en": "Deafen",
+      "th": "ปิดการฟัง",
+      "class": "translate",
+      "definition": "Hearing nobody in a call.",
+      "status": "proposed"
+    },
+    {
+      "en": "Screen share",
+      "th": "แชร์หน้าจอ",
+      "class": "translate",
+      "definition": "Showing a screen in a call.",
+      "disallowed": ["แบ่งปันหน้าจอ"],
+      "status": "proposed"
+    },
+    {
+      "en": "Whiteboard",
+      "th": "ไวท์บอร์ด",
+      "class": "transliterate",
+      "definition": "A shared drawing canvas.",
+      "disallowed": ["ไวต์บอร์ด", "ไวท์บอร์ท", "กระดานไวท์บอร์ด"],
+      "status": "approved"
+    },
+    {
+      "en": "Task Board",
+      "th": "บอร์ดงาน",
+      "class": "translate",
+      "definition": "Tasks shown in columns.",
+      "disallowed": ["กระดานงาน", "ทาสก์บอร์ด"],
+      "status": "approved"
+    },
+    {
+      "en": "Task",
+      "th": "งาน",
+      "class": "translate",
+      "definition": "One piece of work to do.",
+      "disallowed": ["ทาสก์"],
+      "status": "proposed"
+    },
+    {
+      "en": "My Tasks",
+      "th": "งานของฉัน",
+      "class": "translate",
+      "definition": "The page of the reader’s own tasks. The only place \"ของฉัน\" is used for the reader.",
+      "status": "proposed"
+    },
+    {
+      "en": "Assign",
+      "th": "มอบหมาย",
+      "class": "translate",
+      "definition": "Giving a task to somebody.",
+      "status": "proposed"
+    },
+    {
+      "en": "Due date",
+      "th": "กำหนดส่ง",
+      "class": "translate",
+      "definition": "When a task should be done.",
+      "status": "proposed"
+    },
+    {
+      "en": "Blog",
+      "th": "บล็อก",
+      "class": "transliterate",
+      "definition": "A channel of longer posts. \"บล็อก\" for stopping a person is the same word: say \"บล็อกผู้ใช้\" there.",
+      "disallowed": ["บล๊อก", "บล็อค"],
+      "status": "proposed"
+    },
+    {
+      "en": "Forum",
+      "th": "ฟอรัม",
+      "class": "transliterate",
+      "definition": "A channel of questions and answers.",
+      "disallowed": ["ฟอรั่ม", "เว็บบอร์ด"],
+      "status": "proposed"
+    },
+    {
+      "en": "Q&A (meeting)",
+      "th": "ถาม-ตอบ",
+      "class": "translate",
+      "definition": "Questions sent during a meeting.",
+      "status": "proposed"
+    },
+    {
+      "en": "Event",
+      "th": "อีเวนต์",
+      "class": "transliterate",
+      "definition": "Something scheduled in a Space calendar. A meeting provider’s events in developer text are \"event\".",
+      "disallowed": ["อีเว้นท์", "อีเวนท์", "อีเว้นต์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Activity",
+      "th": "กิจกรรม",
+      "class": "translate",
+      "definition": "What happened lately.",
+      "status": "proposed"
+    },
+    {
+      "en": "Files",
+      "th": "ไฟล์",
+      "class": "transliterate",
+      "definition": "The page of files, and one file.",
+      "status": "proposed"
+    },
+    {
+      "en": "Folder",
+      "th": "โฟลเดอร์",
+      "class": "transliterate",
+      "definition": "A group of files.",
+      "disallowed": ["โฟล์เดอร์", "แฟ้มข้อมูล"],
+      "status": "proposed"
+    },
+    {
+      "en": "Link",
+      "th": "ลิงก์",
+      "class": "transliterate",
+      "definition": "A web address to open or share.",
+      "disallowed": ["ลิ้งก์", "ลิงค์", "ลิ้งค์"],
+      "status": "approved"
+    },
+    {
+      "en": "App",
+      "th": "แอป",
+      "class": "transliterate",
+      "definition": "Veil itself, or a service connected to a Space.",
+      "disallowed": ["แอพ", "แอปพลิเคชั่น"],
+      "status": "proposed"
+    },
+    {
+      "en": "Connect",
+      "th": "เชื่อมต่อ",
+      "class": "translate",
+      "definition": "Joining a service to a Space, or a device to the server.",
+      "status": "proposed"
+    },
+    {
+      "en": "Sync",
+      "th": "ซิงค์",
+      "class": "transliterate",
+      "definition": "Bringing two copies up to date.",
+      "disallowed": ["ซิงก์", "ซิ้งค์"],
+      "status": "approved"
+    },
+    {
+      "en": "Upload",
+      "th": "อัปโหลด",
+      "class": "transliterate",
+      "definition": "Sending a file to Veil.",
+      "disallowed": ["อัพโหลด"],
+      "status": "approved"
+    },
+    {
+      "en": "Download",
+      "th": "ดาวน์โหลด",
+      "class": "transliterate",
+      "definition": "Saving a file from Veil.",
+      "disallowed": ["ดาวโหลด"],
+      "status": "approved"
+    },
+    {
+      "en": "Update",
+      "th": "อัปเดต",
+      "class": "transliterate",
+      "definition": "Bringing something up to date.",
+      "disallowed": ["อัพเดต", "อัพเดท", "อัปเดท"],
+      "status": "proposed"
+    },
+    {
+      "en": "Dashboard",
+      "th": "แดชบอร์ด",
+      "class": "transliterate",
+      "definition": "The summary page. The start page of the app is \"หน้าหลัก\".",
+      "disallowed": ["แดชบอร์ท"],
+      "status": "approved"
+    },
+    {
+      "en": "Server",
+      "th": "เซิร์ฟเวอร์",
+      "class": "transliterate",
+      "definition": "Only when the reader needs to know; otherwise say what failed.",
+      "disallowed": ["เซิฟเวอร์"],
+      "status": "approved"
+    },
+    {
+      "en": "Browser",
+      "th": "เบราว์เซอร์",
+      "class": "transliterate",
+      "definition": "The program that opens web pages.",
+      "disallowed": ["บราวเซอร์", "เบราเซอร์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Desktop app",
+      "th": "แอปเดสก์ท็อป",
+      "class": "transliterate",
+      "definition": "Veil installed on a computer.",
+      "disallowed": ["เดสก์ทอป", "เดสท็อป"],
+      "status": "proposed"
+    },
+    {
+      "en": "People",
+      "th": "รายชื่อ",
+      "class": "contextual",
+      "definition": "The page that lists people. In a meeting: \"ผู้เข้าร่วม\". In prose: \"คน\".",
+      "review": ["ผู้คน"],
+      "status": "approved"
+    },
+    {
+      "en": "Member",
+      "th": "สมาชิก",
+      "class": "translate",
+      "definition": "Somebody who belongs to a Space.",
+      "disallowed": ["เมมเบอร์"],
+      "status": "approved"
+    },
+    {
+      "en": "Owner",
+      "th": "เจ้าของ",
+      "class": "translate",
+      "definition": "The person who owns a Space.",
+      "status": "proposed"
+    },
+    {
+      "en": "Moderator",
+      "th": "ผู้ดูแล",
+      "class": "translate",
+      "definition": "Somebody trusted to keep a Space in order.",
+      "disallowed": ["มอเดอเรเตอร์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Role",
+      "th": "บทบาท",
+      "class": "translate",
+      "definition": "A named set of permissions.",
+      "disallowed": ["โรล"],
+      "status": "approved"
+    },
+    {
+      "en": "Permission",
+      "th": "สิทธิ์",
+      "class": "translate",
+      "definition": "What somebody may do.",
+      "disallowed": ["สิทธิ์การอนุญาต", "เพอร์มิชชัน"],
+      "status": "approved"
+    },
+    {
+      "en": "Invite",
+      "th": "เชิญ",
+      "class": "translate",
+      "definition": "Asking somebody to join. Noun: คำเชิญ.",
+      "disallowed": ["อินไวท์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Status",
+      "th": "สถานะ",
+      "class": "translate",
+      "definition": "What somebody shows about themselves, or where a thing stands.",
+      "status": "proposed"
+    },
+    {
+      "en": "Do Not Disturb",
+      "th": "ห้ามรบกวน",
+      "class": "translate",
+      "definition": "A status that holds notifications back.",
+      "status": "proposed"
+    },
+    {
+      "en": "Notification",
+      "th": "การแจ้งเตือน",
+      "class": "translate",
+      "definition": "A noun in prose and menus. Verb: แจ้งเตือน.",
+      "disallowed": ["โนติ"],
+      "status": "approved"
+    },
+    {
+      "en": "Quiet hours",
+      "th": "ช่วงเวลางดแจ้งเตือน",
+      "class": "translate",
+      "definition": "Hours in which nothing is pushed.",
+      "disallowed": ["ช่วงเวลาเงียบ"],
+      "status": "approved"
+    },
+    {
+      "en": "Settings",
+      "th": "ตั้งค่า",
+      "class": "translate",
+      "definition": "The menu, the page and the button. \"การตั้งค่า\" is fine as a noun in a sentence.",
+      "disallowed": ["เซ็ตติ้ง"],
+      "status": "approved"
+    },
+    {
+      "en": "Profile",
+      "th": "โปรไฟล์",
+      "class": "transliterate",
+      "definition": "Somebody’s page and details.",
+      "disallowed": ["โพรไฟล์"],
+      "status": "approved"
+    },
+    {
+      "en": "Account",
+      "th": "บัญชี",
+      "class": "translate",
+      "definition": "What somebody signs in to.",
+      "disallowed": ["แอคเคาท์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Sign in",
+      "th": "เข้าสู่ระบบ",
+      "class": "translate",
+      "definition": "Buttons and headings alike.",
+      "disallowed": ["ลงชื่อเข้าใช้", "ล็อคอิน", "ล็อกอิน"],
+      "status": "approved"
+    },
+    {
+      "en": "Sign out",
+      "th": "ออกจากระบบ",
+      "class": "translate",
+      "definition": "Ending a session on a device.",
+      "disallowed": ["ลงชื่อออก", "ล็อกเอาต์"],
+      "status": "proposed"
+    },
+    {
+      "en": "Sign up",
+      "th": "สมัครใช้งาน",
+      "class": "translate",
+      "definition": "Making a new account.",
+      "disallowed": ["ลงทะเบียนใช้งาน"],
+      "status": "proposed"
+    },
+    {
+      "en": "Session",
+      "th": "เซสชัน",
+      "class": "transliterate",
+      "definition": "One signed-in device or browser. A person sees \"เซสชันหมดอายุ\", never token.",
+      "disallowed": ["เซสชั่น", "โทเค็นหมดอายุ"],
+      "status": "proposed"
+    },
+    {
+      "en": "Two-factor authentication (2FA)",
+      "th": "การยืนยันตัวตนสองขั้นตอน (2FA)",
+      "class": "translate",
+      "definition": "Shorten to 2FA after the first use on a page.",
+      "disallowed": ["การรับรองความถูกต้องด้วยสองปัจจัย", "การยืนยันตัวตนแบบสองขั้นตอน"],
+      "status": "proposed"
+    },
+    {
+      "en": "Passkey",
+      "th": "พาสคีย์",
+      "class": "transliterate",
+      "definition": "Signing in with a device or security key.",
+      "disallowed": ["กุญแจผ่าน", "รหัสผ่านคีย์"],
+      "status": "approved"
+    },
+    {
+      "en": "Backup codes",
+      "th": "รหัสสำรอง",
+      "class": "translate",
+      "definition": "One-time codes for when 2FA is out of reach.",
+      "status": "proposed"
+    },
+    {
+      "en": "Password",
+      "th": "รหัสผ่าน",
+      "class": "translate",
+      "definition": "The account password. Not the PIN.",
+      "disallowed": ["พาสเวิร์ด"],
+      "status": "proposed"
+    },
+    {
+      "en": "End-to-end encrypted",
+      "th": "เข้ารหัสแบบ End-to-End",
+      "class": "contextual",
+      "definition": "Only for a chat on MLS: every private chat, and a Space or Cross-Space chat that has switched. \"(E2EE)\" follows once, in security settings. Never for tasks, whiteboards, blogs or forum titles.",
+      "disallowed": [
+        "ต้นทางถึงปลายทาง",
+        "จากต้นทางสู่ปลายทาง",
+        "ครบวงจรการเข้ารหัส",
+        "Zero-knowledge",
+        "zero-knowledge",
+        "ไม่มีใครอ่านได้"
+      ],
+      "status": "approved"
+    },
+    {
+      "en": "Encryption",
+      "th": "การเข้ารหัส",
+      "class": "translate",
+      "definition": "Scrambling content so only a key opens it. Say it alone when a chat is not end-to-end encrypted.",
+      "status": "proposed"
+    },
+    {
+      "en": "Key (encryption)",
+      "th": "คีย์",
+      "class": "transliterate",
+      "definition": "What opens encrypted content.",
+      "disallowed": ["กุญแจ"],
+      "exceptions": ["พวงกุญแจ"],
+      "status": "proposed"
+    },
+    {
+      "en": "Safety number",
+      "th": "หมายเลขความปลอดภัย",
+      "class": "translate",
+      "definition": "The number two people compare to check each other’s keys.",
+      "status": "proposed"
+    },
+    {
+      "en": "Verify",
+      "th": "ยืนยัน",
+      "class": "translate",
+      "definition": "Checking that an email, person or code is right.",
+      "status": "proposed"
+    },
+    {
+      "en": "Archive",
+      "th": "เก็บถาวร",
+      "class": "translate",
+      "definition": "Putting something away without deleting it.",
+      "status": "proposed"
+    },
+    {
+      "en": "Delete / Remove",
+      "th": "ลบ / นำออก",
+      "class": "contextual",
+      "definition": "Delete destroys the thing; remove only takes it out of a list or Space.",
+      "status": "proposed"
+    },
+    {
+      "en": "Cancel / Unsubscribe",
+      "th": "ยกเลิก",
+      "class": "translate",
+      "definition": "Closing a dialog, or ending a subscription. In a billing dialog say which: \"ยกเลิกแพ็กเกจ\".",
+      "status": "proposed"
+    },
+    {
+      "en": "Billing",
+      "th": "การชำระเงิน",
+      "class": "translate",
+      "definition": "Paying for a plan. An invoice is \"ใบแจ้งหนี้\", a receipt \"ใบเสร็จ\".",
+      "status": "proposed"
+    },
+    {
+      "en": "Search",
+      "th": "ค้นหา",
+      "class": "translate",
+      "definition": "Finding something.",
+      "disallowed": ["เสิร์ช"],
+      "status": "approved"
+    },
+    {
+      "en": "Theme",
+      "th": "ธีม",
+      "class": "transliterate",
+      "definition": "The colours of the app.",
+      "disallowed": ["ธีมส์"],
+      "status": "proposed"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ If you disagree with something here, the honest answer is not to use Veil — bu
 
 ### 2. What Veil offers
 
-Veil is a workspace for groups. In a Space, members can chat in channels and threads, meet by voice or video, share a screen, plan events, post announcements, answer questions, draw on a whiteboard and assign tasks. Home and Inbox bring activity together. People helps you find people you share Spaces with. Files lets you return to attachments you have saved. You can also start a private conversation or call.
+Veil is a workspace for groups. In a Space, members can chat in channels and threads, meet by voice or video, share a screen, plan events, publish blog posts, answer forum questions, draw on a whiteboard and assign tasks. Home and Inbox bring activity together. People helps you find people you share Spaces with. Files lets you return to attachments you have saved. You can also start a private conversation or call.
 
 Personal subscriptions apply to one account. Space subscriptions apply to a specific Space and make the plan’s features available to its members. Prices are in Thai baht (THB).
 
@@ -141,7 +141,7 @@ export default function TermsOfService() {
           </p>
           <p>
             {t(
-              'แพ็กเกจส่วนตัวและแพ็กเกจพื้นที่ทำงานแยกกัน แพ็กเกจแบบชำระเงินต่ออายุอัตโนมัติจนกว่าจะยกเลิก',
+              'แพ็กเกจส่วนตัวและแพ็กเกจ Space แยกกัน แพ็กเกจแบบชำระเงินต่ออายุอัตโนมัติจนกว่าจะยกเลิก',
               'Personal and Space plans are separate. Paid plans renew until you cancel.',
             )}
           </p>

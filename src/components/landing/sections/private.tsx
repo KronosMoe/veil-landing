@@ -38,7 +38,7 @@ export default function PrivateSection() {
         </span>
         <p className="caption">
           <LockKeyhole size={16} />{' '}
-          {t('แชทและสายนี้เข้ารหัสจากต้นทางถึงปลายทาง', 'This chat and call are end-to-end encrypted')}
+          {t('แชทและสายนี้เข้ารหัสแบบ End-to-End', 'This chat and call are end-to-end encrypted')}
         </p>
       </div>
     </section>

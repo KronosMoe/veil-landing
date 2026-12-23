@@ -4,7 +4,7 @@ export const ROUTE_META = {
   [BASE_PATH]: {
     th: {
       title: 'Veil — คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน',
-      description: 'รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมในพื้นที่ทำงาน Veil ใช้งานผ่านเบราว์เซอร์หรือแอปเดสก์ท็อป',
+      description: 'รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมใน Space ของ Veil ใช้งานผ่านเบราว์เซอร์หรือแอปเดสก์ท็อป',
     },
     en: {
       title: 'Veil — Keep the work with the conversation',
@@ -15,7 +15,7 @@ export const ROUTE_META = {
   [PRICING_PATH]: {
     th: {
       title: 'แพ็กเกจและราคา — Veil',
-      description: 'ดูราคาเป็นเงินบาทและเปรียบเทียบฟีเจอร์ของแพ็กเกจส่วนตัวและแพ็กเกจพื้นที่ทำงานของ Veil',
+      description: 'ดูราคาเป็นเงินบาทและเปรียบเทียบฟีเจอร์ของแพ็กเกจส่วนตัวและแพ็กเกจ Space ของ Veil',
     },
     en: {
       title: 'Plans and pricing — Veil',

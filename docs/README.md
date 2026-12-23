@@ -9,6 +9,8 @@
 | [Design guidelines](DESIGN-GUIDELINES.md)   | Layout, accessibility, content, and motion rules                 |
 | [Landing experience](LANDING-EXPERIENCE.md) | Narrative, product-claim boundaries, and responsive behavior     |
 
+Thai terms are in [th-TH.glossary.json](th-TH.glossary.json), a copy of the one in the `veil` repository.
+
 ## Maintenance rule
 
 Update the relevant document with behavior changes. Examples and commands are

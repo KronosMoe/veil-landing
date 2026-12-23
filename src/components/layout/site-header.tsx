@@ -1,11 +1,4 @@
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  type Variants,
-} from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, type Variants } from 'framer-motion'
 import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from '@/assets/icons/veil'
@@ -170,11 +163,11 @@ export default function SiteHeader() {
   }, [open])
 
   const sections = [
-    ['space', t('พื้นที่ทำงาน', 'Workspaces')],
+    ['space', t('Space', 'Space')],
     ['private', t('แชทและการโทรส่วนตัว', 'Private chat and calls')],
-    ['inbox', t('กล่องข้อความ', 'Inbox')],
-    ['channels', t('ประเภทช่อง', 'Channel types')],
-    ['cross-space', t('แชร์ช่องข้ามพื้นที่ทำงาน', 'Cross-Space channels')],
+    ['inbox', t('Inbox', 'Inbox')],
+    ['channels', t('ประเภทแชนเนล', 'Channel types')],
+    ['cross-space', t('แชนเนล Cross-Space', 'Cross-Space channels')],
     ['apps', t('แอปที่เชื่อมต่อได้', 'Integrations')],
   ]
   const features = t('ฟีเจอร์', 'Features')
@@ -192,7 +185,9 @@ export default function SiteHeader() {
         onPointerEnter={() => setHot(id)}
         onFocus={() => setHot(id)}
       >
-        {lit === id && <motion.span layoutId="nav-tray" className="nav-tray" transition={mechanism} aria-hidden="true" />}
+        {lit === id && (
+          <motion.span layoutId="nav-tray" className="nav-tray" transition={mechanism} aria-hidden="true" />
+        )}
         {current && (
           <motion.span layoutId="nav-current" className="nav-current" transition={mechanism} aria-hidden="true" />
         )}
@@ -202,12 +197,7 @@ export default function SiteHeader() {
   }
 
   return (
-    <motion.header
-      className="editorial-header"
-      data-stage={stage}
-      initial={intro ? 'start' : false}
-      animate="ready"
-    >
+    <motion.header className="editorial-header" data-stage={stage} initial={intro ? 'start' : false} animate="ready">
       <motion.div variants={part} custom={0}>
         <Link to="/" className="editorial-logo" aria-label={t('หน้าแรก Veil', 'Veil home')}>
           <VeilLogo />

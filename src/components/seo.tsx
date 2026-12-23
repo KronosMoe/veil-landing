@@ -18,7 +18,7 @@ export default function Seo({ title, description, path, noIndex = false }: Props
   const { language } = useLanguage()
   const imageAlt =
     language === 'th'
-      ? 'พื้นที่ทำงาน Veil ที่มีช่องแชท ประชุม ไวท์บอร์ด และงาน'
+      ? 'Space ใน Veil ที่มีแชนเนลแชท ประชุม ไวท์บอร์ด และงาน'
       : 'A Veil Space with channels for chat, meetings, whiteboards and tasks.'
   const url = ORIGIN + path
 

@@ -26,8 +26,8 @@ export const PLANS = [
     monthly: 0,
     yearly: 0,
     description: [
-      'ช่องแชท ไวท์บอร์ด กระดานงาน และประชุมได้สูงสุด 15 คน',
-      'Channels, whiteboards, task boards and meetings for up to 15 people',
+      'แชนเนลแชท ไวท์บอร์ด บอร์ดงาน และประชุมได้สูงสุด 15 คน',
+      'Channels, whiteboards, Task Boards and meetings for up to 15 people',
     ],
   },
   {
@@ -69,7 +69,7 @@ export const PERSONAL_FEATURES: readonly Group<[Value, Value]>[] = [
   {
     heading: ['แชทและไฟล์', 'Chat and files'],
     rows: [
-      [['แชทส่วนตัวแบบเข้ารหัสจากต้นทางถึงปลายทาง', 'End-to-end encrypted private chat'], true, true],
+      [['แชทส่วนตัวที่เข้ารหัสแบบ End-to-End', 'End-to-end encrypted private chat'], true, true],
       [['ดาวน์โหลดข้อมูลส่วนบุคคล', 'Personal data download'], true, true],
       [['พื้นที่เก็บไฟล์แนบ', 'Attachment storage'], '1 GB', '20 GB'],
       [['ขนาดไฟล์สูงสุด', 'Maximum file size'], '25 MB', '250 MB'],
@@ -90,7 +90,7 @@ export const PERSONAL_FEATURES: readonly Group<[Value, Value]>[] = [
       [['งานที่ทำซ้ำและเทมเพลตงานส่วนตัว', 'Recurring personal tasks and templates'], false, true],
       [['รูปโปรไฟล์เคลื่อนไหว', 'Animated avatars'], false, true],
       [['ธีมเพิ่มเติมและการปรับธีม', 'Extra themes and theme editor'], false, true],
-      [['เสียงเรียกเข้าและป้าย Veil Plus', 'Custom ringtone and Veil Plus badge'], false, true],
+      [['เสียงรอสายและป้าย Veil Plus', 'Caller ringtone and Veil Plus badge'], false, true],
     ],
   },
 ]
@@ -100,21 +100,16 @@ export const SPACE_FEATURES: readonly Group<[Value, Value, Value]>[] = [
     heading: ['สมาชิกและการเชื่อมต่อ', 'Members and integrations'],
     rows: [
       [
-        ['สมาชิก ช่อง บทบาท และประวัติข้อความ', 'Members, channels, roles and message history'],
+        ['สมาชิก แชนเนล บทบาท และประวัติข้อความ', 'Members, channels, roles and message history'],
         unlimited,
         unlimited,
         unlimited,
       ],
-      [['อิโมจิที่กำหนดเอง', 'Custom emoji slots'], '20', '50', '100'],
-      [['พื้นที่ทำงานที่เชื่อมต่อได้', 'Connected Spaces'], '2', '10', '30'],
+      [['อีโมจิที่กำหนดเอง', 'Custom emoji slots'], '20', '50', '100'],
+      [['Space ที่เชื่อมต่อได้', 'Connected Spaces'], '2', '10', '30'],
       [['แอปที่เชื่อมต่อได้', 'Active integrations'], '3', '15', '50'],
-      [['เว็บฮุกขาเข้า', 'Incoming webhooks'], '3', '20', '100'],
-      [
-        ['การจัดการแอปและช่องข้ามพื้นที่ทำงานขั้นสูง', 'Advanced integration and Cross-Space controls'],
-        false,
-        true,
-        true,
-      ],
+      [['Webhook ขาเข้า', 'Incoming webhooks'], '3', '20', '100'],
+      [['การจัดการแอปและ Cross-Space ขั้นสูง', 'Advanced integration and Cross-Space controls'], false, true, true],
       [['บันทึกกิจกรรมของแอป', 'Integration activity logs'], false, true, true],
     ],
   },
@@ -141,7 +136,7 @@ export const SPACE_FEATURES: readonly Group<[Value, Value, Value]>[] = [
     heading: ['งานและความปลอดภัย', 'Work and security'],
     rows: [
       [
-        ['งานที่ทำซ้ำ สถานะ เทมเพลต และลำดับงาน', 'Recurring tasks, statuses, templates and dependencies'],
+        ['งานที่ทำซ้ำ สถานะ เทมเพลต และความสัมพันธ์ของงาน', 'Recurring tasks, statuses, templates and dependencies'],
         false,
         true,
         true,
@@ -153,15 +148,15 @@ export const SPACE_FEATURES: readonly Group<[Value, Value, Value]>[] = [
         true,
       ],
       [['รายงานโครงการและสถิติผู้อ่านบล็อก', 'Project reports and blog read analytics'], false, false, true],
-      [['สถิติพื้นที่ทำงานและนโยบายคำเชิญ', 'Space insights and invitation policies'], false, true, true],
-      [['การส่งออกรายการตรวจสอบเป็น CSV', 'Audit log CSV export'], false, true, true],
+      [['ข้อมูลเชิงลึกของ Space และนโยบายคำเชิญ', 'Space insights and invitation policies'], false, true, true],
+      [['การส่งออกบันทึกการตรวจสอบเป็น CSV', 'Audit log CSV export'], false, true, true],
       [
         ['ระยะเก็บบันทึกการตรวจสอบ', 'Audit log retention'],
         ['30 วัน', '30 days'],
         ['180 วัน', '180 days'],
         ['365 วัน', '365 days'],
       ],
-      [['รายงานพื้นที่ทำงานตามกำหนดเวลา', 'Scheduled Space reports'], false, false, true],
+      [['รายงาน Space ตามกำหนดเวลา', 'Scheduled Space reports'], false, false, true],
       [['การบังคับใช้ 2FA และนโยบายเก็บข้อมูล', 'Enforced 2FA and custom data retention'], false, false, true],
     ],
   },

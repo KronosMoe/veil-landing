@@ -136,11 +136,7 @@ export default function DropdownSelect<T extends string | number>({
                     key={String(option.value)}
                     value={String(option.value)}
                     disabled={option.disabled}
-                    className={cn(
-                      option.colorClassName,
-                      option.disabled && 'opacity-65',
-                      itemClassName,
-                    )}
+                    className={cn(option.colorClassName, option.disabled && 'opacity-65', itemClassName)}
                   >
                     {option.icon}
                     <Typography variant="span" className="truncate">

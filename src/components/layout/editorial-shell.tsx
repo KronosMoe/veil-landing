@@ -30,17 +30,17 @@ export default function EditorialShell({ children, className = '' }: { children:
           </Link>
           <p>
             {t(
-              'Veil รวมแชท ประชุม และงานของทีมไว้ในพื้นที่ทำงาน ใช้ผ่านเบราว์เซอร์หรือแอปเดสก์ท็อปได้',
+              'Veil รวมแชท ประชุม และงานของทีมไว้ในที่เดียว ใช้ผ่านเบราว์เซอร์หรือแอปเดสก์ท็อปได้',
               'Veil brings chat, meetings and shared projects into one Space. Use it in your browser or on desktop.',
             )}
           </p>
         </section>
         <nav aria-label={t('ทำความรู้จัก Veil', 'Explore Veil')}>
           <strong>{t('ทำความรู้จัก Veil', 'Explore Veil')}</strong>
-          <Link to="/#space">{t('พื้นที่ทำงาน', 'Spaces')}</Link>
+          <Link to="/#space">{t('Space', 'Spaces')}</Link>
           <Link to="/#private">{t('แชทและการโทรส่วนตัว', 'Private chat & calls')}</Link>
-          <Link to="/#channels">{t('ประเภทช่อง', 'Channel types')}</Link>
-          <Link to="/#cross-space">{t('แชร์ช่องข้ามพื้นที่ทำงาน', 'Cross-Space')}</Link>
+          <Link to="/#channels">{t('ประเภทแชนเนล', 'Channel types')}</Link>
+          <Link to="/#cross-space">{t('Cross-Space', 'Cross-Space')}</Link>
           <Link to="/#make-it-yours">{t('ธีม', 'Themes')}</Link>
           <Link to="/#apps">{t('แอป', 'Apps')}</Link>
           <a href={APP_URL}>

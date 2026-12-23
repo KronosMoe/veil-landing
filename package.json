@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-thai.mjs src index.html",
     "preview": "vite preview",
     "sync:veil-ui": "node scripts/sync-veil-ui.mjs"
   },

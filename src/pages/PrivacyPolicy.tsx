@@ -83,7 +83,7 @@ You can disable push notifications, adjust quiet hours, hide optional profile de
 
 ### 7. Retention and account deletion
 
-Account details and preferences are used while your account is active. Shared content generally remains available until it is deleted or its retention setting expires. A Space text channel can expire messages after one day, seven days, one month, six months or one year. A saved attachment can remain in Files after its original message expires. Removing a post cannot erase a recipient’s download or a copy already sent to another service. Meeting interactions such as chat and polls are cleared when the meeting ends unless the room is set to keep its history.
+Account details and preferences are used while your account is active. Shared content generally remains available until it is deleted or its retention setting expires. A Space chat channel can expire messages after one day, seven days, one month, six months or one year. A saved attachment can remain in Files after its original message expires. Removing a post cannot erase a recipient’s download or a copy already sent to another service. Meeting interactions such as chat and polls are cleared when the meeting ends unless the room is set to keep its history.
 
 We use session and security records to authenticate devices, investigate abuse and meet legal obligations. The Space audit history available to administrators depends on the plan. Its viewing window is 30 days on Space Free, 180 days on Space Team and 365 days on Space Business. Space attachments may be subject to the retention period of the plan or the settings of the Space. We retain transaction records after cancellation or account closure as needed for accounting or tax duties, refunds, disputes and legal claims.
 

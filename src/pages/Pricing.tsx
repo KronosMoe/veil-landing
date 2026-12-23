@@ -139,7 +139,7 @@ export default function Pricing() {
   const [interval, setInterval] = useState<Interval>('monthly')
   const { language, t } = useLanguage()
   const personal = t('แพ็กเกจส่วนตัว', 'Personal plans')
-  const space = t('แพ็กเกจพื้นที่ทำงาน', 'Space plans')
+  const space = t('แพ็กเกจ Space', 'Space plans')
   return (
     <EditorialShell>
       <Seo {...ROUTE_META[PRICING_PATH][language]} path={PRICING_PATH} />
@@ -184,7 +184,7 @@ export default function Pricing() {
           />
           <PlanGroup
             title={space}
-            unit={t('ราคาต่อพื้นที่ทำงาน ใช้ร่วมกันได้ทั้งทีม', 'Priced per Space, shared by the team')}
+            unit={t('ราคาต่อ Space ใช้ร่วมกันได้ทั้งทีม', 'Priced per Space, shared by the team')}
             plans={SPACE_PLANS}
             interval={interval}
           />

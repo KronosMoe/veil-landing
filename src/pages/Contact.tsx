@@ -108,7 +108,7 @@ export default function Contact() {
             {copyState === 'error' && (
               <div role="status" className="contact-copy-error">
                 {t(
-                  'คัดลอกอัตโนมัติไม่ได้ โปรดเลือกและคัดลอกอีเมลด้านบน',
+                  'คัดลอกอัตโนมัติไม่ได้ เลือกและคัดลอกอีเมลด้านบน',
                   'Could not copy automatically. Select and copy the email address above.',
                 )}
               </div>

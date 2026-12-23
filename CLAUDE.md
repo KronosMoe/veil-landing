@@ -15,6 +15,10 @@ Work from this repository's root. This workflow is mandatory for code investigat
 
 Keep `AGENTS.md` and `CLAUDE.md` synchronized. Apply every edit to both files in the same change.
 
+## Localization
+
+Thai is this site's first language. The standards are in the `veil` repository, `docs/LOCALIZATION.md` and `docs/THAI_STYLE_GUIDE.md`; terms are in `docs/th-TH.glossary.json` (the feature is `Space`; `พื้นที่ทำงาน` only describes it). That file and `scripts/check-thai.mjs`, which runs in `pnpm lint`, are copies of `veil`'s: edit them there. This repository has no CI, so run `pnpm lint` before publishing. Do not reword the legal pages without the owner's approval.
+
 ## Project Overview
 
 Veil landing page — a single-page marketing/landing site for the Veil product (a privacy-focused team communication platform). The app at https://app.veil.in.th is separate; this repo is only the landing page hosted at https://veil.in.th.

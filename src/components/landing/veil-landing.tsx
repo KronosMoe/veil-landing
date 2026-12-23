@@ -81,10 +81,10 @@ export default function VeilLanding() {
             </span>
           </div>
           <div>
-            <h2>{t('การเข้ารหัสจากต้นทางถึงปลายทาง', 'End\u2011to\u2011end encryption')}</h2>
+            <h2>{t('การเข้ารหัสแบบ End-to-End', 'End\u2011to\u2011end encryption')}</h2>
             <p>
               {t(
-                'แชทและการโทรส่วนตัว รวมถึงแชทและสื่อประชุมที่ใช้ MLS เข้ารหัสจากต้นทางถึงปลายทาง ไวท์บอร์ด กระดานงาน และโพสต์ใช้คีย์ที่ Veil จัดการ',
+                'แชทและการโทรส่วนตัว รวมถึงแชทและสื่อประชุมที่ใช้ MLS เข้ารหัสแบบ End-to-End ไวท์บอร์ด บอร์ดงาน และโพสต์ใช้คีย์ที่ Veil จัดการ',
                 'Private chats and calls use end-to-end encryption, as do chats and meeting media using MLS. Whiteboards, tasks and posts use keys Veil manages.',
               )}
             </p>
@@ -108,7 +108,7 @@ export default function VeilLanding() {
         </section>
         <section className="closing" id="begin" data-object="closing-field">
           <div className="closing-copy">
-            <Title lines={[t('สร้างพื้นที่ทำงานของคุณ', 'Start your Space')]} />
+            <Title lines={[t('สร้าง Space ของคุณ', 'Start your Space')]} />
             <div className="closing-actions">
               <ActionLink href={APP_URL}>
                 {t('เปิด Veil', 'Open Veil')} <ArrowUpRight size={18} />
