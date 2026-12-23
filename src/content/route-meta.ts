@@ -4,7 +4,7 @@ export const ROUTE_META = {
   [BASE_PATH]: {
     th: {
       title: 'Veil — คุยงานและลงมือทำในพื้นที่ทำงานเดียวกัน',
-      description: 'รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมใน Space ของ Veil ใช้งานผ่านเบราว์เซอร์หรือแอปเดสก์ท็อป',
+      description: 'รวมแชท ประชุม ไวท์บอร์ด ไฟล์ และงานของทีมใน Space ของ Veil ใช้งานผ่านเบราว์เซอร์',
     },
     en: {
       title: 'Veil — Keep the work with the conversation',

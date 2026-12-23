@@ -30,8 +30,8 @@ export default function EditorialShell({ children, className = '' }: { children:
           </Link>
           <p>
             {t(
-              'Veil รวมแชท ประชุม และงานของทีมไว้ในที่เดียว ใช้ผ่านเบราว์เซอร์หรือแอปเดสก์ท็อปได้',
-              'Veil brings chat, meetings and shared projects into one Space. Use it in your browser or on desktop.',
+              'Veil รวมแชท ประชุม และงานของทีมไว้ในที่เดียว ใช้ผ่านเบราว์เซอร์ได้',
+              'Veil brings chat, meetings and shared projects into one Space. Use it in your browser.',
             )}
           </p>
         </section>

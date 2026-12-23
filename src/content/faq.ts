@@ -25,6 +25,6 @@ export const FAQS = [
   },
   {
     q: 'Where can I use Veil?',
-    a: 'Use Veil in your browser or in the desktop app. Sign in with the same account to return to your Spaces.',
+    a: 'Use Veil in your browser. Sign in with the same account to return to your Spaces.',
   },
 ] as const
