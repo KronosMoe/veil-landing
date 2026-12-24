@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Matrix4, type Group, type InstancedMesh, type Mesh, type ShaderMaterial, type Texture } from 'three'
 import { DEVICE } from '../choreography'
-import { BUTTON, GRILLE, type Finish, type Geometry, type Materials } from './kit'
+import { BUTTON, ETCHING, GRILLE, KEYS, type Finish, type Geometry, type Materials } from './kit'
 import { createMatrix } from './matrix'
 import { createShadow } from './shadow'
 
@@ -123,11 +123,12 @@ export default function Pager({
           <mesh
             geometry={geometry.plane}
             material={etched.material}
-            position={[-34.5, -22.4, 5.04]}
-            scale={[19.2, 7.2, 1]}
+            position={[ETCHING.x, ETCHING.y, 5.04]}
+            scale={[ETCHING.width, ETCHING.height, 1]}
           />
-          <mesh geometry={geometry.key} material={materials.inset} position={[1, -22.4, 4.6]} castShadow />
-          <mesh geometry={geometry.key} material={materials.inset} position={[12, -22.4, 4.6]} castShadow />
+          {KEYS.x.map((x) => (
+            <mesh key={x} geometry={geometry.key} material={materials.inset} position={[x, KEYS.y, 4.6]} castShadow />
+          ))}
         </group>
         <group ref={keys}>
           <mesh

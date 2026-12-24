@@ -148,6 +148,8 @@ Anything sticky that must cover it needs its own `z-index: 2`.
   face-on the DOM version takes over, so the text is sharp and controls work.
 - The pointer opens perforations in the hero shell. `trail.ts` records the stroke. They close
   before the device grows, because near the reader they stop looking like a grille.
+- Pores open whole, and only in the flat of the front. `FITTINGS` in `scene/kit.ts` lists what sits
+  there, and the shell stays solid around each. Add any new key or mark to it.
 - The hero and closing devices keep only the soft shadow they carry, close under the housing. The
   page is too far behind them for a cast shadow, which would land well away from the device.
 - Rendering is on demand. Scrolling and pointer movement request frames; displays

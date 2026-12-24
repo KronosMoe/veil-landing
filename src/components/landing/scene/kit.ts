@@ -98,6 +98,19 @@ function silhouette(inset = 0) {
 export const BUTTON = { x: 33.5, y: -6.5, width: 20, height: 11 }
 export const GRILLE = { x: 33.5, y: 12, columns: 7, rows: 6, pitch: 3 }
 export const LENS = { width: 62, height: 41 }
+export const KEYS = { x: [1, 12], y: -22.4, width: 8, height: 4.6 }
+export const ETCHING = { x: -34.5, y: -22.4, width: 19.2, height: 7.2 }
+
+/** What sits in the front, as centre and half size. The shell stays solid around each. */
+const FITTINGS = [
+  [DEVICE.screenX, DEVICE.screenY, LENS.width / 2, LENS.height / 2],
+  [BUTTON.x, BUTTON.y, BUTTON.width / 2, BUTTON.height / 2],
+  [GRILLE.x, GRILLE.y, (GRILLE.columns * GRILLE.pitch) / 2, (GRILLE.rows * GRILLE.pitch) / 2],
+  ...KEYS.x.map((x) => [x, KEYS.y, KEYS.width / 2, KEYS.height / 2]),
+  [ETCHING.x, ETCHING.y, ETCHING.width / 2, ETCHING.height / 2],
+  // The step down to the shoulder, with its bevel.
+  [36, 31, 16, 6.6],
+]
 
 function extrude(shape: Shape, depth: number, bevel: number, small: boolean) {
   return new ExtrudeGeometry(shape, {
@@ -134,7 +147,7 @@ export function createGeometry(small: boolean) {
     screen: new PlaneGeometry(DEVICE.screenWidth, DEVICE.screenHeight),
     button: key(BUTTON.width, BUTTON.height, 5, 2),
     top: key(17, 8, 7, 1.8),
-    key: key(8, 4.6, 3, 1.2),
+    key: key(KEYS.width, KEYS.height, 3, 1.2),
     clip: key(26, 44, 2, 0.9),
     plane: new PlaneGeometry(1, 1),
     shadow: new PlaneGeometry(170, 134),
@@ -163,7 +176,8 @@ function drawWindow(pen: CanvasRenderingContext2D, dark: boolean) {
     fill(mark, 144, 114 + i * 52, 80 + ((i * 53) % 70), 14, 5)
   }
   fill(dark ? '--color-gray-950' : '--color-gray-50', 324, 92, 668, 520, 20)
-  for (let i = 0; i < 6; i++) {
+  // The last row stops above the keys, where the open pores would show half of it.
+  for (let i = 0; i < 5; i++) {
     fill(mark, 352, 140 + i * 78, 44, 44, 13)
     fill(mark, 414, 144 + i * 78, 110, 12, 5)
     fill(quiet, 414, 168 + i * 78, 160 + ((i * 97) % 140), 12, 5)
@@ -216,7 +230,12 @@ export function createStudio(gl: WebGLRenderer, dark: boolean) {
   return texture
 }
 
-/** Lets a pointer open the moulded shell into a perforated grille, sampled from the brush trail. */
+const vec = (values: number[]) => `vec${values.length}(${values.map((value) => value.toFixed(3)).join(', ')})`
+
+/**
+ * Lets a pointer open the moulded shell into a perforated grille, sampled from the brush trail. Only whole pores open,
+ * and only in the flat of the front: across a bevel they would smear, and beside a key they would bare its buried side.
+ */
 function perforate(material: MeshStandardMaterial, trail: Texture) {
   const uniforms = {
     trail: { value: trail },
@@ -228,21 +247,36 @@ function perforate(material: MeshStandardMaterial, trail: Texture) {
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 mould;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nmould = position.xy;')
+      .replace('#include <common>', '#include <common>\nvarying vec2 mould;\nvarying float flatness;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nmould = position.xy;\nflatness = normal.z;')
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec2 mould;\nuniform sampler2D trail;\nuniform vec4 trailFrame;\nuniform vec2 screenSize;\nuniform float reach;',
+        `#include <common>
+        varying vec2 mould;
+        varying float flatness;
+        uniform sampler2D trail;
+        uniform vec4 trailFrame;
+        uniform vec2 screenSize;
+        uniform float reach;
+        float outside(vec2 at, vec4 box) {
+          vec2 q = abs(at - box.xy) - box.zw;
+          return length(max(q, 0.)) + min(max(q.x, q.y), 0.);
+        }`,
       )
       .replace(
         '#include <clipping_planes_fragment>',
         `#include <clipping_planes_fragment>
         vec2 brush = (vec2(gl_FragCoord.x, screenSize.y - gl_FragCoord.y) / screenSize.x - trailFrame.xy) / trailFrame.zw;
         if (all(greaterThan(brush, vec2(0.))) && all(lessThan(brush, vec2(1.)))) {
-          vec2 pore = fract(vec2(mould.x + floor(mould.y / 1.5) * .75, mould.y) / 1.5) - .5;
+          float row = floor(mould.y / 1.5);
+          vec2 pore = fract(vec2(mould.x + row * .75, mould.y) / 1.5) - .5;
+          vec2 centre = mould - pore * 1.5;
+          float room = -outside(centre, ${vec([0, 0, DEVICE.width / 2, DEVICE.height / 2])}) - 2.6;
+          ${FITTINGS.map((box) => `room = min(room, outside(centre, ${vec(box)}));`).join('\n          ')}
           // A pore stays inside its cell, or its neighbours would cut it flat.
-          if (length(pore) < min(texture2D(trail, brush).r * .6, .44) * reach) discard;
+          float open = min(texture2D(trail, brush).r * .6, .44) * reach * smoothstep(1., 2.2, room);
+          if (flatness > .98 && length(pore) < open) discard;
         }`,
       )
   }
