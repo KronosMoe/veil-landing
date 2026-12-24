@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Matrix4, type Group, type InstancedMesh, type Mesh, type ShaderMaterial, type Texture } from 'three'
 import { DEVICE } from '../choreography'
-import { BUTTON, GRILLE, type Finish, type Geometry, type Materials } from './kit'
+import { BUTTON, ETCHING, GRILLE, KEYS, type Finish, type Geometry, type Materials } from './kit'
 import { createMatrix } from './matrix'
 import { createShadow } from './shadow'
 
@@ -20,6 +20,8 @@ export type PagerPose = {
   settle?: number
   /** How far the front cover has come off towards the reader, in device units. */
   lift?: number
+  /** How far the lifted cover is lowered, in device units, so its opening stays around the display. */
+  drop?: number
 }
 
 const rad = Math.PI / 180
@@ -65,7 +67,7 @@ export default function Pager({
   const lens = useRef<Mesh>(null)
   const matrix = useMemo(() => createMatrix(glyph, materials.dark), [glyph, materials.dark])
   useEffect(() => () => matrix.dispose(), [matrix])
-  const shadow = useMemo(() => createShadow({ half: [47, 29], radius: 9, blur: 34 }), [])
+  const shadow = useMemo(() => createShadow({ half: [46, 28], radius: 9, blur: 18 }), [])
   useEffect(() => () => shadow.dispose(), [shadow])
   const shell = reveal ? materials.hero : materials[finish]
   const grille = materials[finish]
@@ -85,9 +87,10 @@ export default function Pager({
     back.current.position.z = -14 - next.open * 40
     board.current.position.z = -1.6 - next.open * 20
     const lift = next.lift ?? 0
-    face.current.position.z = -1 + next.open * 22 + lift
-    keys.current.position.z = next.open * 34 + lift * 1.12
-    lens.current.position.z = 1.3 + next.open * 44 + lift
+    const drop = next.drop ?? 0
+    face.current.position.set(0, -drop, -1 + next.open * 22 + lift)
+    keys.current.position.set(0, -drop, next.open * 34 + lift * 1.12)
+    lens.current.position.set(0, -drop, 1.3 + next.open * 44 + lift)
     const { uniforms } = matrix as ShaderMaterial
     uniforms.time.value = clock.elapsedTime + phaseOffset
     uniforms.label.value = next.power ?? 1
@@ -102,7 +105,7 @@ export default function Pager({
   return (
     <group ref={root} visible={false}>
       <group position={[-screenX, -screenY, 0]}>
-        <mesh geometry={geometry.shadow} material={shadow} position={[-8, -16, -58]} renderOrder={-1} />
+        <mesh geometry={geometry.shadow} material={shadow} position={[-20, -28, -58]} renderOrder={-1} />
         <group ref={back}>
           <mesh geometry={geometry.back} material={shell} castShadow receiveShadow />
           <mesh geometry={geometry.clip} material={materials.inset} position={[8, 0, -2.4]} />
@@ -120,11 +123,12 @@ export default function Pager({
           <mesh
             geometry={geometry.plane}
             material={etched.material}
-            position={[-34.5, -22.4, 5.04]}
-            scale={[19.2, 7.2, 1]}
+            position={[ETCHING.x, ETCHING.y, 5.04]}
+            scale={[ETCHING.width, ETCHING.height, 1]}
           />
-          <mesh geometry={geometry.key} material={materials.inset} position={[1, -22.4, 4.6]} castShadow />
-          <mesh geometry={geometry.key} material={materials.inset} position={[12, -22.4, 4.6]} castShadow />
+          {KEYS.x.map((x) => (
+            <mesh key={x} geometry={geometry.key} material={materials.inset} position={[x, KEYS.y, 4.6]} castShadow />
+          ))}
         </group>
         <group ref={keys}>
           <mesh

@@ -1,6 +1,12 @@
 import { createContext, useContext } from 'react'
 
-export type Language = 'th' | 'en'
+/** The menu lists these. A new one also needs its copy, which `t` takes for each language. */
+export const LANGUAGES = [
+  { value: 'th', name: 'ภาษาไทย' },
+  { value: 'en', name: 'English' },
+] as const
+
+export type Language = (typeof LANGUAGES)[number]['value']
 
 const STORAGE_KEY = 'veil-landing-language'
 

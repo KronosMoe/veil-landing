@@ -28,12 +28,12 @@ test('the hero starts closed at its layout size and clears the headline before i
   assert.equal(separated.settle, 0)
 })
 
-test('the Inbox quiets every signal before it names one or opens', () => {
+test('the Inbox shows only once most signals are quiet', () => {
   for (let i = 0; i <= 100; i++) {
     const pose = inboxPose(i / 100)
-    if (pose.label > 0.05 || pose.open > 0) assert.ok(pose.quiet > 0.98, String(i))
+    if (pose.show > 0) assert.ok(pose.quiet > 0.75, String(i))
   }
-  assert.deepEqual(inboxPose(1), { quiet: 1, label: 1, open: 1 })
+  assert.deepEqual(inboxPose(1), { quiet: 1, show: 1 })
 })
 
 test('the Cross-Space path only moves forward and finishes', () => {

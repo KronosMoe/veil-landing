@@ -1,7 +1,10 @@
 /** Scroll choreography shared by the DOM and the canvas. Pure, so seeking and reverse scrolling retrace the same poses. */
 
-/** Scroll-driven scenes pin only where there is room for them. Keep in step with the same query in the stylesheets. */
-export const PINNED = '(min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)'
+/**
+ * Scroll-driven scenes pin only where there is room for them. Keep in step with the same query in the stylesheets.
+ * Breakpoints are in rem, so a reader who sets larger text gets the layout that has room for it.
+ */
+export const PINNED = '(min-width: 60.0625rem) and (min-height: 38.75rem) and (prefers-reduced-motion: no-preference)'
 
 export const clamp = (value: number) => Math.max(0, Math.min(1, value))
 export const mix = (from: number, to: number, t: number) => from + (to - from) * t
@@ -50,12 +53,11 @@ export function heroPose(progress: number, rest: Box, stage: Box) {
   }
 }
 
-/** Many signals, one indicator, then the Inbox opening from beneath the panel. */
+/** Many signals, then none, then the Inbox in the same box. */
 export function inboxPose(progress: number) {
   return {
-    quiet: phase(progress, 0.06, 0.42),
-    label: phase(progress, 0.38, 0.46),
-    open: phase(progress, 0.46, 0.78),
+    quiet: phase(progress, 0.06, 0.44),
+    show: phase(progress, 0.32, 0.6),
   }
 }
 

@@ -2,12 +2,19 @@ import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from '
 
 const Stage = lazy(() => import('./scene/stage'))
 
+/** Tells the page that no scene is coming, so it does not keep room for one. */
+const standIn = (on: boolean) => document.querySelector('.home')?.classList.toggle('no-scene', on)
+
 // Loading a decorative scene must never take the product tour down with it.
 class SceneBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false }
 
   static getDerivedStateFromError() {
     return { failed: true }
+  }
+
+  componentDidCatch() {
+    standIn(true)
   }
 
   render() {
@@ -22,6 +29,10 @@ export default function SpatialStage() {
     const forced = window.matchMedia('(forced-colors: active)')
     const update = () => {
       if (document.hidden) return
+      const decide = (scene: boolean) => {
+        standIn(!scene)
+        setEnabled(scene)
+      }
       const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
       if (
         forced.matches ||
@@ -29,11 +40,11 @@ export default function SpatialStage() {
         device.connection?.saveData ||
         (device.deviceMemory ?? 8) <= 2
       )
-        return setEnabled(false)
+        return decide(false)
       // WebGL2RenderingContext can exist even when GPU access is disabled.
       const probe = document.createElement('canvas').getContext('webgl2')
       probe?.getExtension('WEBGL_lose_context')?.loseContext()
-      setEnabled(!!probe)
+      decide(!!probe)
     }
     // Let the poster, fonts and controls paint before booting the renderer.
     let idle: number | undefined

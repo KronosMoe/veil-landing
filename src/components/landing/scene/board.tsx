@@ -88,7 +88,7 @@ export function Board({
   const line = useRef<Mesh>(null)
   const canvas = useThree((state) => state.gl.domElement)
   const root = useMemo(() => canvas.closest('main')!, [canvas])
-  const shade = useMemo(() => new ShadowMaterial(), [])
+  const shade = useMemo(() => new ShadowMaterial({ depthWrite: false }), [])
   const material = useMemo(() => createLine(materials), [materials])
   const route = useRef<Route | null>(null)
   const built = useRef('')
