@@ -53,8 +53,9 @@ export default function SpaceSection() {
   const story = useRef<HTMLDivElement>(null)
   const steps = useRef<HTMLDivElement>(null)
   const reduce = useLandingReducedMotion()
-  const { scrollYProgress } = useScroll({ target: steps, offset: ['start 0.6', 'end 0.6'] })
-  const { scrollYProgress: arriving } = useScroll({ target: story, offset: ['start 0.5', 'start -0.62'] })
+  const { scrollYProgress } = useScroll({ target: steps, offset: ['start 0.5', 'end 0.5'] })
+  // The stack is one straight window by the time the first step is there to read.
+  const { scrollYProgress: arriving } = useScroll({ target: story, offset: ['start 0.35', 'start -0.38'] })
   useMotionValueEvent(scrollYProgress, 'change', (value) => {
     const next = Math.min(space.steps.length - 1, Math.max(0, Math.floor(value * space.steps.length)))
     if (active !== next) setActive(next)
@@ -66,7 +67,7 @@ export default function SpaceSection() {
   return (
     <section className="chapter space" id="space" data-object="space">
       <Head title={space.title} body={space.body} />
-      <div className="space-story" ref={story}>
+      <div className="space-story" ref={story} data-object="space-story">
         <div className="deck-pin">
           <span
             className="deck-seat"

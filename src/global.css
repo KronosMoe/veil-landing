@@ -52,7 +52,6 @@
   font: 400 100%/1.625 var(--font-sans);
   color: var(--ink);
   background: var(--paper);
-  scroll-padding-top: 5rem;
 }
 :root.dark {
   color-scheme: dark;
@@ -131,6 +130,13 @@ summary:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 2px;
+}
+/*
+ * Room for the header above what a link or the keyboard brings into view. It is not scroll padding on the page, which
+ * would put the header's own controls out of view, so giving one the focus would scroll the page to look for it.
+ */
+:is(main, footer) :is([id], :focus) {
+  scroll-margin-top: 5rem;
 }
 ::selection {
   background: var(--selected);
@@ -234,7 +240,7 @@ button:focus-visible {
 .missing > svg {
   color: var(--muted);
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25rem) {
   .editorial-header {
     min-height: 60px;
     justify-content: space-between;
@@ -345,7 +351,7 @@ button:focus-visible {
 .missing p {
   font-size: 1.125rem;
 }
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   .editorial-footer {
     grid-template-columns: 1fr 1fr;
     gap: 24px 16px;
@@ -364,7 +370,7 @@ button:focus-visible {
   }
 }
 
-@media (min-width: 901px) {
+@media (min-width: 56.3125rem) {
   .editorial-nav {
     position: absolute;
     left: 50%;
@@ -415,33 +421,29 @@ button:focus-visible {
 }
 .nav-tray {
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 0;
   border-radius: 8px;
   background: var(--hover);
 }
+/* The line is inset from its slot by the padding of the label. */
 .nav-current {
   position: absolute;
-  inset: auto 8px 4px;
+  inset: auto auto 4px 0;
   height: 2px;
-  background: var(--link);
+  background: linear-gradient(var(--link), var(--link)) center / calc(100% - 16px) 100% no-repeat;
 }
-.roll,
-.arrow-swap {
-  display: inline-grid;
-  overflow: clip;
+/* Radix keeps a closing menu until its animation ends. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-floating-surface][data-state='closed'] {
+    animation: menu-out var(--motion-base) var(--ease-standard) forwards;
+    pointer-events: none;
+  }
 }
-.roll {
-  line-height: 1.5;
-}
-.roll > span,
-.arrow-swap > svg {
-  grid-area: 1 / 1;
-}
-.roll > span:last-child {
-  translate: 0 100%;
-}
-.arrow-swap > svg:last-child {
-  translate: -100% 100%;
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    translate: 0 -4px;
+  }
 }
 .bars {
   display: grid;
@@ -529,21 +531,15 @@ button:focus-visible {
 }
 @media (prefers-reduced-motion: no-preference) {
   .editorial-header {
-    transition: border-color var(--motion-base) var(--ease-standard);
+    transition:
+      border-color var(--motion-base) var(--ease-standard),
+      background-color var(--motion-overlay) var(--ease-standard);
   }
-  .roll > span,
-  .arrow-swap > svg {
-    transition: translate var(--motion-overlay) var(--ease-enter);
+  .editorial-header .editorial-button svg {
+    transition: translate var(--motion-base) var(--ease-enter);
   }
-  :is(a, button):is(:hover, :focus-visible) .roll > span:first-child {
-    translate: 0 -100%;
-  }
-  :is(a, button):is(:hover, :focus-visible) .roll > span:last-child,
-  :is(a, button):is(:hover, :focus-visible) .arrow-swap > svg:last-child {
-    translate: 0 0;
-  }
-  :is(a, button):is(:hover, :focus-visible) .arrow-swap > svg:first-child {
-    translate: 100% -100%;
+  .editorial-header .editorial-button:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
   }
   .logo-word {
     transition:
@@ -567,7 +563,12 @@ button:focus-visible {
 .editorial-header[data-stage='2'] {
   border-bottom-color: color-mix(in srgb, var(--ink) 18%, var(--line));
 }
-@media (max-width: 360px) {
+@media (max-width: 18rem) {
+  .editorial-header .logo-word {
+    display: none;
+  }
+}
+@media (max-width: 22.5rem) {
   .editorial-header .editorial-logo {
     font-size: 1.25rem;
     gap: 4px;
@@ -577,10 +578,26 @@ button:focus-visible {
     gap: 4px;
   }
 }
-.footer-language {
+.language-menu {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  min-height: 36px;
+  padding-inline: 10px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.language-menu:is(:hover, [data-state='open']) {
+  background: var(--hover);
+}
+.sheet-row .language-menu {
+  margin-inline-end: -8px;
+}
+/* A word longer than its line breaks before it can widen the page. */
+:is(h1, h2, h3, label, .editorial-site p) {
+  overflow-wrap: break-word;
 }
 :lang(th) h1,
 :lang(th) h2,
@@ -588,15 +605,13 @@ button:focus-visible {
   letter-spacing: normal;
 }
 
-.footer-language label {
-  color: var(--muted);
-}
 .editorial-button:focus-visible,
 .pricing-period button:focus-visible {
   outline: 2px solid var(--flow-focus-ink);
   outline-offset: 3px;
 }
 @media (pointer: coarse) {
+  .language-menu,
   .header-actions .theme-toggle,
   .header-actions .mobile-menu {
     min-width: 44px;

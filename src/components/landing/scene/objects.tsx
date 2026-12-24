@@ -76,7 +76,7 @@ const createRows = (materials: Materials) =>
     `,
   })
 
-/** The Inbox panel: messages thin out until only what needs an answer is left, and the DOM names it. */
+/** The Inbox panel: messages thin out until it is quiet, and the DOM fills it with the Inbox. */
 export function SignalPanel({ geometry, materials, pulse }: ObjectProps) {
   const mesh = useRef<Mesh>(null)
   const anchors = useMemo(() => [createAnchor('inbox-panel'), createAnchor('inbox-track')] as const, [])

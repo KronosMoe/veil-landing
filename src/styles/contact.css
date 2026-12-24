@@ -6,7 +6,7 @@
   padding: clamp(48px, 7vw, 112px) var(--gutter) clamp(64px, 9vw, 144px);
 }
 .contact h1 {
-  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-size: clamp(min(2.75rem, 14vw), 6vw, 5rem);
   letter-spacing: -0.04em;
   line-height: 0.98;
 }
@@ -22,8 +22,9 @@
 .contact-ways > div {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 16px;
   min-height: 56px;
   border-top: 1px solid var(--line);
 }
@@ -68,6 +69,7 @@
 
 .contact-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   padding: clamp(20px, 3vw, 32px);
 }
@@ -83,6 +85,7 @@
 }
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 .field input,
@@ -112,6 +115,7 @@
   border-color: var(--action);
 }
 .topics {
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -161,6 +165,15 @@
   align-items: center;
   gap: 12px 16px;
 }
+.contact-send button,
+.contact-send button * {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+}
+.contact-send button {
+  min-height: 44px;
+}
 .contact-send p {
   max-width: 44ch;
   color: var(--muted);
@@ -173,7 +186,7 @@
   font-size: 0.875rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   .contact,
   .contact-row {
     grid-template-columns: minmax(0, 1fr);

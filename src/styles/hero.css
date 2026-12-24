@@ -14,7 +14,8 @@
   z-index: 2;
 }
 .hero h1 {
-  font-size: clamp(2.75rem, 12.4vw, 6.5rem);
+  /* The vw cap keeps the longest word on a narrow screen when text is set larger. */
+  font-size: clamp(min(2.75rem, 14.6vw), 12.4vw, 6.5rem);
   font-weight: 560;
   letter-spacing: -0.058em;
   line-height: 0.96;
@@ -24,7 +25,7 @@
   display: block;
 }
 :lang(th) .hero h1 {
-  font-size: clamp(2rem, 8.4vw, 5rem);
+  font-size: clamp(min(2rem, 12vw), 8.4vw, 5rem);
   font-weight: 600;
   line-height: 1.34;
   letter-spacing: normal;
@@ -97,7 +98,7 @@
   gap: 0.12em;
   background: var(--paper);
   color: var(--brand-ink);
-  font-size: clamp(5rem, 15vw, 14rem);
+  font-size: clamp(min(5rem, 25vw), 15vw, 14rem);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -194,7 +195,7 @@
 }
 
 /* Tablet, and any wide window too short to pin: the copy sits beside the device. */
-@media (min-width: 701px) {
+@media (min-width: 43.8125rem) {
   .hero-scene {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -217,7 +218,7 @@
 }
 
 /* Keep in step with PINNED in choreography.ts. */
-@media (min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 60.0625rem) and (min-height: 38.75rem) and (prefers-reduced-motion: no-preference) {
   .hero {
     height: 300svh;
     margin-top: -76px;
@@ -306,7 +307,7 @@
     visibility: hidden;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 22.5rem) {
   .pin-whiteboard .annotation-panel {
     top: auto;
     bottom: 100%;

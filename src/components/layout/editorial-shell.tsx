@@ -1,23 +1,41 @@
 import { useEffect, type ReactNode } from 'react'
+import { motion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from '@/assets/icons/veil'
 import { SOCIAL, APP_URL } from '@/content/site'
 import { CONTACT_PATH, PRICING_PATH, PRIVACY_POLICY_PATH, TERM_OF_SERVICE_PATH } from '@/constants/routes'
+import { useKeepPlace } from '@/hooks/use-keep-place'
 import { useLanguage } from '@/hooks/use-language'
-import DropdownSelect from '../ui/dropdown-select'
 import { VeilLogo } from '../landing/veil-logo'
-import SiteHeader from './site-header'
+import { timing } from '@/lib/landing-motion'
 
+/** Where to scroll for an element once its page has settled. Offsets leave out the rise that content arrives with. */
+function restingTop(element: HTMLElement) {
+  let top = -parseFloat(getComputedStyle(element).scrollMarginTop)
+  for (let node: Element | null = element; node instanceof HTMLElement; node = node.offsetParent) top += node.offsetTop
+  return top
+}
+
+/** A page and its footer. The header stands outside, in App, and stays while pages change under it. */
 export default function EditorialShell({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const { pathname, hash } = useLocation()
-  const { language, setLanguage, t } = useLanguage()
+  const { pathname, hash, key } = useLocation()
+  const { t, language } = useLanguage()
+  useKeepPlace(language)
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [pathname, hash])
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) window.scrollTo(0, restingTop(target))
+    else if (!hash) window.scrollTo(0, 0)
+    // `key` is new for every click, so a link to the section already in the address still goes there.
+  }, [pathname, hash, key])
   return (
-    <div className={`editorial-site ${className}`} id="top">
-      <SiteHeader />
+    <motion.div
+      className={className}
+      // Opacity alone: a transform would unpin the scenes that hold still while the page scrolls.
+      // The first page of a visit is there at once.
+      initial={key === 'default' ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: timing.overlay, ease: timing.ease }}
+    >
       {children}
       <footer className="editorial-footer">
         <section className="footer-brand">
@@ -57,24 +75,12 @@ export default function EditorialShell({ children, className = '' }: { children:
           ))}
         </nav>
         <div className="footer-base">
-          <div className="footer-language">
-            <DropdownSelect
-              value={language}
-              onChange={setLanguage}
-              label={t('ภาษา', 'Language')}
-              ariaLabel={t('เลือกภาษา ภาษาไทย', 'Choose language English')}
-              options={[
-                { value: 'th', label: 'ภาษาไทย' },
-                { value: 'en', label: 'English' },
-              ]}
-            />
-          </div>
           <small>© {new Date().getFullYear()} Veil</small>
           <a href="#top">
             {t('กลับด้านบน', 'Back to top')} <ArrowRight className="back-top-icon" size={14} />
           </a>
         </div>
       </footer>
-    </div>
+    </motion.div>
   )
 }

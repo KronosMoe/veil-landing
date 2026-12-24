@@ -15,7 +15,7 @@ import {
   type Texture,
 } from 'three'
 import { useTheme } from '@/hooks/use-theme'
-import { clamp, heroPose, inboxPose, mix, phase, PINNED, trackProgress } from '../choreography'
+import { clamp, heroPose, mix, phase, PINNED, trackProgress } from '../choreography'
 import { createTrail } from '../trail'
 import { createAnchor, type Pulse } from './anchor'
 import { createGeometry, createMaterials, createStudio, WALL } from './kit'
@@ -27,6 +27,8 @@ import Pager, { type PagerPose } from './pager'
 
 const FOV = 26
 const roomy = window.matchMedia(PINNED)
+/** The Space deck sticks wherever it is shown, however short the window. */
+const wide = window.matchMedia('(min-width: 60.0625rem)')
 const { damp } = MathUtils
 
 type Pointer = { x: number; y: number }
@@ -39,6 +41,14 @@ function Rig({ pulse, lean, onSlow }: { pulse: RefObject<Pulse>; lean: RefObject
   const timer = useRef<number | undefined>(undefined)
   const slow = useRef(0)
   const last = useRef(0)
+  const pins = useMemo(
+    () => ({
+      hero: createAnchor('hero-track'),
+      deck: createAnchor('space-story'),
+      inbox: createAnchor('inbox-track'),
+    }),
+    [],
+  )
 
   useLayoutEffect(() => {
     const draw = () => {
@@ -62,6 +72,20 @@ function Rig({ pulse, lean, onSlow }: { pulse: RefObject<Pulse>; lean: RefObject
 
   // Runs before every object, which then reports whether it needs another frame.
   useFrame(({ camera, size, viewport, setDpr }) => {
+    // The browser scrolls the page before this frame is drawn. A canvas that scrolls with the page keeps its objects
+    // on their content in the meantime. While a scene is pinned its content stands still, so the canvas does too.
+    const holds = (read: ReturnType<typeof createAnchor>, top: number) => {
+      const box = read(size.width, size.height)
+      return !!box && box.top <= top && box.top + box.height >= size.height
+    }
+    const pinned =
+      (roomy.matches && (holds(pins.hero, 0) || holds(pins.inbox, 0))) || (wide.matches && holds(pins.deck, 76))
+    const layer = gl.domElement.closest<HTMLElement>('.spatial-stage')
+    const main = layer?.parentElement
+    if (layer && main) {
+      layer.style.position = pinned ? 'fixed' : 'absolute'
+      layer.style.transform = pinned ? '' : `translateY(${-main.getBoundingClientRect().top}px)`
+    }
     const lens = camera as PerspectiveCamera
     const distance = size.height / 2 / Math.tan((FOV * Math.PI) / 360)
     if (lens.position.z !== distance) {
@@ -150,15 +174,6 @@ function createBrush(small: boolean) {
   texture.minFilter = texture.magFilter = LinearFilter
   texture.needsUpdate = true
   return { brush, texture }
-}
-
-/** The Inbox display opens beneath the signal panel, in step with the DOM. */
-function useInboxOpen() {
-  const track = useMemo(() => createAnchor('inbox-track'), [])
-  return (height: number) => {
-    const box = track(1, height)
-    return box && roomy.matches ? inboxPose(trackProgress(box.top, box.height, height)).open : 1
-  }
 }
 
 function Objects({
@@ -266,19 +281,33 @@ function Objects({
     const rest = read.rest(width, height)
     const stage = read.stage(width, height)
     pulse.current.shade = 1
-    if (!track?.onScreen || !rest || !stage) return
+    if (!track || !rest || !stage) return
     const pinned = roomy.matches
+    // The lifted cover is still passing for most of a window after the hero itself has left.
+    if (!track.onScreen && (!pinned || track.top > 0 || track.top + track.height < -height)) return
     const progress = pinned ? trackProgress(track.top, track.height, height) : phase(-track.top / height, 0, 1.4) * 0.3
     if (!pinned && !rest.onScreen) return
     const pose = heroPose(progress, rest, stage)
     if (!pose.live) pulse.current.ambient = true
     const free = 1 - pose.settle
+    // The pores close before the device grows, while they are still small.
+    materials.reveal.reach.value = 1 - phase(progress, 0.3, 0.44)
     const power = phase(performance.now() - started.current, 500, 1500)
     // Past the hero the cover comes off, and the reader is inside.
-    const lift = pinned ? phase((height - track.top - track.height) / height, 0, 0.42) : 0
-    pulse.current.shade = 1 - phase(lift, 0, 0.3)
+    const past = pinned ? (height - track.top - track.height) / height : 0
+    const lift = phase(past, 0, 0.42)
+    // The page is far behind the device here, and a shadow that far off would land well away from it. The device keeps
+    // only the soft one it carries, and the shadows on the page return once the cover has left.
+    if (pinned) pulse.current.shade = phase(past, 1.7, 2)
+    // Nearer the reader the cover also climbs faster than the recording. Once the foot of the recording is above the
+    // middle of the window that would pull the opening off it, so the cover is lowered by the difference.
+    const near = lift * (height * 0.95 + 4 * pose.scale)
+    const foot = stage.y + stage.height / 2
+    const above = (Math.hypot(foot, 60) - foot) / 2
+    const drop = (above * near * 2 * Math.tan((FOV * Math.PI) / 360)) / height
     return {
       lift: (lift * height * 0.95) / pose.scale,
+      drop: drop / pose.scale,
       ...pose,
       screen: pinned ? pose.screen : 0,
       yaw: pose.yaw + lean.current.x * 9 * free,
@@ -291,6 +320,10 @@ function Objects({
     const box = read.closing(width, height)
     if (!box?.onScreen) return
     pulse.current.ambient = true
+    // The page is far behind the device here, and a shadow that far off would fall across the footer. The device keeps
+    // only the soft one it carries.
+    const field = read.field(width, height)
+    if (field) pulse.current.shade *= 1 - phase((height - field.top) / height, 0, 0.3)
     const travel = phase((height - box.top) / height, 0.1, 0.9)
     const scale = box.width / 112
     const open = (1 - travel) * 0.8
@@ -298,7 +331,7 @@ function Objects({
     const power = clamp(
       (pulse.current.signal.y - pulse.current.signal.scroll - box.top - box.height * 0.1) / (box.height * 0.3),
     )
-    return { x: box.x - 11 * scale, y: box.y - 5 * scale, scale, pitch: 16, yaw: -26, roll: 5, open, power }
+    return { x: box.x - 14 * scale, y: box.y - 5 * scale, scale, pitch: 16, yaw: -26, roll: 5, open, power }
   }
 
   /** The page is far behind a whole pager, and right behind the page once the reader is inside it. */
@@ -310,8 +343,6 @@ function Objects({
     const outside = phase((height - end.top) / height, 0.05, 0.75)
     return mix(mix(height * 0.8, WALL, inside), height * 0.5, outside)
   }
-
-  const inbox = useInboxOpen()
 
   const device = { geometry, materials, glyph: screen.texture }
   const parts = { geometry, materials, pulse }
@@ -331,7 +362,6 @@ function Objects({
       <Display {...parts} small={small} name="space-display" />
       <Display {...parts} small={small} name="private-display" />
       <Display {...parts} small={small} name="inbox-panel" />
-      <Display {...parts} small={small} name="inbox-display" open={inbox} />
       <Display {...parts} small={small} name="channel-display" />
       <Display {...parts} small={small} name="cross-display" />
       <Display {...parts} small={small} name="theme-display" />
@@ -344,7 +374,7 @@ export default function Stage() {
   const theme = useTheme()
   const [retired, setRetired] = useState(false)
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
-  const [small] = useState(() => window.innerWidth <= 960)
+  const [small] = useState(() => !wide.matches)
   const pulse = useRef<Pulse>({
     ambient: false,
     shade: 1,
@@ -356,8 +386,12 @@ export default function Stage() {
   useEffect(() => {
     const main = canvas?.closest('main')
     if (!canvas || !main) return
-    const show = () => main.classList.add('has-scene')
-    const fallback = () => main.classList.remove('has-scene')
+    const swap = (scene: boolean) => {
+      main.classList.toggle('has-scene', scene)
+      main.classList.toggle('no-scene', !scene)
+    }
+    const show = () => swap(true)
+    const fallback = () => swap(false)
     canvas.addEventListener('webglcontextlost', fallback)
     canvas.addEventListener('webglcontextrestored', show)
     show()
@@ -372,6 +406,7 @@ export default function Stage() {
   return (
     <Canvas
       style={{ pointerEvents: 'none' }}
+      resize={{ scroll: false }}
       frameloop="demand"
       dpr={small ? [1, 1.5] : [1, 1.75]}
       camera={{ fov: FOV, position: [0, 0, 1000] }}

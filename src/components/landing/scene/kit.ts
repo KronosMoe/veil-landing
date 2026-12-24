@@ -222,6 +222,8 @@ function perforate(material: MeshStandardMaterial, trail: Texture) {
     trail: { value: trail },
     trailFrame: { value: new Vector4(0, 0, 1, 1) },
     screenSize: { value: new Vector2(1, 1) },
+    /** 1 while the pointer may open the shell, 0 once the device is too near to read as a grille. */
+    reach: { value: 1 },
   }
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
@@ -231,7 +233,7 @@ function perforate(material: MeshStandardMaterial, trail: Texture) {
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec2 mould;\nuniform sampler2D trail;\nuniform vec4 trailFrame;\nuniform vec2 screenSize;',
+        '#include <common>\nvarying vec2 mould;\nuniform sampler2D trail;\nuniform vec4 trailFrame;\nuniform vec2 screenSize;\nuniform float reach;',
       )
       .replace(
         '#include <clipping_planes_fragment>',
@@ -239,7 +241,8 @@ function perforate(material: MeshStandardMaterial, trail: Texture) {
         vec2 brush = (vec2(gl_FragCoord.x, screenSize.y - gl_FragCoord.y) / screenSize.x - trailFrame.xy) / trailFrame.zw;
         if (all(greaterThan(brush, vec2(0.))) && all(lessThan(brush, vec2(1.)))) {
           vec2 pore = fract(vec2(mould.x + floor(mould.y / 1.5) * .75, mould.y) / 1.5) - .5;
-          if (length(pore) < texture2D(trail, brush).r * .6) discard;
+          // A pore stays inside its cell, or its neighbours would cut it flat.
+          if (length(pore) < min(texture2D(trail, brush).r * .6, .44) * reach) discard;
         }`,
       )
   }

@@ -10,9 +10,11 @@ import { useLanguage } from '@/hooks/use-language'
 import { disclosureMotion, EASE, scrimMotion, stateTransition } from '@/lib/app/motion'
 import { mechanism, press, timing } from '@/lib/landing-motion'
 import { VeilLogo } from '../landing/veil-logo'
+import NavMarkers from './nav-markers'
 import { ActionLink, MotionButton } from '../ui/animated-controls'
 import Button from '../ui/button'
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRoot, DropdownMenuTrigger } from '../ui/dropdown-menu'
+import LanguageMenu from '../ui/language-menu'
 import ThemeToggle from '../ui/theme-toggle'
 
 const SECTION_IDS = ['space', 'private', 'inbox', 'channels', 'cross-space', 'make-it-yours', 'apps']
@@ -97,16 +99,6 @@ function useActiveSection(enabled: boolean) {
   return enabled ? active : null
 }
 
-/** A label that rolls to a copy of itself while its link is hovered or focused. */
-function Roll({ children }: { children: string }) {
-  return (
-    <span className="roll">
-      <span>{children}</span>
-      <span aria-hidden="true">{children}</span>
-    </span>
-  )
-}
-
 function Bars({ open, reduced }: { open: boolean; reduced: boolean }) {
   if (reduced) return open ? <X size={20} /> : <Menu size={20} />
   const transition = { duration: timing.overlay, ease: timing.ease }
@@ -119,6 +111,7 @@ function Bars({ open, reduced }: { open: boolean; reduced: boolean }) {
   )
 }
 
+/** One header for every page, so its parts can move from one page's state to the next. */
 export default function SiteHeader() {
   const reduced = useLandingReducedMotion()
   const compact = useCompactNav()
@@ -132,6 +125,8 @@ export default function SiteHeader() {
   const [featuresOpen, setFeaturesOpen] = useState(false)
   const [hot, setHot] = useState<string | null>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
+  /** Set when the pointer closed the menu by moving on, so focus does not call it back. */
+  const movedOn = useRef(false)
   const open = menuOpen && compact
   const section = useActiveSection(pathname === '/')
 
@@ -144,6 +139,8 @@ export default function SiteHeader() {
   useEffect(() => {
     if (!compact) setMenuOpen(false)
   }, [compact])
+
+  useEffect(() => setMenuOpen(false), [pathname])
 
   useEffect(() => {
     if (!open) return
@@ -174,23 +171,27 @@ export default function SiteHeader() {
   const pricing = t('ราคา', 'Pricing')
   const contact = t('ติดต่อ', 'Contact')
   const close = () => setMenuOpen(false)
-  const lit = featuresOpen ? 'features' : hot
+  const lit = hot ?? (featuresOpen ? 'features' : null)
+  const page = { [PRICING_PATH]: 'pricing', [CONTACT_PATH]: 'contact' }[pathname]
+  const current = page ?? (section && 'features')
 
-  function slot(id: string, index: number, current: boolean, children: ReactNode) {
+  function slot(id: string, index: number, children: ReactNode) {
     return (
       <motion.div
         variants={part}
         custom={index}
         className="nav-slot"
-        onPointerEnter={() => setHot(id)}
-        onFocus={() => setHot(id)}
+        data-slot-id={id}
+        onPointerEnter={() => {
+          setHot(id)
+          if (id === 'features' || !featuresOpen) return
+          movedOn.current = true
+          setFeaturesOpen(false)
+        }}
+        onFocus={(event) => {
+          if (event.target.matches(':focus-visible')) setHot(id)
+        }}
       >
-        {lit === id && (
-          <motion.span layoutId="nav-tray" className="nav-tray" transition={mechanism} aria-hidden="true" />
-        )}
-        {current && (
-          <motion.span layoutId="nav-current" className="nav-current" transition={mechanism} aria-hidden="true" />
-        )}
         {children}
       </motion.div>
     )
@@ -205,16 +206,18 @@ export default function SiteHeader() {
         </Link>
       </motion.div>
       <div className="header-actions">
+        {!compact && (
+          <motion.div variants={part} custom={4}>
+            <LanguageMenu />
+          </motion.div>
+        )}
         <motion.div variants={part} custom={4}>
           <ThemeToggle />
         </motion.div>
         <motion.div variants={part} custom={5}>
           <ActionLink href={APP_URL}>
-            <Roll>{t('เปิด Veil', 'Open Veil')}</Roll>
-            <span className="arrow-swap" aria-hidden="true">
-              <ArrowUpRight size={17} />
-              <ArrowUpRight size={17} />
-            </span>
+            {t('เปิด Veil', 'Open Veil')}
+            <ArrowUpRight size={17} aria-hidden="true" />
           </ActionLink>
         </motion.div>
         {compact && (
@@ -296,6 +299,13 @@ export default function SiteHeader() {
                     </NavLink>
                   </motion.div>
                 ))}
+                <motion.div variants={row}>
+                  <motion.span variants={rule} className="sheet-rule" aria-hidden="true" />
+                  <div className="sheet-row">
+                    {t('ภาษา', 'Language')}
+                    <LanguageMenu />
+                  </div>
+                </motion.div>
               </motion.nav>
             </>
           )}
@@ -310,20 +320,26 @@ export default function SiteHeader() {
             if (!event.currentTarget.contains(event.relatedTarget)) setHot(null)
           }}
         >
+          <NavMarkers hover={lit} current={current} />
           {slot(
             'features',
             1,
-            section !== null,
-            <DropdownMenuRoot modal={false} onOpenChange={setFeaturesOpen}>
+            <DropdownMenuRoot modal={false} open={featuresOpen} onOpenChange={setFeaturesOpen}>
               <DropdownMenuTrigger asChild>
                 <Button unstyled className="editorial-product-trigger">
-                  <Roll>{features}</Roll>
+                  {features}
                   <motion.span animate={{ rotate: featuresOpen ? 180 : 0 }} transition={stateTransition}>
                     <ChevronDown size={14} aria-hidden="true" />
                   </motion.span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
+              <DropdownMenuContent
+                align="start"
+                onCloseAutoFocus={(event) => {
+                  if (movedOn.current) event.preventDefault()
+                  movedOn.current = false
+                }}
+              >
                 {sections.map(([id, name]) => (
                   <DropdownMenuItem key={id} asChild>
                     <Link to={`/#${id}`} aria-current={section === id ? 'location' : undefined}>
@@ -334,22 +350,8 @@ export default function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenuRoot>,
           )}
-          {slot(
-            'pricing',
-            2,
-            pathname === PRICING_PATH,
-            <NavLink to={PRICING_PATH}>
-              <Roll>{pricing}</Roll>
-            </NavLink>,
-          )}
-          {slot(
-            'contact',
-            3,
-            pathname === CONTACT_PATH,
-            <NavLink to={CONTACT_PATH}>
-              <Roll>{contact}</Roll>
-            </NavLink>,
-          )}
+          {slot('pricing', 2, <NavLink to={PRICING_PATH}>{pricing}</NavLink>)}
+          {slot('contact', 3, <NavLink to={CONTACT_PATH}>{contact}</NavLink>)}
         </nav>
       )}
       {!reduced && <motion.div aria-hidden="true" className="page-progress" style={{ scaleX: progress }} />}

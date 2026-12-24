@@ -35,19 +35,7 @@ function fit(mesh: Mesh, source: Float32Array, width: number, height: number) {
  * The window frame around a recording: the app's own 0.75rem inset, floating over the page. The DOM draws the
  * picture. `data-finish` on the element recolours the frame, the way a theme recolours the window in the app.
  */
-export function Display({
-  name,
-  geometry,
-  materials,
-  pulse,
-  small,
-  open,
-}: PartProps & {
-  name: string
-  small: boolean
-  /** 0 to 1, for a canvas that slides open. */
-  open?: (height: number) => number
-}) {
+export function Display({ name, geometry, materials, pulse, small }: PartProps & { name: string; small: boolean }) {
   const group = useRef<Group>(null)
   const frame = useRef<Mesh>(null)
   const inside = useRef<Mesh>(null)
@@ -68,10 +56,9 @@ export function Display({
   useFrame(({ size }, delta) => {
     if (!group.current || !frame.current || !inside.current || !under.current) return
     const box = anchor(size.width, size.height)
-    const shown = open ? open(size.height) : 1
-    group.current.visible = !!box?.onScreen && shown > 0.02
-    if (!box || !group.current.visible) return
-    const height = Math.max(BASE * 0.2, box.height * shown)
+    group.current.visible = !!box?.onScreen
+    if (!box?.onScreen) return
+    const { height } = box
     const key = `${Math.round(box.width)} ${Math.round(height)}`
     if (key !== built.current) {
       built.current = key
@@ -81,7 +68,7 @@ export function Display({
       shade.uniforms.span.value.set(box.width + 120, height + 120)
       shade.uniforms.half_.value.set(box.width / 2, height / 2)
     }
-    group.current.position.set(box.x, -(box.top + height / 2 - size.height / 2), 0)
+    group.current.position.set(box.x, -box.y, 0)
     const finish = box.element.dataset.finish
     color.copy(materials.frame.color)
     if (finish) color.set(finish)

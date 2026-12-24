@@ -266,13 +266,13 @@
   border-block-end: 0;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 65rem) {
   .plan-groups {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) {
   .plan-group ul {
     grid-auto-flow: row;
   }

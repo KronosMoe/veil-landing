@@ -18,8 +18,9 @@ products, and never narrates the people in a clip (Fieldnorth and Pantry Lane ar
 ## The journey
 
 The page is Veil's own window, seen in depth. The hero opens a pager and finds
-the app's window inside it. Its cover lifts past the reader, and everything until
-the closing floats over one neutral surface: canvases in the app's 0.75rem frame,
+the app's window inside it. Its cover lifts past the reader, with its opening always
+around the window, and the first heading follows below its foot. Everything until the
+closing floats over one neutral surface: canvases in the app's 0.75rem frame,
 portraits, channel tiles and Spaces. One hairline runs the whole way down, through
 the gutters and between the two people and the two Spaces, and a short Vermilion
 signal travels along it as the page scrolls. It ends at the closing device, whose
@@ -33,20 +34,22 @@ display wakes when the signal arrives.
    in after a second, moves up and down three times to say that the page scrolls,
    then rests.
 2. **Space** (`#space`) — Chat, Whiteboard and Meeting float apart and close into
-   one canvas. On desktop the steps bring each tab to the front; on narrow screens
-   each step carries its own clip.
+   one canvas, which is straight before the first step is in the middle of the window and
+   holds still until the last one has passed it. On desktop the steps bring each tab to
+   the front; on narrow screens each step carries its own clip.
 3. **Private** (`#private`) — two portraits turn to each other across a private chat,
    and the call is started from it. A message passes each way on the line behind.
-4. **Inbox** (`#inbox`) — messages pass as rows until only what needs an answer is
-   left. The panel closes to that row and the real Inbox opens beneath it.
+4. **Inbox** (`#inbox`) — messages pass through one box as rows until it is quiet. The same
+   box then fills with the real Inbox and the three things to know about it. The box never
+   changes size.
 5. **Channels** (`#channels`) — six tiles and one canvas, which takes the shape each
    kind of channel needs. It shows channels being made until a tile is chosen.
 6. **Cross-Space** (`#cross-space`) — two Spaces and the line between them, with a
    message travelling each way.
 7. **Make it yours** (`#make-it-yours`) — theme presets. Choosing one recolours
    the window around the recording, as it does in the app.
-8. **Apps** (`#apps`) — a patch field: every provider is wired into the canvas
-   where an update arrives in a channel.
+8. **Apps** (`#apps`) — a line from every provider's name runs into one, which plugs into the
+   canvas where an update arrives in a channel. On narrow screens the lines gather downwards.
 9. Encryption band (a core behind translucent veils), FAQ (with its `FAQPage`
    JSON-LD), and the closing call to action with a link to the separate pricing page.
 
@@ -114,12 +117,22 @@ when `PINNED` matches. The same media query is repeated in `hero.css` and
 `veil-landing.css`; change all of them together. Smaller or shorter windows use
 ordinary scrolling.
 
+Turning a phone, resizing a window or changing the language changes the page's length.
+`use-keep-place.ts` puts back what the reader was looking at. A pinned scene marks its settled moment with `data-rest`.
+
+Do not set `scroll-padding` on the page for the sticky header. A closing menu gives its button the
+focus, and the browser would scroll half a window to look for it. Targets carry `scroll-margin-top`.
+
 ## 3D
 
-`spatial-stage.tsx` lazy-loads `scene/stage.tsx` after the first paint. One fixed
-React Three Fiber canvas sits above section backgrounds and below section content.
+`spatial-stage.tsx` lazy-loads `scene/stage.tsx` after the first paint. One
+React Three Fiber canvas the size of the window sits above section backgrounds and below
+section content.
 Anything sticky that must cover it needs its own `z-index: 2`.
 
+- The browser scrolls before the canvas can redraw. `Rig` therefore lets the canvas scroll
+  with the page between frames, and fixes it only while the hero, the Space deck or the
+  Inbox is pinned. A new pinned scene has to be added to `pins`, or its frame will drift.
 - One world unit is one CSS pixel at z = 0. Objects find their place through DOM
   elements marked `data-object`, read by `scene/anchor.ts`.
 - `scene/kit.ts` builds all geometry, materials and the studio lighting in code.
@@ -133,21 +146,28 @@ Anything sticky that must cover it needs its own `z-index: 2`.
   mounted by a matching `<Display>` in `scene/stage.tsx`.
 - The hero display shows the same `<video>` as the DOM stage. Once the device is
   face-on the DOM version takes over, so the text is sharp and controls work.
-- The pointer opens perforations in the hero shell. `trail.ts` records the stroke.
+- The pointer opens perforations in the hero shell. `trail.ts` records the stroke. They close
+  before the device grows, because near the reader they stop looking like a grille.
+- The hero and closing devices keep only the soft shadow they carry, close under the housing. The
+  page is too far behind them for a cast shadow, which would land well away from the device.
 - Rendering is on demand. Scrolling and pointer movement request frames; displays
   tick only while they are on screen, and nothing renders in a hidden tab. Slow
   devices drop to a pixel ratio of 1, then lose the canvas.
 - Narrow screens use lighter geometry, no shadow map and a lower pixel ratio.
 
 The header (`site-header.tsx`) uses the same parts. It arrives once per visit, a part at a
-time. One hover tray and one selected-state underline glide between links on `mechanism`, and the
-current underline follows the section in view. Labels roll to a copy of themselves, the Open Veil
-arrow leaves and re-enters along its diagonal, and the wordmark folds into the mark once the page
-is scrolled. Below 900px the menu is a sheet that wipes open and then its rows rise in turn, with
-Features as an inline disclosure. Everything is solid and flat; under reduced motion the tray,
+time. One header serves every page (`App.tsx`). Its one hover tray and one current-page line
+slide between links on `mechanism` (`nav-markers.tsx`), the line follows the section in view, and
+a new page fades in under it. Labels stay still, the Open Veil arrow moves a
+little along its diagonal, and the wordmark folds into the mark once the page
+is scrolled. Below 56.25rem (900px at the usual text size) the menu is a sheet that wipes open and then its rows rise in turn, with
+Features as an inline disclosure. The language menu, which lists
+`LANGUAGES` from `use-language.ts`, stands beside the theme button, and is the
+last row of the sheet on narrow screens. Everything is solid and flat; under reduced motion the tray,
 underline and sheet still change state but nothing travels.
 
-The `has-scene` class on `<main>` hides the CSS and image stand-ins. They cover
+The `has-scene` class on `<main>` hides the CSS and image stand-ins. `no-scene` says that none is
+coming, and gives back the room kept for the pager's cover. They cover
 loading, missing WebGL, a lost context, reduced motion, forced colors, data saver
 and low device memory. `public/device/{pale,graphite}.webp` are renders of the
 device; make new ones if its shape changes. `public/showcase/finish-*.webp` is a
