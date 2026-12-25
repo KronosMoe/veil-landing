@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { useInView } from 'framer-motion'
 import { APPS } from '@/content/site'
 import { APPS_TH } from '@/content/site-th'
@@ -74,7 +74,7 @@ export default function AppsSection() {
   return (
     <section className="chapter apps" id="apps" data-object="apps">
       <Head title={apps.title} body={apps.body} />
-      <div className="patch" ref={ref} data-live={visible}>
+      <div className="patch" ref={ref} data-live={visible} style={{ '--apps': count } as CSSProperties}>
         <ul aria-label={t('รายชื่อแอปที่เชื่อมต่อได้', 'Apps in the catalogue')} onPointerLeave={() => setActive(null)}>
           {apps.names.map((name, i) => (
             <li key={name} data-active={active === i} onPointerEnter={() => setActive(i)}>
@@ -99,7 +99,7 @@ export default function AppsSection() {
                     className="wire-signal"
                     d={d}
                     pathLength={1}
-                    style={{ animationDelay: `${(((i * 5) % count) / count) * -4.8}s` }}
+                    style={{ animationDelay: `${(((i * 7) % count) / count) * -4.8}s` }}
                   />
                 ))}
             </>

@@ -613,7 +613,8 @@
 .patch svg {
   display: block;
   width: 100%;
-  height: 528px;
+  /* One row of the list per app, so every line meets its name. */
+  height: calc(var(--apps) * 2.75rem);
   overflow: visible;
 }
 .patch path {
