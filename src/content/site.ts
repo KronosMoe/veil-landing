@@ -169,7 +169,5 @@ export const APPS = {
     'Google Drive',
     'Microsoft 365',
     'Dropbox',
-    'Google Calendar',
-    'Outlook Calendar',
   ],
 }
