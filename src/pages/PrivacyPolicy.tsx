@@ -56,7 +56,7 @@ Inbox personalisation helps organise your activity. We do not use your personal 
 
 Calls started from a private chat, and meetings in a Space that uses end-to-end encryption, are end-to-end encrypted too. Other meetings use transport encryption to the media service. In-call interactions such as polls, reactions and raised hands have a separate delivery path and do not share that protection.
 
-Some content is encrypted with keys Veil manages rather than end to end: whiteboards, Task Board items, Blog posts and Forum titles. Channel names, thread titles and who voted in a poll are readable by Veil. When you ask for a link preview, Veil fetches that link for you.
+Some content is encrypted with keys Veil manages rather than end to end: whiteboards, Task Board items, Blog posts and Forum titles. Channel names, thread titles and who voted in a poll are readable by Veil. When a message contains a link, Veil fetches that link to show a preview, so Veil can see the link.
 
 Your devices accept new keys from the people you talk to automatically. You can compare safety numbers in the app if you want to be certain you are talking to the right devices.
 
