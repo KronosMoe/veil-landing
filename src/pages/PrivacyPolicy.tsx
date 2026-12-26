@@ -35,7 +35,7 @@ For privacy questions or a rights request, email [support@veil.in.th](mailto:sup
 
 **Connected services.** When an authorised member connects an app, we process the provider and Space identifiers, connection credentials and permissions, configured channel routes and delivery or action records. Depending on the feature, this may include a resource link and its preview, task details being synchronised, or an incoming webhook payload.
 
-**AI apps.** If you connect an AI app to Veil's MCP server, it can read or change your personal tasks and the tasks assigned to you, only with the permissions you approve. Veil keeps a short record of each request: which app, the action, the result and the time. You can see it and revoke access at any time in **Settings → AI & MCP**. What the app reads is available to that app, and its provider's policy applies.
+**AI apps.** If you connect an AI app to Veil's MCP server, it can read or change your personal tasks and the tasks assigned to you, see or set your status and custom status, and see your unread private chats and personal task reminders, only with the permissions you approve. For an unread chat it sees who wrote, when and how many messages, never the message text. Veil keeps a short record of each request: which app, the action, the result and the time. You can see it and revoke access at any time in **Settings → AI & MCP**. What the app reads is available to that app, and its provider's policy applies.
 
 Without information required by law or for the service agreement, we may be unable to create an account, verify your identity, activate a paid plan or issue the relevant billing documents.
 
@@ -70,7 +70,7 @@ Authorised devices hold the keys needed to open encrypted history. If you set up
 - **Space administrators and moderators.** Their permissions determine which membership details, reports, audit events and Space insights they can view. A report can include content the reporter chooses to disclose.
 - **Service providers.** Email providers deliver verification, account, billing and attention messages. Browser or operating system push providers handle notifications if you enable them. Media services route calls, and object storage holds uploaded files. When you open the GIF picker, your device connects to KLIPY to load results. KLIPY receives your IP address and any search terms you enter.
 - **Payment providers.** Stripe Payments (Thailand) Limited and parties involved in payment processing handle billing, receipts, refunds, fraud prevention and legal obligations. See [Stripe’s Privacy Policy](https://stripe.com/privacy).
-- **AI apps.** An AI app you connect receives the personal tasks its permissions allow. The app's provider handles that information under its own policy.
+- **AI apps.** An AI app you connect receives the tasks, status and inbox details its permissions allow. The app's provider handles that information under its own policy.
 - **Apps and webhook destinations.** An enabled integration exchanges the information needed for the requested preview, action, event delivery or task sync. The external provider handles the information it receives under its own policy. Check the destination and permissions before connecting an app or sending content.
 - **Authorities.** We may disclose information in response to a lawful order or other legal obligation.
 
@@ -134,7 +134,7 @@ export default function PrivacyPolicy() {
       title={t('ประกาศความเป็นส่วนตัว', 'Privacy Notice')}
       description={ROUTE_META[PRIVACY_POLICY_PATH][language].description}
       path={PRIVACY_POLICY_PATH}
-      lastUpdated="2026-12-23"
+      lastUpdated="2026-12-26"
       content={t(PRIVACY_TH, content)}
       summary={
         <>
