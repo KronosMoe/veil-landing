@@ -109,7 +109,6 @@ export const SPACE_FEATURES: readonly Group<[Value, Value, Value]>[] = [
       [['Space ที่เชื่อมต่อได้', 'Connected Spaces'], '2', '10', '30'],
       [['แอปที่เชื่อมต่อได้', 'Active integrations'], '3', '15', '50'],
       [['Webhook ขาเข้า', 'Incoming webhooks'], '3', '20', '100'],
-      [['การจัดการแอปและ Cross-Space ขั้นสูง', 'Advanced integration and Cross-Space controls'], false, true, true],
       [['บันทึกกิจกรรมของแอป', 'Integration activity logs'], false, true, true],
     ],
   },
