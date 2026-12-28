@@ -10,7 +10,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
   {
-    ignores: ['electron/**', 'node_modules/**', 'dist-electron/**', 'dist/**', 'release/**'], // 👈 Must be a standalone top-level block
+    ignores: ['.wrangler/**', 'electron/**', 'node_modules/**', 'dist-electron/**', 'dist/**', 'release/**'], // 👈 Must be a standalone top-level block
   },
   ...tseslint.config(
     { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },

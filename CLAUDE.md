@@ -74,9 +74,9 @@ for visible social links and `LEGAL_CONTACT` in the same file for the service
 provider, data controller, and postal contact used across the contact and legal
 pages. In the app, users can request a data copy under Settings → Data & privacy.
 
-Because these are real routes rather than hash fragments, the host has to serve
-`index.html` for unknown paths — a plain static host without an SPA fallback
-will 404 on a direct link to `/privacy-policy`.
+Cloudflare Pages serves each public route from its own flat HTML file. The build
+writes permanent redirects for legacy paths and a top-level `404.html` so missing
+URLs return HTTP 404. Test those rules with `wrangler pages dev dist`.
 
 There is no auth and no API client here. Every call to action is an outbound
 link to `https://app.veil.in.th`; sign-in happens entirely in that app.
@@ -128,9 +128,9 @@ into `<head>`. `public/sitemap.xml` lists the five canonical URLs.
 
 Thai and English titles and descriptions for indexable routes live in
 `src/content/route-meta.ts`. The `route-heads` plugin in `vite.config.ts` reads
-it at build time and writes `dist/<route>/index.html` with that route's head, so
-crawlers that skip JS (Facebook, LinkedIn, Slack) get the right tags. The body is
-still empty until JS runs — it is not full prerendering. Bump `lastmod` in the
+it at build time and writes `dist/<route>.html` with that route's head, so
+crawlers that skip JS (Facebook, LinkedIn, Slack) get the right tags. Each page also gets a Thai
+summary in `noscript`. React renders the full body. Bump `lastmod` in the
 sitemap when a page's content changes.
 
 ## Code Style
