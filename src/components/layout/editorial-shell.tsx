@@ -65,6 +65,7 @@ export default function EditorialShell({ children, className = '' }: { children:
         <nav aria-label={t('ข้อมูล', 'Information')}>
           <strong>{t('ข้อมูล', 'Information')}</strong>
           <Link to={PRICING_PATH}>{t('แพ็กเกจและราคา', 'Plans and pricing')}</Link>
+          <Link to="/blog/releases">{t('อัปเดต Veil', 'Release notes')}</Link>
           <Link to={PRIVACY_POLICY_PATH}>{t('ประกาศความเป็นส่วนตัว', 'Privacy notice')}</Link>
           <Link to={TERM_OF_SERVICE_PATH}>{t('ข้อกำหนดการให้บริการ', 'Terms of service')}</Link>
           <Link to={CONTACT_PATH}>{t('ติดต่อ', 'Contact')}</Link>

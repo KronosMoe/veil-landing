@@ -10,6 +10,7 @@ import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import Pricing from './pages/Pricing'
 
+const Releases = lazy(() => import('./pages/Releases'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
 
@@ -41,6 +42,7 @@ function App() {
             <Suspense fallback={null}>
               <Routes>
                 <Route path={BASE_PATH} element={<Home />} />
+                <Route path="/blog/releases/:version?" element={<Releases />} />
                 <Route path={PRICING_PATH} element={<Pricing />} />
                 <Route path={CONTACT_PATH} element={<Contact />} />
                 <Route path={TERM_OF_SERVICE_PATH} element={<TermsOfService />} />
