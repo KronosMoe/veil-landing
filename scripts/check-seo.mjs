@@ -5,7 +5,8 @@ const read = (file) => readFileSync(`dist/${file}`, 'utf8')
 const origin = 'https://veil.in.th'
 assert.ok(read('robots.txt').includes(`Sitemap: ${origin}/sitemap.xml`))
 const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-const pages = readdirSync('dist').filter((file) => file.endsWith('.html') && file !== '404.html')
+const pages = readdirSync('dist', { recursive: true }).filter((file) => file.endsWith('.html') && file !== '404.html')
+assert.ok(pages.includes('blog/releases.html'))
 const redirects = read('_redirects').split('\n')
 const urls = pages.map((file) => {
   const route = file === 'index.html' ? '/' : '/' + file.slice(0, -5)

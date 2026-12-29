@@ -5,7 +5,7 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 import path from 'path'
 import type { PluginOption } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { ROUTE_META } from './src/content/route-meta'
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -23,12 +23,29 @@ function routeHeads(): PluginOption {
       const base = readFileSync(`${outDir}/index.html`, 'utf8')
       const origin = 'https://veil.in.th'
       const redirects = ['/en / 301', '/en/ / 301']
+      const blog = '/blog/releases'
+      const releaseRoutes: Record<string, { th: { title: string; description: string } }> = {
+        [blog]: { th: { title: 'อัปเดต Veil', description: 'ฟีเจอร์ใหม่และการแก้ไขใน Veil แต่ละเวอร์ชัน' } },
+      }
+      mkdirSync(outDir + blog, { recursive: true })
+      for (const file of readdirSync('src/content/releases')) {
+        if (!file.endsWith('.th.md')) continue
+        const version = file.slice(0, -6)
+        const [title, ...body] = readFileSync('src/content/releases/' + file, 'utf8').split(/\r?\n/)
+        const description = body.find((line) => line.trim() && !line.startsWith('#')) ?? title
+        releaseRoutes[blog + '/' + version] = { th: { title: title.slice(2), description: description.slice(0, 160) } }
+      }
+      const sitemap = outDir + '/sitemap.xml'
+      const entries = Object.keys(releaseRoutes)
+        .map((route) => '  <url><loc>' + origin + route + '</loc></url>')
+        .join('\n')
+      writeFileSync(sitemap, readFileSync(sitemap, 'utf8').replace('</urlset>', entries + '\n</urlset>'))
       for (const [
         route,
         {
           th: { title, description },
         },
-      ] of Object.entries(ROUTE_META)) {
+      ] of Object.entries({ ...ROUTE_META, ...releaseRoutes })) {
         const url = origin + route
         const html = base
           .replace(/<title[^>]*>.*?<\/title>/, `<title data-route-head>${escape(title)}</title>`)
