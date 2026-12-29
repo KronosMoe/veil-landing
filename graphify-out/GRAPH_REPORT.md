@@ -1,7 +1,7 @@
 # Graph Report - veil-landing  (2026-12-29)
 
 ## Corpus Check
-- 117 files · ~182,008 words
+- 117 files · ~182,133 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .woff2 5, (none) 4, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `193371b6`
+- Built from commit: `f0ab1b48`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,8 +64,8 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `useLanguage()` - 53 edges
-2. `react` - 47 edges
-3. `cn()` - 47 edges
+2. `cn()` - 47 edges
+3. `react` - 47 edges
 4. `framer-motion` - 29 edges
 5. `SiteHeader()` - 27 edges
 6. `Objects()` - 22 edges
@@ -81,10 +81,10 @@
   docs/LANDING-EXPERIENCE.md → src/components/landing/scene/route.ts
 - `3D` --references--> `Rig()`  [INFERRED]
   docs/LANDING-EXPERIENCE.md → src/components/landing/scene/stage.tsx
-- `Board()` --indirect_call--> `createAnchor()`  [INFERRED]
-  src/components/landing/scene/board.tsx → src/components/landing/scene/anchor.ts
-- `Objects()` --indirect_call--> `drawScreen()`  [INFERRED]
-  src/components/landing/scene/stage.tsx → src/components/landing/scene/matrix.ts
+- `useTheme()` --indirect_call--> `getTheme()`  [INFERRED]
+  src/hooks/use-theme.ts → src/lib/theme.ts
+- `useTheme()` --indirect_call--> `subscribeToTheme()`  [INFERRED]
+  src/hooks/use-theme.ts → src/lib/theme.ts
 
 ## Import Cycles
 - None detected.
@@ -270,11 +270,11 @@ Nodes (12): @tailwindcss/vite@^4.1.16, vite@^7.1.7, vite-plugin-eslint2@^5.0.4, 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `veil-landing.tsx` to `dropdown-menu.tsx`, `channels.tsx`, `dropdown-select.tsx`, `package.json`, `dependencies`, `index.ts`, `toolbar.variants.ts`, `Pricing.tsx`, `TermsOfService.tsx`, `cn`, `scene/parts.tsx`, `site-header.tsx`, `textarea.tsx`, `animated-controls.tsx`, `typography.tsx`, `Pricing.tsx`, `package.json`, `input.tsx`, `Contact.tsx`, `stage.tsx`, `legal-layout.tsx`, `editorial-shell.tsx`, `site-header.tsx`, `App.tsx`, `use-compact-nav.ts`?**
-  _High betweenness centrality (0.212) - this node is a cross-community bridge._
+  _High betweenness centrality (0.218) - this node is a cross-community bridge._
 - **Should `solid.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.008097165991902834 - nodes in this community are weakly interconnected._
 - **Why does `detents()` connect `Pricing.tsx` to `hero.tsx`, `veil-landing.tsx`, `legal-layout.tsx`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `line.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.008968609865470852 - nodes in this community are weakly interconnected._
 - **Should `dropdown-menu.tsx` be split into smaller, more focused modules?**
